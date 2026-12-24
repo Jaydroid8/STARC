@@ -1,0 +1,106 @@
+{
+  "rules": {
+    "usuarios": {
+      "$u": {
+        ".read": "auth != null && auth.uid === $u",
+        ".write": "auth != null && auth.uid === $u",
+        "mesas": {
+          "$c": { ".validate": "newData.isString() && newData.val().length <= 60" }
+        },
+        "$outro": { ".validate": false }
+      }
+    },
+    "mesas": {
+      "$c": {
+        "info": {
+          ".read": "auth != null",
+          ".write": "auth != null && newData.child('mestre').val() === auth.uid && (!data.exists() || data.child('mestre').val() === auth.uid)",
+          ".validate": "$c.length === 8 && $c.matches(/^[A-Z0-9]+$/) && newData.hasChildren(['nome', 'mestre'])",
+          "nome": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60" },
+          "mestre": { ".validate": "newData.isString()" },
+          "criada": { ".validate": "newData.isNumber()" },
+          "$outro": { ".validate": false }
+        },
+        "membros": {
+          ".read": "auth != null && data.child(auth.uid).exists()",
+          "$u": {
+            ".read": "auth != null && auth.uid === $u",
+            ".write": "auth != null && auth.uid === $u && root.child('mesas').child($c).child('info').exists()",
+            ".validate": "newData.hasChildren(['nome'])",
+            "nome": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+            "e": { ".validate": "newData.isNumber()" },
+            "$outro": { ".validate": false }
+          }
+        },
+        "fichas": {
+          ".read": "auth != null && root.child('mesas').child($c).child('info').child('mestre').val() === auth.uid",
+          "$u": {
+            ".read": "auth != null && auth.uid === $u",
+            ".write": "auth != null && auth.uid === $u && root.child('mesas').child($c).child('membros').child(auth.uid).exists()",
+            "$f": {
+              ".validate": "newData.hasChildren(['t'])",
+              "t": { ".validate": "newData.isNumber()" },
+              "d": {
+                "$campo": { ".validate": "newData.isBoolean() || (newData.isString() && newData.val().length <= 20000) || newData.hasChild('src') || newData.hasChild('tr')" }
+              },
+              "$outro": { ".validate": false }
+            }
+          }
+        },
+        "rolagens": {
+          ".read": "auth != null && root.child('mesas').child($c).child('membros').child(auth.uid).exists()",
+          ".write": "auth != null && !newData.exists() && root.child('mesas').child($c).child('info').child('mestre').val() === auth.uid",
+          "$r": {
+            ".write": "auth != null && !data.exists() && newData.exists() && root.child('mesas').child($c).child('membros').child(auth.uid).exists()",
+            ".validate": "newData.hasChildren(['u', 'h', 'q', 't']) && newData.child('u').val() === auth.uid && newData.child('h').val() === now",
+            "u": { ".validate": "newData.isString()" },
+            "h": { ".validate": "newData.isNumber()" },
+            "j": { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "n": { ".validate": "newData.isString() && newData.val().length <= 60" },
+            "q": { ".validate": "newData.isString() && newData.val().length <= 160" },
+            "v": { ".validate": "newData.isBoolean()" },
+            "t": {
+              "$i": {
+                ".validate": "newData.hasChildren(['v', 'c'])",
+                "t": { ".validate": "newData.isString() && newData.val().length <= 20" },
+                "v": { ".validate": "newData.isNumber()" },
+                "c": { ".validate": "newData.isString() && newData.val().length <= 300" },
+                "m": { ".validate": "newData.isNumber()" },
+                "$outro": { ".validate": false }
+              }
+            },
+            "$outro": { ".validate": false }
+          }
+        },
+        "secretas": {
+          ".write": "auth != null && !newData.exists() && root.child('mesas').child($c).child('info').child('mestre').val() === auth.uid",
+          "$u": {
+            ".read": "auth != null && (auth.uid === $u || root.child('mesas').child($c).child('info').child('mestre').val() === auth.uid)",
+            "$r": {
+              ".write": "auth != null && auth.uid === $u && !data.exists() && newData.exists() && root.child('mesas').child($c).child('membros').child(auth.uid).exists()",
+              ".validate": "newData.hasChildren(['u', 'h', 'q', 't']) && newData.child('u').val() === auth.uid && newData.child('h').val() === now",
+              "u": { ".validate": "newData.isString()" },
+              "h": { ".validate": "newData.isNumber()" },
+              "j": { ".validate": "newData.isString() && newData.val().length <= 40" },
+              "n": { ".validate": "newData.isString() && newData.val().length <= 60" },
+              "q": { ".validate": "newData.isString() && newData.val().length <= 160" },
+              "v": { ".validate": "newData.isBoolean()" },
+              "t": {
+                "$i": {
+                  ".validate": "newData.hasChildren(['v', 'c'])",
+                  "t": { ".validate": "newData.isString() && newData.val().length <= 20" },
+                  "v": { ".validate": "newData.isNumber()" },
+                  "c": { ".validate": "newData.isString() && newData.val().length <= 300" },
+                  "m": { ".validate": "newData.isNumber()" },
+                  "$outro": { ".validate": false }
+                }
+              },
+              "$outro": { ".validate": false }
+            }
+          }
+        },
+        "$outro": { ".validate": false }
+      }
+    }
+  }
+}
