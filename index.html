@@ -62,8 +62,15 @@ body{margin:0;background:var(--mesa);color:var(--tinta);font:17px/1.3 Mao,"Patri
 #mrol .res b{font-size:38px;font-weight:400;line-height:1;min-width:58px;text-align:center}#mrol .res b.g4{font-size:28px}
 #mrol .res span{font-size:15px;line-height:1.25;overflow-wrap:anywhere}#mrol .res em{display:block;font-style:normal;font-size:19px;line-height:1.2}
 #mrol .seg{display:inline-block;margin-top:6px;padding:1px 9px 0;border:1.5px dashed var(--tinta);border-radius:5px 9px 6px 8px;font-size:15px}
+#mrol .avisos{margin:1px 0 3px}#mrol .selo{font-size:16px;padding:1px 8px 0}
+#mrol .fala{border:0;margin:10px -6px 0;padding:9px 12px 8px;border-radius:7px 12px 8px 14px;background:light-dark(#ededed,#3a3936);font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+#mrol .fala time{float:right;margin:1px 0 0 10px;font-size:15px;line-height:1.4;opacity:.75}#mrol .fala .dito{white-space:pre-wrap}#mrol .fala .quem{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#mrol li:not(.fala):has(+.fala){border-bottom-color:transparent}
+#mfala{display:flex;gap:6px;align-items:flex-end;margin-top:10px}
+#mfala textarea{flex:1;min-width:0;height:44px;max-height:132px;resize:none;padding:9px 10px 7px;font:18px/1.35 Mao,cursive;color:var(--tinta);background:transparent;border:1.5px solid color-mix(in srgb,var(--tinta) 45%,transparent);border-radius:6px 9px 5px 8px;scrollbar-width:thin}
+#mfala textarea::placeholder{color:inherit;opacity:.65}#mfala textarea:focus{outline:2px solid var(--foco);outline-offset:1px}#mesa .topo #mfala-msg{margin:6px 0 0}#mfala-msg:empty{display:none}
 #mrol .vazio{border:0;opacity:.7}
-#aviso{position:fixed;z-index:7;left:14px;bottom:14px;max-width:min(340px,calc(100vw - 28px));padding:10px 14px;background:var(--papel);color:var(--tinta);border:2px solid var(--tinta);border-radius:6px 12px 8px 14px;box-shadow:0 4px 20px #0008;font-size:18px;line-height:1.25;cursor:pointer}
+#aviso{overflow-wrap:anywhere;position:fixed;z-index:7;left:14px;bottom:14px;max-width:min(340px,calc(100vw - 28px));padding:10px 14px;background:var(--papel);color:var(--tinta);border:2px solid var(--tinta);border-radius:6px 12px 8px 14px;box-shadow:0 4px 20px #0008;font-size:18px;line-height:1.25;cursor:pointer}
 #rsegl{display:flex;align-items:center;gap:10px;min-height:44px;margin:6px 0 0;cursor:pointer;font-size:18px}
 #rsegl input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--tinta);border-radius:50%;background:var(--cinza);cursor:inherit}
 #rsegl input:checked{background:radial-gradient(circle,var(--tinta) 55%,transparent 60%)}#rsegl input:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
@@ -807,10 +814,12 @@ main{padding:0 0 32px;gap:14px;grid-template-columns:minmax(0,1fr)}
 </section>
 
 </main>
-<aside id="mesa" aria-label="Rolagens da mesa"><div class="topo">
+<aside id="mesa" aria-label="Rolagens e comentários da mesa"><div class="topo">
 <div class="tit"><h2 id="mnome"></h2><button id="mfechar" type="button" aria-label="Fechar">×</button></div>
 <p id="mquem"></p>
-<div class="bt"><button id="mconvite" type="button">Copiar convite</button><button id="mtrocar" type="button">Trocar de mesa</button><button id="mlimpar" type="button" hidden>Limpar rolagens</button></div>
+<div class="bt"><button id="mconvite" type="button">Copiar convite</button><button id="mtrocar" type="button">Trocar de mesa</button><button id="mlimpar" type="button" hidden>Limpar tudo</button></div>
+<form id="mfala"><textarea id="mtexto" rows="1" maxlength="1000" placeholder="Escreva um comentário" aria-label="Comentário para a mesa" enterkeyhint="send"></textarea><button type="submit">Enviar</button></form>
+<p id="mfala-msg" role="status"></p>
 </div><ol id="mrol"></ol></aside>
 <div id="aviso" role="status" hidden></div>
 <div id="balao" role="status" hidden></div>
@@ -830,13 +839,19 @@ dialog button[aria-pressed=true],dialog button.forte{background:var(--tinta)!imp
 .total{position:relative;grid-row:span 2;height:112px;display:grid;place-items:center;font-size:54px;line-height:1}
 .total svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--tinta);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;opacity:.85}
 .total b{position:relative;font-weight:400;background:var(--papel);border-radius:10px;padding:2px 3px 0}.total b:empty{display:none}.total .g3{font-size:44px}.total .g4{font-size:35px}
+.selo{display:inline-block;margin:0;padding:2px 10px 0;border-radius:5px 9px 6px 8px;font-size:17px;line-height:1.45}
+.e1{background:#b3202a;color:#fff}.e2{background:#ffd21f;color:#1a1400}.e99{background:#d6247f;color:#fff}.e100{background:#177a3c;color:#fff}
+.num{padding:0 5px;border-radius:5px}
+.avisos{display:flex;flex-wrap:wrap;gap:6px;margin:3px 0}.avisos:empty{display:none}
+.total.d1 svg{stroke:light-dark(#b3202a,#ff6d72);stroke-width:5}.total.d2 svg{stroke:light-dark(#c79a00,#ffd21f);stroke-width:5}.total.d99 svg{stroke:light-dark(#d6247f,#ff7ab8);stroke-width:5}.total.d100 svg{stroke:light-dark(#177a3c,#5ed189);stroke-width:5}
+#especial{width:min(360px,92vw);text-align:center}#especial .selo{font-size:26px;padding:4px 16px 2px}#especial p{margin:0 0 4px}#esptxt{margin:14px 0 0!important;font-size:19px;line-height:1.3}
 .gira svg{animation:gira .38s ease-out}@keyframes gira{from{transform:rotate(-200deg) scale(.7)}}
 .tit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px}
 .defesa{display:flex;align-items:center;gap:8px;font-size:16px;cursor:pointer}
 .defesa select{min-height:44px;padding:2px 6px;font:18px Mao,cursive;color:var(--tinta);background:var(--papel);border:1.5px solid color-mix(in srgb,var(--tinta) 45%,transparent);border-radius:6px 9px 5px 8px;cursor:pointer}
 .defesa select:focus-visible{outline:2px solid var(--foco);outline-offset:1px}
-.teste h3{margin:0;font-size:19px;font-weight:400;line-height:1.2}.teste p{margin:2px 0 0;font-size:16px;opacity:.8}
-.teste .dano{font-size:24px;line-height:1.15;margin-top:6px;opacity:1}.teste .dano small{display:block;font-size:15px;opacity:.75;margin-top:2px}
+.teste h3{margin:0;font-size:19px;font-weight:400;line-height:1.2}.teste p{margin:2px 0 0;font-size:16px;color:color-mix(in srgb,var(--tinta) 80%,var(--papel))}
+.teste .dano{font-size:24px;line-height:1.15;margin-top:6px;color:inherit}.teste .dano small{display:block;font-size:15px;opacity:.75;margin-top:2px}
 fieldset.nivel{border:0;margin:0 0 12px;padding:0}fieldset.nivel legend{padding:0;margin-bottom:6px;font-size:19px}
 fieldset.nivel div{display:flex;flex-wrap:wrap;gap:8px}
 fieldset.nivel label{position:relative;width:44px;height:44px;cursor:pointer}
@@ -845,16 +860,13 @@ fieldset.nivel span{display:grid;place-items:center;width:100%;height:100%;font-
 fieldset.nivel label:hover span{background:color-mix(in srgb,var(--foco) 22%,var(--papel))}
 fieldset.nivel :checked+span{background:var(--tinta)!important;color:var(--papel)}fieldset.nivel :focus-visible+span{outline:2px solid var(--foco);outline-offset:2px}
 fieldset.nivel label:has(:disabled){cursor:not-allowed;opacity:.3}fieldset.nivel :disabled+span{background:transparent!important;border-style:dashed}
-#rmixl{display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 8px;cursor:pointer;font-size:19px}
-#rmixl input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--tinta);border-radius:50%;background:var(--cinza);cursor:inherit}
-#rmixl input:checked{background:radial-gradient(circle,var(--tinta) 55%,transparent 60%)}#rmixl input:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
-#rmixl:has(:disabled){cursor:default;opacity:.55;font-size:16px}
 #rmistura{margin:0 0 12px;padding:10px 0 2px 14px;border-left:2px solid var(--tinta)}
 #rmistura fieldset.nivel div{gap:6px}
+#rmistura .bloco+.bloco{border-top:1px dashed color-mix(in srgb,var(--tinta) 30%,transparent);padding-top:10px}
 #rmistura .qual{font-size:19px;display:block;margin-bottom:6px}
-#rqual{width:100%;min-height:44px;margin-bottom:12px;padding:4px 10px;font:19px Mao,cursive;color:var(--tinta);background:var(--papel);border:1.5px solid color-mix(in srgb,var(--tinta) 45%,transparent);border-radius:6px 9px 5px 8px;cursor:pointer}
-#rqual:focus-visible{outline:2px solid var(--foco);outline-offset:1px}
-#rconta{margin:0 0 6px;font-size:17px}#rconta:empty{display:none}
+#rmistura select{width:100%;min-height:44px;margin-bottom:12px;padding:4px 10px;font:19px Mao,cursive;color:var(--tinta);background:var(--papel);border:1.5px solid color-mix(in srgb,var(--tinta) 45%,transparent);border-radius:6px 9px 5px 8px;cursor:pointer}
+#rmistura select:focus-visible{outline:2px solid var(--foco);outline-offset:1px}
+#rconta{margin:0 0 12px;font-size:17px}#rconta:empty{display:none}
 dialog button:disabled{opacity:.45;cursor:not-allowed}
 .mods{display:grid;gap:6px;align-self:start}
 .mod{display:flex;align-items:center;gap:6px}.mod span{flex:1;font-size:16px}
@@ -874,12 +886,9 @@ dialog .mod button{width:44px;padding:0;font-size:24px;line-height:1}
 <h2 id="rtit"></h2><p id="rsub"></p><p id="ravisos" hidden></p>
 <div id="rmagia" hidden>
 <fieldset class="nivel" id="nv1"><legend>Qual nível de magia?</legend><div></div></fieldset>
-<label id="rmixl"><input id="rmix" type="checkbox"><span></span></label>
-<div id="rmistura" hidden>
-<label class="qual" for="rqual">Com qual?</label><select id="rqual"></select>
-<fieldset class="nivel" id="nv2" hidden><legend></legend><div></div></fieldset>
+<fieldset class="nivel" id="rquantas"><legend>Misturar com outra magia?</legend><div></div></fieldset>
+<div id="rmistura" hidden></div>
 <p id="rconta"></p>
-</div>
 </div>
 <div id="rtestes"></div>
 <button id="rmais" type="button" hidden>Mais um modificador</button>
@@ -891,6 +900,7 @@ dialog .mod button{width:44px;padding:0;font-size:24px;line-height:1}
 <p id="rvoz" class="so" aria-live="polite"></p>
 <details id="rhist"><summary>Últimas rolagens</summary><ol></ol></details>
 </dialog>
+<dialog id="especial" aria-labelledby="esptit"><p><span id="esptit" class="selo"></span></p><p id="esptxt"></p><div class="bt"><button id="espnao" type="button"></button><button id="espsim" class="forte" type="button"></button></div></dialog>
 <dialog id="prancha" aria-labelledby="tprancha">
 <h2 id="tprancha">Símbolo da Escola Virtuosa</h2>
 <div id="lousa"><img alt="" hidden><svg viewBox="0 0 1000 1000" aria-hidden="true"><path class="guia" d="M500 0V1000M0 500H1000"/></svg><svg id="risco" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
@@ -1200,7 +1210,7 @@ $('usarimg').onclick=()=>{alvo=$('virsimbolo');$('arqimg').value='';$('arqimg').
 
 /* ---------- rolagens: tudo é 1d100 + parcelas ---------- */
 const d100=()=>{const a=new Uint8Array(1);do crypto.getRandomValues(a);while(a[0]>=200);return a[0]%100+1};
-const num=n=>(n<0?'−':'')+String(Math.abs(n)).replace('.',','),sinal=n=>(n<0?'− ':'+ ')+num(Math.abs(n));
+const num=n=>(n<0?'−':'')+String(Math.round(Math.abs(n)*100)/100).replace('.',','),sinal=n=>(n<0?'− ':'+ ')+num(Math.abs(n));
 let rolo=null,fatos=null,avisos=[];
 // lê um número da ficha; caixa vazia vale 0
 function valor(campo,nome,max){
@@ -1220,10 +1230,12 @@ function magiaDe(g){
   const e=DONA[g],E=ESCOLAS[e],n=nivel(e);
   return{nome:E.magias[g],escola:E.nome,max:nivel(g),p:[[E.nattr,valor(E.attr,E.nattr,15)],[E.nome,n]],nota:`${E.nattr} + ${bol(n)} de ${E.nome}`};
 }
-const conjurar=g=>({sub:'',a:g,nv:0,mix:false,g2:'',nv2:0,testes:[{t:'Teste da magia',curto:'magia',p:null},{t:'Fadiga',curto:'Fadiga',p:[],fadiga:true}]});
+// a mistura junta até quatro magias: a primeira e mais três
+const conjurar=g=>({sub:'',a:g,nv:0,mix:0,outras:[1,2,3].map(()=>({g:'',nv:0})),testes:[{t:'Teste da magia',curto:'magia',p:null},{t:'Fadiga',curto:'Fadiga',p:[],fadiga:true}]});
 // a dificuldade da Fadiga é 20 × nível, ou 15 × nível numa defesa mágica;
 // cada 20 pontos (ou parte) que faltam para alcançá-la viram 1 de Dano Mental
 const porNivel=()=>rolo.defesa?15:20;
+const cima=x=>Math.ceil(x-1e-9);// médias quebradas arredondam para cima
 const danoMental=falta=>Math.max(0,Math.ceil(falta/20));
 const TIPOS={
   pericia:b=>({sub:'Perícia de '+b.grupo,testes:[{t:'Teste de '+b.nome,p:[[b.nome,valor(b.campo,b.nome,150)]]}]}),
@@ -1252,58 +1264,71 @@ function montar(){
   fatos=null;let falta='';
   if(rolo.a){
     avisos=[];
-    const A=rolo.A=magiaDe(rolo.a),B=rolo.B=rolo.mix&&rolo.g2?magiaDe(rolo.g2):null,[m,f]=rolo.testes,soma=x=>x.p.reduce((a,y)=>a+y[1],0);
+    const A=magiaDe(rolo.a),k=rolo.mix,ex=rolo.outras.slice(0,k),[m,f]=rolo.testes,soma=x=>x.p.reduce((a,y)=>a+y[1],0);
     if(!A.max)avisos.push(`Nenhuma bolinha marcada em ${A.nome}, então não há nível para lançar.`);
-    falta=!A.max?'Rolar':!rolo.nv?'Escolha o nível':!rolo.mix?'':!B?'Escolha a outra magia':!rolo.nv2?'Escolha o outro nível':'';
-    // na mistura, o nível e o bônus de fadiga são as médias das duas magias
-    const nv=rolo.nivel=falta?0:rolo.mix?(rolo.nv+rolo.nv2)/2:rolo.nv;
-    m.p=nv?[['nível '+num(nv),20*nv]]:null;m.nota='20 × nível '+num(nv);
-    if(B){f.p=[[`média de ${soma(A)} e ${soma(B)}`,(soma(A)+soma(B))/2]];f.nota=`média de ${soma(A)} em ${A.nome} e ${soma(B)} em ${B.nome}`}
+    falta=!A.max?'Rolar':!rolo.nv?'Escolha o nível':ex.some(x=>!x.g)?(k>1?'Escolha as outras magias':'Escolha a outra magia'):ex.some(x=>!x.nv)?(k>1?'Escolha os outros níveis':'Escolha o outro nível'):'';
+    // na mistura, o nível e o bônus de fadiga são as médias de todas as magias
+    const M=[A,...ex.filter(x=>x.g).map(x=>magiaDe(x.g))],nvs=[rolo.nv,...ex.map(x=>x.nv)],S=nvs.reduce((a,b)=>a+b,0),n=nvs.length;
+    rolo.nivel=falta?0:S/n;rolo.base=cima(20*S/n);rolo.dif=cima(porNivel()*S/n);
+    m.p=falta?null:[['nível '+num(rolo.nivel),rolo.base]];m.nota='20 × nível '+num(rolo.nivel);
+    if(M.length>1){const b=M.map(soma);f.p=[['média de '+lista(b),cima(b.reduce((a,x)=>a+x,0)/b.length)]];f.nota='média de '+lista(M.map((x,i)=>`${b[i]} em ${x.nome}`))}
     else{f.p=A.p;f.nota=A.nota}
-    $('rconta').textContent=B&&nv?`Nível da mistura: (${rolo.nv} + ${rolo.nv2}) ÷ 2 = ${num(nv)}`:'';
-    rolo.nome=A.nome+(B?' + '+B.nome:'');
-    rolo.sub=B?(A.escola===B.escola?'Mistura dentro de '+A.escola:`Mistura de ${A.escola} e ${B.escola}`):A.escola==='Escola Virtuosa'?(A.nome===A.escola?'':A.escola):'Magia de '+A.escola;
+    $('rconta').textContent=k&&!falta?`Nível da mistura: (${nvs.join(' + ')}) ÷ ${n} = ${num(rolo.nivel)}`:'';
+    rolo.nome=M.map(x=>x.nome).join(' + ');
+    rolo.titulo=k?M.map((x,i)=>`${x.nome} ${nvs[i]}`).join(' + ')+', nível '+num(rolo.nivel):`${A.nome} nível ${rolo.nv}`;
+    const E=[...new Set(M.map(x=>x.escola))];
+    rolo.sub=M.length>1?(E.length>1?'Mistura de '+lista(E):'Mistura dentro de '+E[0]):A.escola==='Escola Virtuosa'?(A.nome===A.escola?'':A.escola):'Magia de '+A.escola;
   }
   $('rtit').textContent=rolo.nome;$('rsub').textContent=rolo.sub;$('rsub').hidden=!rolo.sub;
   $('ravisos').textContent=[...new Set(avisos)].join(' ');$('ravisos').hidden=!avisos.length;
-  for(const t of rolo.testes){t.b.textContent='';t.total.classList.remove('gira');t.linha.textContent=formula(t);t.dano.hidden=true}
+  for(const t of rolo.testes){t.b.textContent='';t.total.className='total';t.avisos.replaceChildren();t.linha.textContent=formula(t);t.dano.hidden=true}
   $('renvio').textContent='';rolo.falta=!!falta;$('rrolar').disabled=!!falta;$('rrolar').textContent=falta||'Rolar';$('rcopiar').hidden=true;$('rvoz').textContent='';
 }
-// fileira de níveis de 1 a 6; só acende até o que a magia tem
-function niveis(caixa,max,campo){
-  const usar=n=>{rolo[campo]=n;montar()};
-  caixa.querySelector('div').replaceChildren(...[1,2,3,4,5,6].map(n=>{
-    const i=el('input',{type:'radio',name:campo,value:n,disabled:n>max});i.setAttribute('aria-label','Nível '+n);i.onchange=()=>usar(n);
-    return el('label',{title:n>max?'Sem bolinhas para este nível':''},i,el('span',{textContent:n}));
+// fileira de opções redondas; opc é [valor, desligada?, dica]
+function fileira(caixa,nomeR,opc,marcada,usar){
+  caixa.querySelector('div').replaceChildren(...opc.map(([n,off,dica])=>{
+    const i=el('input',{type:'radio',name:nomeR,value:n,disabled:!!off,checked:n===marcada});i.onchange=()=>usar(n);
+    return el('label',{title:off?dica:''},i,el('span',{textContent:n}));
   }));
-  rolo[campo]=0;
-  if(max===1){caixa.querySelector('input').checked=true;rolo[campo]=1}
+}
+// níveis de 1 a 6; só acende até o que a magia tem
+function niveis(caixa,nomeR,max,alvo){
+  alvo.nv=max===1?1:0;
+  fileira(caixa,nomeR,[1,2,3,4,5,6].map(n=>[n,n>max,'Sem bolinhas para este nível']),alvo.nv,n=>{alvo.nv=n;montar()});
 }
 function prepararMagia(){
   $('rmagia').hidden=!rolo.a;if(!rolo.a)return;
-  const max=nivel(rolo.a),s=$('rqual'),c=$('rmix');
-  niveis($('nv1'),max,'nv');
+  const max=nivel(rolo.a);niveis($('nv1'),'nv',max,rolo);
   const outras=[...Object.values(ESCOLAS).map(E=>[E.nome,Object.entries(E.magias)]),['Escola Virtuosa',[['virtuosa_n',(d.virtuosa||'').trim()||'Escola Virtuosa']]]]
-    .map(([e,l])=>[e,l.filter(([g])=>g!==rolo.a&&nivel(g))]).filter(([,l])=>l.length);
-  s.replaceChildren(new Option('escolher magia',''),...outras.map(([e,l])=>el('optgroup',{label:e},...l.map(([g,n])=>new Option(`${n} (até nível ${nivel(g)})`,g)))));
-  c.checked=false;c.disabled=!outras.length;$('rmixl').hidden=!max;
-  $('rmixl').querySelector('span').textContent=outras.length?'Misturar com outra magia':'Mistura: nenhuma outra magia tem bolinhas';
-  $('rmistura').hidden=$('nv2').hidden=true;
+    .map(([e,l])=>[e,l.filter(([g])=>g!==rolo.a&&nivel(g))]).filter(([,l])=>l.length),quantas=outras.reduce((a,[,l])=>a+l.length,0);
+  $('rquantas').hidden=!max;$('rmistura').hidden=true;
+  const blocos=rolo.outras.map((x,i)=>{
+    const s=el('select',{id:'rqual'+(i+1)},new Option('escolher magia',''),...outras.map(([e,l])=>el('optgroup',{label:e},...l.map(([g,n])=>new Option(`${n} (até nível ${nivel(g)})`,g))))),
+      nv=el('fieldset',{className:'nivel',id:'nvm'+(i+1),hidden:true},el('legend'),el('div'));
+    s.onchange=()=>{
+      x.g=s.value;x.nv=0;nv.hidden=!x.g;
+      if(x.g){niveis(nv,'nvm'+(i+1),nivel(x.g),x);nv.querySelector('legend').textContent='Nível de '+s.selectedOptions[0].text.replace(/ \(até nível \d\)$/,'')}
+      repetidas();montar();
+    };
+    return el('div',{className:'bloco',hidden:true},el('label',{className:'qual',htmlFor:s.id}),s,nv);
+  });
+  // a mesma magia não entra duas vezes
+  const repetidas=()=>blocos.forEach((b,i)=>b.querySelectorAll('option').forEach(o=>{o.disabled=!!o.value&&rolo.outras.some((x,j)=>j!==i&&j<rolo.mix&&x.g===o.value)}));
+  $('rmistura').replaceChildren(...blocos);
+  fileira($('rquantas'),'quantas',[0,1,2,3].map(n=>[n,n>quantas,quantas?`Só ${quantas===1?'há mais 1 magia':`há mais ${quantas} magias`} com bolinhas`:'Nenhuma outra magia tem bolinhas']),0,n=>{
+    rolo.mix=n;$('rmistura').hidden=!n;
+    blocos.forEach((b,i)=>{
+      b.hidden=i>=n;b.querySelector('.qual').textContent=n>1?`${i+2}ª magia`:'Com qual?';
+      if(i>=n){Object.assign(rolo.outras[i],{g:'',nv:0});b.querySelector('select').value='';b.querySelector('fieldset').hidden=true}
+    });
+    repetidas();montar();
+  });
 }
-$('rmix').onchange=e=>{
-  rolo.mix=e.target.checked;rolo.g2='';rolo.nv2=0;$('rqual').value='';$('rmistura').hidden=!rolo.mix;$('nv2').hidden=true;montar();
-  if(rolo.mix)$('rqual').focus();
-};
-$('rqual').onchange=e=>{
-  const g=rolo.g2=e.target.value;$('nv2').hidden=!g;rolo.nv2=0;
-  if(g){niveis($('nv2'),nivel(g),'nv2');$('nv2').querySelector('legend').textContent=`Nível de ${magiaDe(g).nome}`}
-  montar();
-};
-// teclas 1 a 6 escolhem o nível da fileira em uso
+// teclas numéricas escolhem na fileira em uso
 $('rolagem').addEventListener('keydown',e=>{
-  if(!rolo?.a||e.target.type==='text'||e.target.tagName==='SELECT'||!/^[1-6]$/.test(e.key))return;
-  const f=$('nv2').contains(e.target)||(rolo.nv&&rolo.g2&&!rolo.nv2)?$('nv2'):$('nv1'),i=f.querySelector(`input[value="${e.key}"]`);
-  if(!i.disabled){i.checked=true;i.focus();i.onchange()}
+  if(!rolo?.a||e.target.type==='text'||e.target.tagName==='SELECT'||!/^[0-6]$/.test(e.key))return;
+  const i=(e.target.closest('fieldset.nivel')||$('nv1')).querySelector(`input[value="${e.key}"]`);
+  if(i&&!i.disabled){i.checked=true;i.focus();i.onchange()}
 });
 function defesa(){
   const s=el('select',{id:'rdef'},new Option('Não',''),new Option('Sim','1'));
@@ -1314,33 +1339,74 @@ function abrirRolagem(b){
   avisos=[];rolo={...TIPOS[b.tipo](b)};rolo.nome=rolo.titulo||b.nome;calar();
   $('rtestes').replaceChildren(...rolo.testes.map(t=>{
     const g=document.createElementNS(NS,'svg'),u=document.createElementNS(NS,'use');u.setAttribute('href','#dado');g.append(u);g.setAttribute('aria-hidden','true');
-    t.b=el('b');t.total=el('div',{className:'total'},g,t.b);t.linha=el('p');t.dano=el('p',{className:'dano',hidden:true});t.mods=el('div',{className:'mods'},modificador());
-    return el('div',{className:'teste'},t.total,el('div',{},el('div',{className:'tit'},el('h3',{textContent:t.t}),...(t.fadiga?[defesa()]:[])),t.linha,t.dano),t.mods);
+    t.b=el('b');t.total=el('div',{className:'total'},g,t.b);t.linha=el('p');t.avisos=el('div',{className:'avisos'});t.dano=el('p',{className:'dano',hidden:true});t.mods=el('div',{className:'mods'},modificador());
+    return el('div',{className:'teste'},t.total,el('div',{},el('div',{className:'tit'},el('h3',{textContent:t.t}),...(t.fadiga?[defesa()]:[])),t.avisos,t.linha,t.dano),t.mods);
   }));
   const livre=b.tipo==='livre';
   $('rmais').hidden=$('rdica').hidden=!livre;prepararMagia();montar();
-  historico();$('rolagem').showModal();(!rolo.a||rolo.nv?$('rtestes').querySelector('input'):rolo.A.max?$('nv1').querySelector('input'):$('rfechar')).focus();
+  historico();$('rolagem').showModal();(!rolo.a||rolo.nv?$('rtestes').querySelector('input'):nivel(rolo.a)?$('nv1').querySelector('input'):$('rfechar')).focus();
 }
-function rolar(){
-  if(rolo.falta)return;
-  fatos=rolo.testes.map(t=>{
-    const dado=d100(),mods=[...t.mods.children].map(m=>m.valor()).filter(Boolean),tot=dado+t.p.reduce((a,x)=>a+x[1],0)+mods.reduce((a,x)=>a+x,0);
-    const conta=`dado ${dado}`+t.p.map(x=>` ${sinal(x[1])} (${x[0]})`).join('')+mods.map(x=>` ${sinal(x)} (modificador)`).join('');
-    t.b.textContent=num(tot);t.b.className='g'+Math.min(4,t.b.textContent.length);t.linha.textContent=conta;
-    t.total.classList.remove('gira');void t.total.offsetWidth;t.total.classList.add('gira');
-    const f={t:t.curto||'',tot,conta};
+/* resultados especiais, pelo número que sai no dado (sem os bônus):
+   1 falha crítica, 2 segunda chance, 99 estoura e pede mais um d100, 100 sucesso crítico.
+   Tudo fica escrito na conta, e os avisos coloridos são lidos dela. */
+const ESPECIAL={1:'Falha crítica...',2:'Segunda chance!',99:'Estourou o dado!',100:'Sucesso crítico!'};
+function especiais(conta){
+  const m=/^dado (\d+)( \(segunda chance)?/.exec(conta);if(!m)return[];
+  const v=+m[1];return[...(m[2]&&v!==2?[2]:[]),...(ESPECIAL[v]?[v]:[])];
+}
+const selos=conta=>especiais(conta).map(v=>el('span',{className:'selo e'+v,textContent:ESPECIAL[v]}));
+function contaEl(conta){
+  const m=/^dado (\d+)/.exec(conta);if(!m)return[conta];
+  const cor=v=>ESPECIAL[v]?el('span',{className:'num e'+v,textContent:v}):v;
+  return['dado ',cor(m[1]),...conta.slice(m[0].length).split(/( \+ 99 \(dado extra\))/).flatMap(x=>x===' + 99 (dado extra)'?[' + ',cor(99),' (dado extra)']:[x])];
+}
+function perguntar(v,txt,sim,nao){
+  const j=$('especial');$('esptit').className='selo e'+v;$('esptit').textContent=ESPECIAL[v];$('esptxt').textContent=txt;
+  $('espsim').textContent=sim;$('espnao').textContent=nao||'';$('espnao').hidden=!nao;j.returnValue='';
+  return new Promise(ok=>{j.onclose=()=>j.returnValue?ok(j.returnValue):(j.showModal(),$('espsim').focus());j.showModal();$('espsim').focus()});
+}
+$('espsim').onclick=()=>$('especial').close('sim');$('espnao').onclick=()=>$('especial').close('nao');
+$('especial').addEventListener('cancel',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(e.key==='Escape'&&rodando)e.preventDefault()},true);$('rolagem').addEventListener('cancel',e=>{if(rodando)e.preventDefault()});
+let rodando=false;
+async function rolar(){
+  if(rolo.falta||rodando)return;
+  rodando=true;$('rrolar').disabled=true;$('rcopiar').hidden=true;
+  const feitos=rolo.testes.map(t=>({t,v:d100(),chances:0,extras:[],mods:[...t.mods.children].map(m=>m.valor()).filter(Boolean)}));
+  const conta=l=>`dado ${l.v}`+(l.chances?` (segunda chance no 2${l.chances>1?`, ${l.chances} vezes`:''})`:'')+l.extras.map(x=>` + ${x} (dado extra)`).join('')
+    +l.t.p.map(x=>` ${sinal(x[1])} (${x[0]})`).join('')+l.mods.map(x=>` ${sinal(x)} (modificador)`).join('');
+  const total=l=>[l.v,...l.extras,...l.t.p.map(x=>x[1]),...l.mods].reduce((a,x)=>a+x,0);
+  const mostrarLance=l=>{
+    const {t}=l,c=conta(l);
+    t.b.textContent=num(total(l));t.b.className='g'+Math.min(4,t.b.textContent.length);t.linha.replaceChildren(...contaEl(c));t.avisos.replaceChildren(...selos(c));t.dano.hidden=true;
+    t.total.className='total'+(ESPECIAL[l.v]?' d'+l.v:'');void t.total.offsetWidth;t.total.classList.add('gira');
+  };
+  feitos.forEach(mostrarLance);
+  for(const l of feitos){
+    const onde=l.t.t==='Dado livre'?'no dado':l.t.fadiga?'na Fadiga':'no '+l.t.t.replace(/^T/,'t');
+    while(l.v===2){
+      if(await perguntar(2,`Saiu 2 ${onde}. Quer rolar esse dado de novo?`,'Rolar de novo','Ficar com o 2')!=='sim')break;
+      l.chances++;l.v=d100();mostrarLance(l);
+    }
+    for(let u=l.v;u===99;){
+      await perguntar(99,l.extras.length?'O dado extra também deu 99! Role mais 1d100.':`Saiu 99 ${onde}. Role mais 1d100 para somar ao resultado.`,'Rolar mais 1d100');
+      u=d100();l.extras.push(u);mostrarLance(l);
+    }
+  }
+  fatos=feitos.map(l=>{
+    const {t}=l,f={t:t.curto||'',tot:total(l),conta:conta(l)};
     if(t.fadiga){
-      const x=porNivel()*rolo.nivel-tot;f.dano=danoMental(x);
-      t.dano.replaceChildren(`${f.dano} Dano Mental`,el('small',{textContent:`${porNivel()} × nível ${num(rolo.nivel)} − fadiga = ${num(x)}`}));t.dano.hidden=false;
+      const x=rolo.dif-f.tot;f.dano=danoMental(x);
+      t.dano.replaceChildren(`${f.dano} Dano Mental`,el('small',{textContent:`${rolo.dif} (${porNivel()} × nível ${num(rolo.nivel)}) − fadiga = ${num(x)}`}));t.dano.hidden=false;
     }
     return f;
   });
-  const quem=(d.personagem||'').trim();
-  const titulo=(rolo.B?`${rolo.A.nome} ${rolo.nv} + ${rolo.B.nome} ${rolo.nv2}, nível ${num(rolo.nivel)}`:rolo.nome+(rolo.nivel?' nível '+rolo.nivel:''))+(rolo.defesa?' (defesa mágica)':''),txt=(quem?quem+' · ':'')+titulo+': '+fatos.map(f=>(f.t?f.t+' ':'')+`${num(f.tot)} [${f.conta}]`+('dano' in f?`, ${f.dano} Dano Mental`:'')).join('; ');
+  const quem=(d.personagem||'').trim(),titulo=(rolo.a?rolo.titulo:rolo.nome)+(rolo.defesa?' (defesa mágica)':'');
+  const txt=(quem?quem+' · ':'')+titulo+': '+fatos.map(f=>(f.t?f.t+' ':'')+`${num(f.tot)} [${f.conta}]`+especiais(f.conta).map(v=>' '+ESPECIAL[v]).join('')+('dano' in f?`, ${f.dano} Dano Mental`:'')).join('; ');
   fatos.txt=txt;fatos.titulo=titulo;rolo.atual=fatos;publicar(fatos);
   const h=lerRolos();h.unshift({h:Date.now(),txt});try{localStorage.setItem(CR,JSON.stringify(h.slice(0,30)))}catch{}
   memoria=h.slice(0,30);historico();
-  $('rvoz').textContent=txt;$('rrolar').textContent='Rolar de novo';$('rcopiar').hidden=false;$('rcopiar').textContent='Copiar';$('rfechar').focus();
+  rodando=false;$('rvoz').textContent=txt;$('rrolar').disabled=false;$('rrolar').textContent='Rolar de novo';$('rcopiar').hidden=false;$('rcopiar').textContent='Copiar';$('rfechar').focus();
 }
 const CR='starc.rolagens';let memoria=null;
 function lerRolos(){if(memoria)return[...memoria];try{memoria=JSON.parse(localStorage.getItem(CR))||[]}catch{memoria=[]}return[...memoria]}
@@ -1352,7 +1418,7 @@ tudo.addEventListener('click',e=>{const b=e.target.closest('[data-tipo]');if(b)a
 $('livre').onclick=()=>abrirRolagem({tipo:'livre',nome:'1d100'});
 $('rform').onsubmit=e=>{e.preventDefault();rolar()};
 $('rmais').onclick=()=>{const m=modificador();rolo.testes[0].mods.append(m);m.querySelector('input').focus()};
-$('rfechar').onclick=()=>$('rolagem').close();
+$('rfechar').onclick=()=>{if(!rodando)$('rolagem').close()};
 $('rcopiar').onclick=async()=>{
   let ok=false;
   try{await navigator.clipboard.writeText(fatos.txt);ok=true}catch{
@@ -1411,7 +1477,7 @@ $('arqficha').onchange=async e=>{
    mesas/{código}/info                      nome, mestre (uid), criada
    mesas/{código}/membros/{uid}             nome, e (quando entrou)
    mesas/{código}/fichas/{uid}/{ficha}      t (hora), d (campos): dono escreve, dono e mestre leem
-   mesas/{código}/rolagens/{id}             todos os membros leem
+   mesas/{código}/rolagens/{id}             todos os membros leem; os comentários também ficam aqui (ver falar)
    mesas/{código}/secretas/{uid}/{id}       só o autor e o mestre leem                                  */
 let F=null,auth=null,db=null,eu=null,mesa=null,conectado=false,vendo=null,todas={},membros={},fontes={},carregadas={},ouvindo=[],ouvidos={},gravado={},novas=0;
 const vistos=new Set(),BASE=location.origin+location.pathname;
@@ -1514,7 +1580,7 @@ async function abrirMesa(c){
   const r=reserva(),atrasadas=[];
   for(const k in r)if(!fichas[k]||fichas[k].t<r[k].t){fichas[k]={t:r[k].t,d:limpar(r[k].d)};atrasadas.push(k)}
   document.body.classList.add('com-mesa');$('bmesa').hidden=false;$('bmesa').firstChild.textContent='Rolagens';$('rsegl').hidden=false;$('rsegc').checked=false;
-  $('mnome').textContent=mesa.nome;$('mlimpar').hidden=!mesa.mestre;
+  $('mnome').textContent=mesa.nome;$('mlimpar').hidden=!mesa.mestre;$('mtexto').value='';$('mfala-msg').textContent='';altura();
   $('rsegl').querySelector('span').textContent=mesa.mestre?'Rolar em segredo (só você vê)':'Rolar em segredo (só você e o mestre veem)';
   novas=0;contar();gente();desenhar();ouvir();
   const u=pegaLocal('starc.ultima'),recente=Object.entries(fichas).sort((a,b)=>b[1].t-a[1].t)[0]?.[0];
@@ -1562,7 +1628,7 @@ function vista(troca){
 function ouvir(){
   const o=(q,f)=>ouvindo.push(F.onValue(q,s=>f(s.val()),e=>diz(explicar(e)))),c=mesa.c;
   const fonte=(nomeF,ref,n)=>o(F.query(ref,F.limitToLast(n)),v=>{if(mesa?.c!==c)return;fontes[nomeF]=v||{};chegou(nomeF);desenhar()});
-  fonte('pub',daMesa('rolagens'),150);
+  fonte('pub',daMesa('rolagens'),200);
   if(!mesa.mestre)fonte('s:'+eu.uid,daMesa('secretas',eu.uid),50);
   o(daMesa('membros'),v=>{
     membros=v||{};gente();if(!mesa.mestre)return;
@@ -1583,11 +1649,26 @@ function chegou(f){
     }
   }
 }
+/* comentário: vai na mesma lista das rolagens, com t[0].t='comentário' e o texto em pedaços de até 300 letras */
+const FALA='comentário',fala=r=>{const l=Object.values(r.t||{});return l[0]?.t===FALA?l.map(x=>x.c||'').join(''):null};
+function falar(texto){
+  const p=[''];for(const x of texto){if(p.at(-1).length+x.length>300)p.push('');p[p.length-1]+=x}
+  return F.push(daMesa('rolagens'),{u:eu.uid,h:F.serverTimestamp(),j:(membros[eu.uid]?.nome||'').slice(0,40),n:vendo?'':(d.personagem||'').trim().slice(0,60),q:'',t:p.map(c=>({t:FALA,v:0,c}))});
+}
+const altura=()=>{const t=$('mtexto');t.style.height='';if(t.value)t.style.height=Math.min(132,t.scrollHeight+3)+'px'};
+$('mtexto').oninput=()=>{altura();$('mfala-msg').textContent=''};
+$('mtexto').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('mfala').requestSubmit()}};
+$('mfala').onsubmit=e=>{
+  e.preventDefault();const t=$('mtexto'),texto=t.value.trim();if(!texto||!mesa)return;
+  t.value='';altura();t.focus();$('mrol').scrollTop=0;$('mfala-msg').textContent=conectado?'':'Sem conexão: vai para a mesa quando a internet voltar.';
+  falar(texto).then(()=>{$('mfala-msg').textContent=''},e=>{if(!t.value){t.value=texto;altura()}$('mfala-msg').textContent='Não chegou à mesa. '+explicar(e)});
+};
 const contar=()=>{$('novas').textContent=novas||''};
 const autor=r=>(r.n||'')&&r.v?`${r.n}, rolado por ${r.j||'mestre'}`:r.n&&r.j&&r.n!==r.j?`${r.n} (${r.j})`:r.n||r.j||'Alguém';
 let tAviso=0;
 function avisar(r){
-  $('aviso').textContent=`${autor(r)} · ${r.q}: ${Object.values(r.t||{}).map(x=>(x.t?x.t+' ':'')+num(x.v)+('m' in x?`, ${x.m} Dano Mental`:'')).join('; ')}`;
+  const f=fala(r);
+  $('aviso').textContent=f!==null?`${autor(r)}: ${f.length>140?f.slice(0,140)+'…':f}`:`${autor(r)} · ${r.q}: ${Object.values(r.t||{}).map(x=>(x.t?x.t+' ':'')+num(x.v)+especiais(x.c||'').map(v=>' '+ESPECIAL[v]).join('')+('m' in x?`, ${x.m} Dano Mental`:'')).join('; ')}`;
   $('aviso').hidden=false;($('rolagem').open?$('rolagem'):document.body).append($('aviso'));clearTimeout(tAviso);tAviso=setTimeout(()=>$('aviso').hidden=true,6500);
 }
 $('aviso').onclick=()=>{$('aviso').hidden=true;if(!$('rolagem').open)abrirPainel()};
@@ -1600,15 +1681,16 @@ function gente(){
   $('mquem').replaceChildren(`${m?'Mestre: '+m+'. ':''}${j.length?`Jogadores: ${lista(j)}.`:'Ainda sem jogadores: mande o convite.'} `,el('span',{textContent:`Código: ${bonito(mesa.c)}.`,style:'white-space:nowrap'}));
 }
 function desenhar(){
-  const l=Object.entries(fontes).flatMap(([f,v])=>Object.values(v).map(r=>({r,s:f!=='pub'}))).sort((a,b)=>b.r.h-a.r.h).slice(0,150),hoje=new Date().toDateString();
+  const l=Object.entries(fontes).flatMap(([f,v])=>Object.values(v).map(r=>({r,s:f!=='pub'}))).sort((a,b)=>b.r.h-a.r.h).slice(0,200),hoje=new Date().toDateString();
   $('mrol').replaceChildren(...(l.length?l.map(({r,s})=>{
-    const q=new Date(r.h),hm=q.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),nova=r.nova;delete r.nova;
+    const q=new Date(r.h),hm=q.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),nova=r.nova,f=fala(r),hora=el('time',{textContent:q.toDateString()===hoje?hm:q.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+hm});delete r.nova;
+    if(f!==null)return el('li',{className:'fala'+(nova?' nova':'')},hora,el('span',{className:'quem',textContent:autor(r)}),': ',el('span',{className:'dito',textContent:f}));
     return el('li',{className:nova?'nova':''},
-      el('div',{className:'de'},el('span',{textContent:autor(r)}),el('time',{textContent:q.toDateString()===hoje?hm:q.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+hm})),
+      el('div',{className:'de'},el('span',{textContent:autor(r)}),hora),
       el('div',{className:'q',textContent:r.q}),
-      ...Object.values(r.t||{}).map(x=>{const v=num(+x.v||0);return el('div',{className:'res'},el('b',{textContent:v,className:v.length>3?'g4':''}),el('span',{},...('m' in x?[el('em',{textContent:`${x.t}: ${x.m} Dano Mental`})]:x.t?[el('em',{textContent:x.t==='magia'?'Magia':x.t})]:[]),x.c))}),
+      ...Object.values(r.t||{}).map(x=>{const v=num(+x.v||0);return el('div',{className:'res'},el('b',{textContent:v,className:v.length>3?'g4':''}),el('span',{},...('m' in x?[el('em',{textContent:`${x.t}: ${x.m} Dano Mental`})]:x.t?[el('em',{textContent:x.t==='magia'?'Magia':x.t})]:[]),...(especiais(x.c||'').length?[el('div',{className:'avisos'},...selos(x.c))]:[]),...contaEl(x.c||'')))}),
       ...(s?[el('span',{className:'seg',textContent:r.u!==eu.uid?'secreta: só você e quem rolou':mesa.mestre?'secreta: só você':'secreta: só você e o mestre'})]:[]));
-  }):[el('li',{className:'vazio',textContent:'As rolagens de todos aparecem aqui.'})]));
+  }):[el('li',{className:'vazio',textContent:'As rolagens e os comentários de todos aparecem aqui.'})]));
 }
 
 /* mandar a rolagem */
@@ -1630,8 +1712,8 @@ $('mconvite').onclick=async()=>{
 };
 let certo=0;
 $('mlimpar').onclick=async()=>{
-  const b=$('mlimpar');if(!certo){b.textContent='Apagar para todos?';certo=setTimeout(()=>{certo=0;b.textContent='Limpar rolagens'},4000);return}
-  clearTimeout(certo);certo=0;b.textContent='Limpar rolagens';
+  const b=$('mlimpar');if(!certo){b.textContent='Apagar para todos?';certo=setTimeout(()=>{certo=0;b.textContent='Limpar tudo'},4000);return}
+  clearTimeout(certo);certo=0;b.textContent='Limpar tudo';
   try{await F.remove(daMesa('rolagens'));await F.remove(daMesa('secretas'))}catch(e){diz(explicar(e))}
 };
 new ResizeObserver(()=>document.documentElement.style.setProperty('--hb',$('barra').offsetHeight+'px')).observe($('barra'));
