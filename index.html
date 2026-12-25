@@ -358,6 +358,11 @@ svg.art{position:absolute;inset:0;width:100%;height:100%}svg.rec{display:none}
 .r .b.passa:checked{background:radial-gradient(circle,var(--foco) 62%,transparent 65%)}
 .r .sel{appearance:none;cursor:pointer;padding:0 calc(2*var(--u))}.sel option{color:#000;background:#fff}
 .r .sel:not(:has(option:checked:not([value=""]))){color:color-mix(in srgb,var(--tinta) 50%,transparent)}
+.r .par{display:flex;align-items:center;justify-content:center;font:calc(var(--s)*var(--f,1)*var(--u))/1 Mao,"Patrick Hand",cursive;color:var(--tinta);white-space:nowrap}
+.par .pv,.par .mx{font:inherit;color:inherit;height:100%;margin:0;padding:0;border:0;border-radius:3px;background:transparent;outline:0}
+.par .pv{width:calc(var(--n,.6)*1em);text-align:center;caret-color:var(--foco)}.par .pv:hover,.par .mx:hover{background:color-mix(in srgb,var(--tinta) 9%,transparent)}.par .pv:focus{background:color-mix(in srgb,var(--foco) 9%,transparent);box-shadow:0 0 0 1.5px var(--foco)}
+.par .mx{position:relative;cursor:pointer;padding:0 .05em;text-decoration:underline dotted from-font;text-underline-offset:.16em}.par .mx::after{content:"";position:absolute;inset:-.35em -.55em -.35em 0}.par .mx:focus-visible{outline:2px solid var(--foco)}.par.passa .pv,.r .t.passa{color:var(--foco)}
+#maximo label{display:block;margin:14px 0 4px}#maximo .lin{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;margin-top:4px}#maximo .lin button{padding:0;font-size:24px}#maximo input{width:100%;min-height:44px;text-align:center;font:22px Mao,cursive;color:var(--tinta);background:transparent;border:1.5px solid color-mix(in srgb,var(--tinta) 45%,transparent);border-radius:5px 8px 5px 7px}#maximo input:focus{outline:2px solid var(--foco);outline-offset:1px}#maximo p{margin:0;line-height:1.35}#maximo #maxtotal{margin-top:12px;font-size:22px}
 .r .pts{border:0;margin:0;padding:0;background:transparent;border-radius:2px;color:var(--tinta);font:calc(var(--s,10.5)*var(--u))/1 Mao,cursive;text-align:center;cursor:pointer}
 .r .pts:hover{background:color-mix(in srgb,var(--tinta) 10%,transparent)}.r .pts:focus-visible{outline:2px solid var(--foco)}
 .r .pts.falta{color:#fff;background:#a3262a}
@@ -414,10 +419,10 @@ main{padding:0 0 32px;gap:14px;grid-template-columns:minmax(0,1fr)}
 <input id="dano1" data-c="t" class="t c" type="text" autocomplete="off" spellcheck="false" aria-label="Dano físico (1)" style="--x:65.0;--y:126.8;--w:68.0;--h:11.4;--s:9">
 <input id="dano2" data-c="t" class="t c" type="text" autocomplete="off" spellcheck="false" aria-label="Dano físico (2)" style="--x:137.0;--y:126.8;--w:60.0;--h:11.4;--s:9">
 <input id="dano3" data-c="t" class="t c" type="text" autocomplete="off" spellcheck="false" aria-label="Dano físico (bônus)" style="--x:251.0;--y:123.4;--w:102.0;--h:16.4;--s:11">
-<input id="vf" data-c="t" class="t c" type="text" autocomplete="off" spellcheck="false" aria-label="V.F." style="--x:15.0;--y:154.0;--w:32.0;--h:24.0;--s:17">
-<input id="vm" data-c="t" class="t c" type="text" autocomplete="off" spellcheck="false" aria-label="V.M." style="--x:73.0;--y:155.0;--w:34.0;--h:21.0;--s:17">
-<input id="cm" data-c="t" class="t c" type="text" autocomplete="off" spellcheck="false" aria-label="C.M." style="--x:210.0;--y:157.0;--w:33.0;--h:24.0;--s:17">
-<input id="cf" data-c="t" class="t c" type="text" autocomplete="off" spellcheck="false" aria-label="C.F." style="--x:266.0;--y:157.0;--w:64.0;--h:25.0;--s:17">
+<div class="par" style="--x:15.0;--y:154.0;--w:32.0;--h:24.0;--s:17"><input id="vf" data-c="v" class="pv" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Vida Física atual"><span aria-hidden="true">/</span><button type="button" class="mx" id="max_vf" title="Ver a conta e pôr um modificador"></button></div>
+<div class="par" style="--x:73.0;--y:155.0;--w:34.0;--h:21.0;--s:17"><input id="vm" data-c="v" class="pv" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Vida Mental atual"><span aria-hidden="true">/</span><button type="button" class="mx" id="max_vm" title="Ver a conta e pôr um modificador"></button></div>
+<div class="par" style="--x:210.0;--y:157.0;--w:33.0;--h:24.0;--s:17"><input id="cm" data-c="v" class="pv" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Carga Mental atual"><span aria-hidden="true">/</span><button type="button" class="mx" id="max_cm" title="Ver a conta e pôr um modificador"></button></div>
+<div class="par" style="--x:266.0;--y:157.0;--w:64.0;--h:25.0;--s:17"><input id="cf" data-c="v" class="pv" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Carga Física atual"><span aria-hidden="true">/</span><button type="button" class="mx" id="max_cf" title="Ver a conta e pôr um modificador"></button></div>
 <input id="arm1" data-c="t" class="t c" type="text" autocomplete="off" spellcheck="false" aria-label="Armadura 1" style="--x:129.0;--y:149.5;--w:29.0;--h:14.5;--s:12">
 <input id="arm2" data-c="t" class="t c" type="text" autocomplete="off" spellcheck="false" aria-label="Armadura 2" style="--x:161.5;--y:149.5;--w:29.0;--h:14.5;--s:12">
 <input id="arm3" data-c="t" class="t c" type="text" autocomplete="off" spellcheck="false" aria-label="Armadura 3" style="--x:129.0;--y:168.0;--w:29.0;--h:14.5;--s:12">
@@ -974,6 +979,7 @@ dialog .mod button{width:44px;padding:0;font-size:24px;line-height:1}
 <details id="rhist"><summary>Últimas rolagens</summary><ol></ol></details>
 </dialog>
 <dialog id="especial" aria-labelledby="esptit"><p><span id="esptit" class="selo"></span></p><p id="esptxt"></p><div class="bt"><button id="espnao" type="button"></button><button id="espsim" class="forte" type="button"></button></div></dialog>
+<dialog id="maximo" aria-labelledby="maxtit"><h2 id="maxtit"></h2><p id="maxconta"></p><label>Modificador<span class="lin"><button id="maxmenos" type="button" aria-label="Diminuir 1">−</button><input id="maxmod" type="text" autocomplete="off" placeholder="0"><button id="maxmais" type="button" aria-label="Aumentar 1">+</button></span></label><p id="maxtotal"></p><div class="bt"><button id="maxok" class="forte" type="button">Pronto</button></div></dialog>
 <dialog id="prancha" aria-labelledby="tprancha">
 <h2 id="tprancha">Símbolo da Escola Virtuosa</h2>
 <div id="lousa"><img alt="" hidden><svg viewBox="0 0 1000 1000" aria-hidden="true"><path class="guia" d="M500 0V1000M0 500H1000"/></svg><svg id="risco" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
@@ -991,6 +997,11 @@ const novoId=()=>'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,
 /* ---------- caber no espaço: a letra encolhe quando o texto cresce ---------- */
 const lapis=document.createElement('canvas').getContext('2d');
 function caber(e){
+  if(e.dataset.c==='v'){
+    // atual e máximo dividem a caixa: a letra encolhe pelos dois
+    lapis.font='100px Mao,"Patrick Hand",cursive';const p=e.parentElement.style,q=t=>lapis.measureText(t).width/100,a=q(e.value||'0')+.1,t=a+q('/')+q($('max_'+e.id).textContent)+.12;
+    e.style.setProperty('--n',a.toFixed(3));p.setProperty('--f',Math.max(.42,Math.min(1,(p.getPropertyValue('--w')-2)/(t*p.getPropertyValue('--s')))).toFixed(3));return;
+  }
   if(e.classList.contains('t')){
     lapis.font='100px Mao,"Patrick Hand",cursive';
     const st=e.style,precisa=lapis.measureText(e.value).width/100*+st.getPropertyValue('--s');
@@ -1033,15 +1044,16 @@ function simbolo(){
 function mostrar(){
   if(d.pref_2||d.pref_3){d.pref_1=true;delete d.pref_2;delete d.pref_3}// fichas de quando havia três
   for(const g in GRUPOS)por(g,nivel(g));
+  const tinha=Object.keys(d).length;for(const c in BARRAS)verCheia(c);
   for(const e of campos){
-    const v=d[e.id];
+    const v=d[e.id];if(e.dataset.c==='v')continue;
     if(e.type==='checkbox')e.checked=!!v;
     else if(e.dataset.c==='i')imagem(e,v);
     else if(e.dataset.c==='g')continue;
     else if(e.id==='equip')e.textContent=v||'';
     else e.value=v||'';
   }
-  simbolo();caberTudo();conferir();calar();listar();
+  const novo=barras();simbolo();caberTudo();conferir();calar();listar();if(novo&&tinha)mudou();
 }
 function anotar(e){
   const v=e.type==='checkbox'?e.checked:texto(e);
@@ -1118,7 +1130,61 @@ function conferir(){
   $('dmp').textContent=num(Object.values(DMP).reduce((a,c)=>a+(lerNum(d[c])||0),0));
   $('pa').textContent=Object.keys(ESCOLAS).reduce((a,e)=>a+ganho(nivel(e)),0);// a bolinha n da escola custa n PA
   const v=ATR[d.virtuosa_attr];alem('virtuosa_n',v?lerNum(d[v])||0:6);
+  for(const c in PERICIA)porId[c].classList.toggle('passa',(lerNum(d[c])||0)>teto(c));
 }
+/* ---------- valores máximos: a ficha calcula, e o jogador só escolhe o atual ----------
+   d.vf, d.vm, d.cm e d.cf guardam "atual/máximo"; d.vf_m e companhia, o modificador do máximo */
+const BARRAS={"vf": "Vida Física", "vm": "Vida Mental", "cm": "Carga Mental", "cf": "Carga Física"},PERICIA={"per0_0": ["Prestidigitação", "Agilidade", "atr0"], "per0_1": ["Rapidez", "Agilidade", "atr0"], "per0_2": ["Reflexos", "Agilidade", "atr0"], "per1_0": ["Atletismo", "Corpo", "atr1"], "per1_1": ["Natação", "Corpo", "atr1"], "per1_2": ["Saúde", "Corpo", "atr1"], "per2_0": ["Atk. Desarmado", "Força", "atr2"], "per2_1": ["Carregar", "Força", "atr2"], "per2_2": ["Fúria", "Força", "atr2"], "per3_0": ["Auto-Controle", "Vontade", "atr3"], "per3_1": ["Paciência", "Vontade", "atr3"], "per3_2": ["Resistir à Dor", "Vontade", "atr3"], "per4_0": ["Aparência", "Carisma", "atr4"], "per4_1": ["Enganar", "Carisma", "atr4"], "per4_2": ["Liderança", "Carisma", "atr4"], "per5_0": ["Control. Empatia", "Sanidade", "atr5"], "per5_1": ["Fé", "Sanidade", "atr5"], "per5_2": ["Ingenuidade", "Sanidade", "atr5"], "per6_0": ["Bom Senso", "Intuição", "atr6"], "per6_1": ["Memória", "Intuição", "atr6"], "per6_2": ["Percepção", "Intuição", "atr6"], "per7_0": ["Ciências", "Intelecto", "atr7"], "per7_1": ["Humanidades", "Intelecto", "atr7"], "per7_2": ["Magia", "Intelecto", "atr7"], "per8_0": ["Charada", "Análise", "atr8"], "per8_1": ["Improvisar", "Análise", "atr8"], "per8_2": ["Lógica", "Análise", "atr8"]};
+const vale=c=>Math.max(0,lerNum(d[c])||0),quem=n=>Object.keys(PERICIA).find(c=>PERICIA[c][0]===n),SAUDE=quem('Saúde'),CARREGAR=quem('Carregar');
+const bonusSaude=s=>s>=100?3:s>=67?2:s>=34?1:s>=1?0:-1,menos=n=>n<0?`− ${-n}`:`+ ${n}`;
+const CONTA={
+  vf:()=>{const s=vale(SAUDE),b=bonusSaude(s);return[1+vale(ATR.Corpo)+b,`1 + ${vale(ATR.Corpo)} (Corpo) ${menos(b)} (bônus de Saúde ${s})`]},
+  vm:()=>[1+vale(ATR.Vontade),`1 + ${vale(ATR.Vontade)} (Vontade)`],
+  cm:()=>[1+vale(ATR.Sanidade),`1 + ${vale(ATR.Sanidade)} (Sanidade)`],
+  cf:()=>{const v=vale(CARREGAR),z=Math.floor(v/10);return[8+z,`8 + ${z} (dezena de Carregar ${v})`]}
+};
+const maxDe=c=>Math.max(0,CONTA[c]()[0]+(lerNum(d[c+'_m'])||0)),lerPar=c=>{const m=/^\s*(-?\d+)(?:[.,]\d+)?\s*(?:\/\s*(-?\d+))?/.exec(d[c]||'');return m&&{at:+m[1],mx:m[2]===undefined?null:+m[2]}};
+// quem está com a vida cheia continua cheio quando o máximo muda; a carga começa em 0
+const cheia={};
+function verCheia(c){const p=lerPar(c);cheia[c]=c[0]==='v'&&(!(d[c]||'').trim()||!!p&&(p.mx===null||p.at===p.mx))}
+function barras(){
+  let mudaram=false;const escreve=Object.keys(d).length>0;
+  for(const c in BARRAS){
+    const e=porId[c],p=lerPar(c),max=maxDe(c),solto=!p&&!!(d[c]||'').trim(),at=solto?d[c]:cheia[c]?max:p?p.at:0,novo=solto?d[c]:`${at}/${max}`;
+    if(escreve&&d[c]!==novo){d[c]=novo;mudaram=true}
+    if((e!==document.activeElement||/\d/.test(e.value))&&e.value!==String(at))e.value=at;
+    const b=$('max_'+c);b.textContent=max;b.setAttribute('aria-label',`${BARRAS[c]} máxima: ${max}. Ver a conta e pôr um modificador`);
+    const fora=solto||at>max||at<0;e.parentElement.classList.toggle('passa',fora);e.title=fora&&!solto?`Passou do máximo, que é ${max}`:'';caber(e);
+  }
+  return mudaram;
+}
+function mudarAtual(c){
+  calar();const m=/^\s*(-?\d+)/.exec(c.value.replace('−','-')),max=maxDe(c.id);if(!m)return caber(c);
+  const n=Math.max(0,Math.min(max,+m[1]));d[c.id]=`${n}/${max}`;cheia[c.id]=c.id[0]==='v'&&n===max;c.value=n;mudou();
+  if(+m[1]!==n)falar(c,max?`${BARRAS[c.id]} atual vai de 0 a ${max}. Clique no ${max} para ver a conta do máximo.`:`${BARRAS[c.id]} máxima está em 0. Clique no 0 depois da barra para ver a conta.`);
+}
+tudo.addEventListener('focusout',e=>{if(e.target.dataset?.c==='v'&&!/\d/.test(e.target.value)){const p=e.target;setTimeout(()=>{if(p!==document.activeElement)barras()},0)}});
+let maxAberto='';
+function verMaximo(){
+  const c=maxAberto,m=lerNum(d[c+'_m'])||0;$('maxtit').textContent=BARRAS[c]+' máxima';$('maxconta').textContent=`${CONTA[c]()[1]} = ${CONTA[c]()[0]}`.replace('= -','= −');
+  $('maxtotal').textContent=`Máximo: ${maxDe(c)}`+(m&&CONTA[c]()[0]+m<0?' (não desce de 0)':'');
+}
+for(const c in BARRAS)$('max_'+c).onclick=()=>{
+  maxAberto=c;calar();$('maxmod').value=d[c+'_m']||'';verMaximo();const le=document.body.classList.contains('vendo');for(const i of ['maxmod','maxmenos','maxmais'])$(i).disabled=le;$('maximo').showModal();if(!le){$('maxmod').focus();$('maxmod').select()}
+};
+$('maxmod').oninput=()=>{const c=maxAberto,v=$('maxmod').value.trim(),n=lerNum(v);if(n===null)return;if(n)d[c+'_m']=v.slice(0,30);else delete d[c+'_m'];verMaximo();mudou()};
+const passoMax=q=>{const n=(lerNum($('maxmod').value)||0)+q;$('maxmod').value=n>0?'+'+n:n||'';$('maxmod').oninput()};
+$('maxmais').onclick=()=>passoMax(1);$('maxmenos').onclick=()=>passoMax(-1);$('maxok').onclick=()=>$('maximo').close();
+$('maxmod').onkeydown=e=>{if(e.key==='Enter')$('maximo').close();if(/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();passoMax(e.key==='ArrowUp'?1:-1)}};
+$('maximo').onclose=()=>caberTudo();
+
+/* a perícia vai até a dezena do seu atributo: Corpo 4, Saúde até 49; a perícia extra só tem o limite geral */
+const teto=c=>c==='extra_v'?150:PERICIA[c]?Math.min(150,vale(PERICIA[c][2])*10+9):Infinity;
+function segurar(c){
+  const v=lerNum(c.value),t=teto(c.id);if(v===null||v<=t)return'';c.value=t;const [n,atr,a]=PERICIA[c.id]||[];
+  return t===150?'As perícias vão até 150.':vale(a)?`${n} só pode ir até ${t}, porque ${atr} está em ${vale(a)}.`:`Preencha ${atr} primeiro: sem ele, ${n} só vai até ${t}.`;
+}
+
 let mudo=0;
 function calar(){$('balao').hidden=true;clearTimeout(mudo)}
 function falar(perto,txt){
@@ -1135,10 +1201,11 @@ function subir(c){
   if(nao)return falar(c,nao);
   calar();conferir();mudou();
 }
-// ao baixar um atributo, avisa quais escolas ficaram acima dele
+// ao baixar um atributo, avisa quais escolas e perícias ficaram acima do limite
 function atributoMudou(c){
   const v=lerNum(d[c.id])||0,x=Object.keys(ESCOLAS).filter(e=>ESCOLAS[e].attr===c.id&&nivel(e)>v).map(e=>`${ESCOLAS[e].nome} (nível ${nivel(e)})`);
   if(ATR[d.virtuosa_attr]===c.id&&nivel('virtuosa_n')>v)x.push(`Escola Virtuosa (nível ${nivel('virtuosa_n')})`);
+  for(const p in PERICIA)if(PERICIA[p][2]===c.id&&(lerNum(d[p])||0)>teto(p))x.push(`${PERICIA[p][0]} (${lerNum(d[p])}, e vai até ${teto(p)})`);
   if(x.length)falar(c,`Com ${Object.keys(ATR).find(k=>ATR[k]===c.id)} em ${v}, ${x.length>1?'ficam':'fica'} acima do limite: ${lista(x)}.`);
 }
 document.querySelectorAll('[data-pts]').forEach(b=>b.onclick=()=>{
@@ -1159,6 +1226,7 @@ guarda=local;
 const salvo=()=>mesa?(conectado?'Salvo':'Sem conexão: guardado aqui até voltar'):'Salvo neste navegador';
 function mudou(){
   if(vendo)return;
+  barras();
   fichas[id]={t:Date.now(),d};sujo=true;estado.dataset.v=salvo();diz('');
   clearTimeout(relogio);relogio=setTimeout(gravar,700);
 }
@@ -1191,18 +1259,20 @@ addEventListener('pagehide',()=>{if(sujo)gravar()});
 tudo.addEventListener('input',e=>{
   const c=e.target.closest('[data-c]');if(!c||/[ig]/.test(c.dataset.c))return;
   if(c.dataset.g)return subir(c);
+  if(c.dataset.c==='v')return mudarAtual(c);
   if(c.id==='prof'&&!c.checked&&nivel('pref')){c.checked=true;return falar(c,'Desmarque Preferência antes: ela exige Proficiência.')}
-  calar();caber(c);anotar(c);
-  if(/^(atr|per)\d|^virtuosa_attr/.test(c.id))conferir();
+  calar();const aviso=segurar(c);caber(c);anotar(c);
+  if(/^(atr|per)\d|^virtuosa_attr/.test(c.id))conferir();if(aviso)falar(c,aviso);
   if(c.id==='personagem')listar();
 });
 tudo.addEventListener('change',e=>{if(/^atr\d/.test(e.target.id))atributoMudou(e.target)});
 // setas ↑ ↓ somam e subtraem 1 nos campos que só têm um número
 tudo.addEventListener('keydown',e=>{
   const c=e.target;
+  if(c.dataset.c==='v'&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();c.value=(parseInt(c.value,10)||0)+(e.key==='ArrowUp'?1:-1);return mudarAtual(c)}
   if(c.classList.contains('t')&&(e.key==='ArrowUp'||e.key==='ArrowDown')&&/^\s*[+-]?\d+\s*$/.test(c.value)){
     e.preventDefault();const n=parseInt(c.value,10)+(e.key==='ArrowUp'?1:-1);
-    c.value=(c.value.trim()[0]==='+'&&n>=0?'+':'')+n;caber(c);anotar(c);if(/^(atr|per)\d/.test(c.id))conferir();if(/^atr\d/.test(c.id)){calar();atributoMudou(c)}
+    c.value=(c.value.trim()[0]==='+'&&n>=0?'+':'')+n;calar();const aviso=segurar(c);caber(c);anotar(c);if(/^(atr|per)\d/.test(c.id))conferir();if(aviso)falar(c,aviso);if(/^atr\d/.test(c.id))atributoMudou(c);
   }
 });
 if($('equip').contentEditable!=='plaintext-only')$('equip').contentEditable='true';
@@ -1259,7 +1329,7 @@ function mudarSimbolo(v){
 }
 $('virsimbolo').querySelector('button').onclick=()=>{antes=[];$('prancha').showModal()};
 $('pronto').onclick=()=>$('prancha').close();
-for(const j of ['prancha','rolagem'])$(j).addEventListener('click',e=>{if(e.target===$(j)&&e.detail){const r=$(j).getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$(j).close()}});
+for(const j of ['prancha','rolagem','maximo'])$(j).addEventListener('click',e=>{if(e.target===$(j)&&e.detail){const r=$(j).getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$(j).close()}});
 for(const f of ['caneta','reta'])$(f).onclick=()=>{ferramenta=f;for(const g of ['caneta','reta'])$(g).setAttribute('aria-pressed',g===f)};
 $('desfazer').onclick=()=>{if(!antes.length)return;const v=antes.pop();if(v)d.virsimbolo=v;else delete d.virsimbolo;simbolo();mudou()};
 $('limpar').onclick=()=>{if(d.virsimbolo)mudarSimbolo(null)};
@@ -1545,6 +1615,7 @@ function limpar(x){
     }
     else if(typeof v==='string'&&v)r[e.id]=v.slice(0,20000);
   }
+  for(const c in BARRAS){const m=x?.[c+'_m'];if(typeof m==='string'&&m.length<=30&&lerNum(m))r[c+'_m']=m}
   return r;
 }
 $('arqficha').onchange=async e=>{
@@ -1657,7 +1728,7 @@ async function abrirMesa(c){
   const f=(await prazo(F.get(caminho('mesas',c,'fichas',eu.uid)),12000)).val()||{};
   await fecharMesa();
   mesa={c,nome:i.nome,mestre:i.mestre===eu.uid,dono:i.mestre};membros={[eu.uid]:m};modo='conta';guarda=noBanco;
-  guardaLocal('starc.mesa.'+eu.uid,c);history.replaceState(null,'','#'+c);
+  guardaLocal('starc.mesa.'+eu.uid,c);history.replaceState(null,'','#'+c);window.name='starc-ficha-'+c;guardaLocal('starc.ficha',BASE);// o mapa volta para esta aba
   fichas={};gravado={};
   for(const k in f){const x=limpar(f[k].d||{});fichas[k]={t:f[k].t||0,d:x};gravado[k]=JSON.parse(JSON.stringify(x))}
   const r=reserva(),atrasadas=[];
@@ -1707,7 +1778,7 @@ function vigiarVida(){
     // se há algo digitado e ainda não salvo aqui, vale o que está sendo digitado
     if(n===aqui){if(n)gravado[k][v]=n;return}if(aqui!==salvo)return;
     if(n)d[v]=gravado[k][v]=n;else{delete d[v];delete gravado[k][v]}
-    porId[v].value=n;caber(porId[v]);
+    verCheia(v);if(barras())mudou();
   },()=>{}));
 }
 
