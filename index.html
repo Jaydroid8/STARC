@@ -33,6 +33,7 @@ body{margin:0;background:var(--mesa);color:var(--tinta);font:17px/1.3 Mao,"Patri
 #estado:empty::before{content:attr(data-v);visibility:hidden}
 </style>
 <style>
+#barra #bmapa{display:inline-flex;padding:4px 9px;background:#2e7d4c;border-color:#2e7d4c;color:#fff}#barra #bmapa:hover{background:#379159;border-color:#379159}#bmapa svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
 #barra .rolagens{gap:8px}#novas{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#c4393d;color:#fff;font-size:15px;font-weight:400}#novas:empty{display:none}
 #entrada{position:fixed;inset:0;z-index:20;overflow:auto;background:var(--mesa);display:grid;place-items:center;padding:24px 14px}
 #entrada .carta{width:min(460px,100%);background:var(--papel);color:var(--tinta);padding:26px 24px;border-radius:6px 12px 8px 14px;box-shadow:0 8px 40px #000a}
@@ -180,7 +181,7 @@ body{margin:0;background:var(--mesa);color:var(--tinta);font:17px/1.3 Mao,"Patri
 <button id="abrir" type="button" title="Abre um arquivo salvo por esta página">Abrir cópia</button>
 <button id="apagar" type="button">Apagar</button>
 <button id="livre" type="button"><svg aria-hidden="true"><use href="#dado"/></svg>Rolar 1d100</button>
-<a href="#ficha">Ficha</a><a href="#magia">Magia</a><button id="barqs" type="button" aria-pressed="false" hidden>Arquivos</button>
+<a href="#ficha">Ficha</a><a href="#magia">Magia</a><button id="barqs" type="button" aria-pressed="false" hidden>Arquivos</button><a id="bmapa" href="mapa.html" title="Mapas" aria-label="Mapas (abre em outra aba)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.500 9 4l6 2.500L21 4v13.500L15 20l-6-2.500L3 20zM9 4v13.500M15 6.500V20"/></svg></a>
 <button id="bmesa" class="rolagens" type="button" hidden>Rolagens<b id="novas"></b></button>
 <span id="estado" role="status"></span>
 </header>
@@ -1178,7 +1179,7 @@ async function trocar(k){
   await gravar();
   if(vendo){vendo=null;travar(false)}
   if(!fichas[k])fichas[k]={t:Date.now(),d:{}};
-  id=k;d=fichas[k].d;mostrar();
+  id=k;d=fichas[k].d;mostrar();vigiarVida();
   try{localStorage.setItem('starc.ultima',k)}catch{}
 }
 addEventListener('visibilitychange',()=>{if(document.hidden&&sujo)gravar()});
@@ -1649,7 +1650,7 @@ async function abrirMesa(c){
   for(const k in f){const x=limpar(f[k].d||{});fichas[k]={t:f[k].t||0,d:x};gravado[k]=JSON.parse(JSON.stringify(x))}
   const r=reserva(),atrasadas=[];
   for(const k in r)if(!fichas[k]||fichas[k].t<r[k].t){fichas[k]={t:r[k].t,d:limpar(r[k].d)};atrasadas.push(k)}
-  document.body.classList.add('com-mesa');$('bmesa').hidden=$('barqs').hidden=false;$('bmesa').firstChild.textContent='Rolagens';$('rsegl').hidden=false;$('rsegc').checked=false;
+  document.body.classList.add('com-mesa');$('bmesa').hidden=$('barqs').hidden=$('bmapa').hidden=false;$('bmapa').href='mapa.html#'+c;$('bmapa').target='starc-mapa-'+c;$('bmesa').firstChild.textContent='Rolagens';$('rsegl').hidden=false;$('rsegc').checked=false;
   $('mnome').textContent=mesa.nome;$('mlimpar').hidden=!mesa.mestre;$('mtexto').value='';$('mfala-msg').textContent='';altura();
   $('rsegl').querySelector('span').textContent=mesa.mestre?'Rolar em segredo (só você vê)':'Rolar em segredo (só você e o mestre veem)';
   novas=0;contar();gente();desenhar();ouvir();
@@ -1660,7 +1661,7 @@ async function abrirMesa(c){
 }
 async function fecharMesa(){
   if(!mesa)return;
-  await gravar();ouvindo.forEach(f=>f());ouvindo=[];ouvidos={};zerarArqs();
+  await gravar();ouvindo.forEach(f=>f());ouvindo=[];ouvidos={};zerarArqs();soltaVida();$('bmapa').hidden=true;
   if(vendo){vendo=null;travar(false)}
   mesa=null;todas={};fontes={};carregadas={};membros={};fichas={};gravado={};vistos.clear();sujo=false;id='';d={};
   document.body.classList.remove('com-mesa');$('mesa').classList.remove('aberta');tudo.inert=true;history.replaceState(null,'',BASE);
@@ -1676,13 +1677,27 @@ const noBanco={
     reservar(k,f);
     const antes=gravado[k]||{},p={},r=`mesas/${mesa.c}/fichas/${eu.uid}/${k}`,chave=chaveReserva();
     for(const c of new Set([...Object.keys(antes),...Object.keys(f.d)]))if(JSON.stringify(antes[c])!==JSON.stringify(f.d[c]))p[`${r}/d/${c}`]=f.d[c]??null;
-    p[r+'/t']=f.t;gravado[k]=JSON.parse(JSON.stringify(f.d));
+    p[r+'/t']=f.t;if(k===id&&!vendo)falarComo();gravado[k]=JSON.parse(JSON.stringify(f.d));
     const q=F.update(F.ref(db),p).then(()=>{if(mesa&&chaveReserva()===chave&&reserva()[k]?.t===f.t)reservar(k,null)},e=>{gravado[k]=antes;throw e});
     if(!conectado){q.catch(()=>{});return Promise.resolve()}
     return prazo(q,5000).catch(e=>{if(e.message!=='prazo')throw e});
   },
   async tirar(k){reservar(k,null);delete gravado[k];await prazo(F.remove(daMesa('fichas',eu.uid,k)),5000).catch(e=>{if(e.message!=='prazo')throw e})}
 };
+
+/* V.F. e V.M. também mudam no mapa (pelo dono ou pelo mestre): a ficha aberta acompanha */
+let vidaOuve=[];
+const soltaVida=()=>{vidaOuve.forEach(f=>f());vidaOuve=[]},falarComo=()=>guardaLocal('starc.nome.'+mesa.c,(d.personagem||'').trim().slice(0,60));
+function vigiarVida(){
+  soltaVida();if(!mesa||vendo)return;const k=id,c=mesa.c;falarComo();
+  for(const v of ['vf','vm'])vidaOuve.push(F.onValue(daMesa('fichas',eu.uid,k,'d',v),s=>{
+    if(mesa?.c!==c||id!==k||vendo||!gravado[k])return;const n=s.val()||'',aqui=d[v]||'',salvo=gravado[k][v]||'';
+    // se há algo digitado e ainda não salvo aqui, vale o que está sendo digitado
+    if(n===aqui){if(n)gravado[k][v]=n;return}if(aqui!==salvo)return;
+    if(n)d[v]=gravado[k][v]=n;else{delete d[v];delete gravado[k][v]}
+    porId[v].value=n;caber(porId[v]);
+  },()=>{}));
+}
 
 /* o mestre abre a ficha de um jogador: só leitura, ao vivo */
 const travar=v=>{campos.forEach(e=>e.inert=v);document.body.classList.toggle('vendo',v);$('faixa').hidden=!v};
@@ -1829,7 +1844,7 @@ function fecharDir(){
   document.body.classList.remove('nos-arquivos');$('dir').hidden=true;$('barqs').setAttribute('aria-pressed','false');caberTudo();scrollTo(0,0);
 }
 $('barqs').onclick=()=>$('dir').hidden?abrirDir():fecharDir();$('dirsair').onclick=fecharDir;
-document.querySelectorAll('#barra a').forEach(a=>a.addEventListener('click',()=>fecharDir()));
+document.querySelectorAll('#barra a[href^="#"]').forEach(a=>a.addEventListener('click',()=>fecharDir()));
 for(const [i,ev] of [['nova','click'],['abrir','click'],['fichas','change']])$(i).addEventListener(ev,fecharDir);
 function ouvirArqs(){
   const c=arqMesa=mesa.c,o=(q,f)=>ouvindo.push(F.onValue(q,s=>{if(mesa?.c===c){f(s.val()||{});arqErro='';arqDepois()}},e=>{if(mesa?.c===c){arqErro=e;arqFalha(e);arqDepois()}}));
