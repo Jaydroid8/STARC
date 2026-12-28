@@ -184,6 +184,50 @@ html,body{height:100%}body{overflow:hidden;display:flex;flex-direction:column}
 #ferr{left:6px;top:6px}#ferr button{width:38px;height:36px}#dica{left:56px;right:8px;transform:none;top:6px;max-width:none}#zoom{right:6px;bottom:6px}#estilo{bottom:58px;gap:5px 10px;padding:6px 9px}
 #props,#ajuste{left:6px!important;right:6px!important;top:auto!important;bottom:6px!important;width:auto;max-height:52%;overflow:auto}#topo .rolagens{margin-left:auto}#est:empty{display:none}#aviso{bottom:70px}}
 </style>
+<style>
+/* ---------- músicas: bloco igual no index.html e no mapa.html ---------- */
+#bmus{position:relative}#bmus.on::after{content:"";position:absolute;right:4px;top:4px;width:9px;height:9px;border-radius:50%;background:#4fbf7c;box-shadow:0 0 0 2px var(--mesa)}
+#musicas{--fio:color-mix(in srgb,var(--tinta) 45%,transparent);--fino:color-mix(in srgb,var(--tinta) 22%,transparent);box-sizing:border-box;width:min(620px,96vw);max-width:none;height:min(780px,92vh);height:min(780px,92dvh);max-height:none;margin:auto;padding:0;border:0;overflow:hidden;background:var(--papel);color:var(--tinta);border-radius:6px 12px 8px 14px;box-shadow:0 10px 60px #000c;font:19px/1.3 Mao,cursive}
+#musicas[open]{display:flex;flex-direction:column}#musicas::backdrop{background:#000a}
+#musicas header{flex:none;display:flex;align-items:center;gap:10px;padding:12px 12px 6px 20px}#musicas h2{flex:1;margin:0;font-size:28px;font-weight:400;line-height:1.1}
+#musicas button,#mpop button{font:inherit;line-height:1.2;min-height:44px;padding:4px 14px;cursor:pointer;color:var(--tinta);background:transparent;border:1.5px solid color-mix(in srgb,var(--tinta) 45%,transparent);border-radius:5px 9px 6px 10px}
+#musicas button:hover:not(:disabled),#mpop button:hover{border-color:var(--tinta)}#musicas button:disabled{opacity:.4;cursor:default}#musicas .forte,#mpop .forte{background:var(--tinta);color:var(--papel)}
+#musicas :focus-visible,#mpop :focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+#musicas svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#musicas .cheio{fill:currentColor}
+#musicas .q{flex:none;display:grid;place-items:center;width:44px;padding:0}#musicas #mufechar{font-size:24px;border-color:transparent}
+#mutoca{flex:none;padding:4px 20px 14px;border-bottom:2px solid var(--tinta)}
+#mutoca .nome{margin:0;font-size:23px;line-height:1.15;overflow-wrap:anywhere}#mutoca .onde{margin:2px 0 0;font-size:16px;opacity:.8;overflow-wrap:anywhere}#mutoca .onde:empty{display:none}
+#mutempo{margin-bottom:-4px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:16px;font-variant-numeric:tabular-nums}
+#mubots{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:7px}#mubots [aria-pressed=true]{background:var(--tinta);color:var(--papel)}#murep{display:inline-flex;align-items:center;gap:8px}
+#muvol{display:flex;align-items:center;gap:8px;margin-top:8px}#muvol>span{flex:none;font-size:17px}#muvol .xis,#muvol .mudo .ondas{display:none}#muvol .mudo .xis{display:inline}
+#musicas input[type=range]{appearance:none;flex:1;width:100%;min-width:0;height:36px;margin:0;background:transparent;cursor:pointer;outline:0}#musicas input[type=range]:disabled{cursor:default}
+#musicas input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--tinta) var(--v,0%),color-mix(in srgb,var(--tinta) 28%,var(--papel)) var(--v,0%))}#musicas input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--tinta) var(--v,0%),color-mix(in srgb,var(--tinta) 28%,var(--papel)) var(--v,0%))}
+#musicas input[type=range]::-webkit-slider-thumb{appearance:none;box-sizing:border-box;width:22px;height:22px;margin-top:-8px;border:2px solid var(--tinta);border-radius:50%;background:var(--papel)}#musicas input[type=range]::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px;border:2px solid var(--tinta);border-radius:50%;background:var(--papel)}
+#musicas input[type=range]:disabled::-webkit-slider-thumb{visibility:hidden}#musicas input[type=range]:disabled::-moz-range-thumb{visibility:hidden}
+#musicas input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--foco);outline-offset:2px}#musicas input[type=range]:focus-visible::-moz-range-thumb{outline:2px solid var(--foco);outline-offset:2px}
+#murol{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 20px 22px;scrollbar-width:thin}
+#mulivre{display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 8px;cursor:pointer;font-size:18px;line-height:1.15}#mulivre input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--tinta);border-radius:50%;background:var(--cinza);cursor:inherit}#mulivre input:checked{background:radial-gradient(circle,var(--tinta) 55%,transparent 60%)}
+#muabas{display:flex;gap:7px;margin:0 0 12px}#muabas [aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+#mubusca{display:flex;gap:7px;margin:0 0 6px}#musicas input[type=text],#musicas input[type=search]{flex:1;width:100%;min-width:0;min-height:44px;padding:4px 12px;font:19px Mao,cursive;color:var(--tinta);background:transparent;border:1.5px solid color-mix(in srgb,var(--tinta) 45%,transparent);border-radius:6px 9px 5px 8px}#musicas input[type=text]:focus,#musicas input[type=search]:focus{outline:2px solid var(--foco);outline-offset:1px}
+#mumsg{margin:8px 0;font-size:17px;line-height:1.35}#mumsg:empty{display:none}#musicas a{color:inherit}
+#musicas details{border-bottom:1.5px solid var(--fino)}#musicas summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-size:21px;line-height:1.15;list-style:none}#musicas summary::-webkit-details-marker{display:none}
+#musicas summary::before{content:"";flex:none;width:8px;height:8px;margin:0 3px 0 2px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}#musicas details[open]>summary::before{transform:rotate(45deg)}
+#musicas summary span{flex:1;overflow-wrap:anywhere}#musicas summary small{font-size:16px;opacity:.75}
+#musicas ul,#musicas ol{list-style:none;margin:0;padding:0}#musicas details ul{padding:0 0 10px}
+#musicas .fx{display:flex;align-items:center;gap:10px;width:100%;padding:4px 10px 4px 12px;text-align:start;border-color:transparent}#musicas .fx:hover{border-color:transparent!important;background:color-mix(in srgb,var(--tinta) 10%,transparent)}
+#musicas .fx svg{flex:none;width:17px;height:17px;opacity:.7}#musicas .fx span{flex:1;overflow-wrap:anywhere}#musicas .fx small{flex:none;font-size:16px;opacity:.75}
+#musicas .fx[aria-current=true]{background:light-dark(#d9ecdf,#234231)}#musicas .fx[aria-current=true] svg{opacity:1}
+#musicas .sl{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:8px 0;border-bottom:1.5px solid var(--fino)}#musicas .sl>span{flex:1 1 170px;font-size:21px;line-height:1.15;overflow-wrap:anywhere}#musicas .sl small{display:block;font-size:16px;opacity:.75}
+#mued{margin:0 0 14px;padding:12px 14px 14px;border:1.5px dashed var(--fio);border-radius:6px 10px 7px 11px}#mued label{display:block;font-size:17px}#mued label input{margin-top:3px}
+#mued li{display:flex;align-items:center;gap:5px;padding:4px 0;border-bottom:1.5px solid var(--fino)}#mued li span{flex:1;padding-right:4px;line-height:1.15;overflow-wrap:anywhere}#mued li .falta{color:var(--foco)}#mued li button{flex:none;width:40px;min-height:40px;padding:0}
+#mued .vz{padding:10px 0;font-size:17px;opacity:.8}#mued .bt{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px;margin-top:12px}#mued .bt :last-child{margin-left:auto}
+/* pedidos dos jogadores e avisos curtos */
+#mpop{position:fixed;z-index:12;left:50%;top:calc(var(--hb,60px) + 10px);transform:translateX(-50%);display:grid;gap:8px;width:min(400px,calc(100vw - 24px));pointer-events:none;font:18px/1.3 Mao,cursive;text-align:start}
+#mpop>div{pointer-events:auto;padding:12px 15px;background:var(--papel);color:var(--tinta);border:2px solid var(--tinta);border-radius:6px 12px 8px 14px;box-shadow:0 5px 24px #0009;overflow-wrap:anywhere}#mpop p{margin:0}#mpop b{font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}#mpop .bt{display:flex;gap:8px;margin-top:10px}#mpop .bt button{flex:1}
+@media(prefers-reduced-motion:no-preference){#mpop>div{animation:mdesce .22s ease-out}@keyframes mdesce{from{opacity:0;transform:translateY(-10px)}}}
+@media(max-width:560px){#musicas header{padding:10px 8px 4px 14px}#mutoca{padding:2px 14px 12px}#murol{padding:10px 14px 20px}#mutoca .nome{font-size:21px}}
+@media print{#musicas,#mpop{display:none!important}}
+</style>
 </head>
 <body>
 <section id="entrada" aria-labelledby="ent-tit"><div class="carta">
@@ -202,6 +246,7 @@ html,body{height:100%}body{overflow:hidden;display:flex;flex-direction:column}
 <button id="bajuste" type="button" aria-expanded="false" hidden>Escala</button>
 <span id="est" role="status"></span>
 <button id="tema" type="button"><svg class="ic" style="width:25px;height:25px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8.500" r="3"/><path d="M8.500 1.800v1.400M8.500 13.800v1.400M1.800 8.500h1.400M13.800 8.500h1.400M3.800 3.800l1 1M13.200 3.800l-1 1M3.800 13.200l1-1"/><path d="M21.600 17.800a5.700 5.700 0 1 1-6.400-7.600 4.700 4.700 0 0 0 6.400 7.600z"/></svg></button>
+<button id="bmus" type="button" title="Músicas" aria-label="Músicas" hidden><svg class="ic" style="width:25px;height:25px" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.200 17.500V5.800l10-2.300v11.700"/><circle cx="6.600" cy="17.500" r="2.600"/><circle cx="16.600" cy="15.200" r="2.600"/></svg></button>
 <button id="bmesa" class="rolagens" type="button">Rolagens<b id="novas"></b></button>
 </header>
 <main id="gal" hidden><div class="c">
@@ -651,7 +696,7 @@ async function entrou(u){
   mesa={c,nome:i.nome,mestre:i.mestre===u.uid,dono:i.mestre};membros={[u.uid]:m};history.replaceState(null,'','#'+c);
   window.name='starc-mapa-'+c;$('bficha').href=(pegaLocal('starc.ficha')||FICHA)+'#'+c;$('bficha').target='starc-ficha-'+c;// volta para a aba da ficha, se ela estiver aberta
   $('mnome').textContent=mesa.nome;$('entrada').hidden=true;$('topo').hidden=false;$('fnovo').hidden=$('mlimpar').hidden=!mesa.mestre;pintarComo();
-  falaComo();gente();desenhar();ouvir();
+  falaComo();gente();desenhar();ouvir();Musica.abrir();
 }
 // quem comenta por aqui fala como o personagem aberto na ficha
 const falaComo=()=>{d={personagem:pegaLocal('starc.nome.'+mesa.c)}};
@@ -1448,6 +1493,258 @@ addEventListener('keyup',e=>{if(e.key===' '){espaco=false;mao(fer==='sel'||fer==
 addEventListener('blur',()=>{espaco=false});
 const pedir=()=>{if(mapa)quadrar()};
 document.fonts.load('20px Mao').then(pedir,()=>{});
+/* ---------- músicas da mesa: bloco igual no index.html e no mapa.html ----------
+   Os arquivos ficam no GitHub, na pasta "musicas" ao lado do index.html; cada subpasta vira uma categoria.
+   A lista das pastas vem da API pública do GitHub e fica guardada no navegador por 5 minutos.
+   O Firebase só guarda o que está tocando; cada navegador baixa a música do site e acerta o ponto pelo relógio do servidor.
+   mesas/{código}/musica        n (número da vez), f (arquivo), h (hora em que o segundo 0 tocou), p (segundo em que parou, se está pausada),
+                                r (repetir), l e i (setlist e posição nela), x (faixa avulsa no meio da setlist), j (quem escolheu)
+   mesas/{código}/musicalivre   true quando os jogadores trocam sem pedir
+   mesas/{código}/setlists/{id} n (nome), o (ordem), m (arquivos): só o mestre lê
+   mesas/{código}/pedidos/{uid} f, h, j, e r ('sim' ou 'nao') com a resposta do mestre                                                   */
+const Musica=(()=>{
+  const PASTA='musicas',ACEITA=/\.(mp3|m4a|aac|ogg|oga|opus|wav|flac|webm)$/i,ESPERA_LISTA=300000,FOLGA=1200;
+  const liso=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),icone=(d,c='')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const I={toca:icone('<path d="M7 4.500v15l12-7.500z"/>','cheio'),pausa:icone('<path d="M8 5v14M16 5v14" stroke-width="3.400"/>'),para:icone('<path d="M6 6h12v12H6z"/>','cheio'),antes:icone('<path d="M18 5v14L8 12z" class="cheio"/><path d="M6 5v14"/>'),depois:icone('<path d="M6 5v14l10-7z" class="cheio"/><path d="M18 5v14"/>'),
+    rep:icone('<path d="M4 11V9.500A3.500 3.500 0 0 1 7.500 6H19M16 3l3 3-3 3M20 13v1.500a3.500 3.500 0 0 1-3.500 3.500H5M8 21l-3-3 3-3"/>'),mais:icone('<path d="M12 5v14M5 12h14"/>'),
+    alto:icone('<path d="M4 9.500v5h3.500L12.500 19V5L7.500 9.500z"/><path class="ondas" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="xis" d="M16 9.500l5 5M21 9.500l-5 5"/>')};
+  const bot=(t,f,p={})=>{const b=el('button',{type:'button',onclick:f,...p});b.append(t);return b},botI=(i,rot,f,p={})=>{const b=el('button',{type:'button',className:'q',innerHTML:i,title:rot,onclick:f,...p});b.setAttribute('aria-label',rot);return b};
+  const minutos=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},quantas=n=>n===1?'1 música':n+' músicas';
+
+  /* ----- a lista, direto das pastas do GitHub ----- */
+  const partes=f=>String(f).split('/'),valida=f=>{const p=partes(f);return p.length>1&&liso(p[0])===PASTA&&ACEITA.test(f)&&p.every(x=>x&&x!=='.'&&x!=='..')};
+  const nomeDe=f=>partes(f).pop().replace(ACEITA,'').replace(/_+/g,' ').trim(),pastaDe=f=>partes(f).slice(1,-1).map(x=>x.replace(/_+/g,' ')).join(' / ');
+  const endereco=f=>new URL(partes(f).map(encodeURIComponent).join('/'),location.href.split('#')[0]).href;
+  // o endereço dono.github.io/repositório/ já diz qual é o repositório
+  function repositorio(){const m=/^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname),p=location.pathname.split('/')[1]||'';return m?`${m[1]}/${!p||/\.html?$/i.test(p)?m[1]+'.github.io':decodeURIComponent(p)}`:''}
+  let arquivos=null,erroLista='',buscando=null,horaLista=0;
+  function guardada(){try{const g=JSON.parse(pegaLocal('starc.musicas'));if(g&&g.r===repositorio()&&Array.isArray(g.l)){arquivos=g.l.filter(valida);horaLista=+g.h||0}}catch{}}
+  function buscarLista(ja){
+    if(!arquivos)guardada();if(buscando)return buscando;if(!ja&&arquivos&&Date.now()-horaLista<ESPERA_LISTA)return Promise.resolve();
+    const r=repositorio();if(!r){erroLista='A lista de músicas vem do GitHub: abra a página pelo endereço do site (github.io).';pintarLista();return Promise.resolve()}
+    buscando=(async()=>{
+      try{
+        const q=await prazo(fetch(`https://api.github.com/repos/${r}/git/trees/HEAD?recursive=1`,{cache:ja?'no-cache':'default'}),15000);
+        if(q.status===403||q.status===429)throw'O GitHub só deixa consultar a lista 60 vezes por hora em cada internet. Tente de novo daqui a pouco.';
+        if(q.status===404)throw'O GitHub não achou o repositório do site. Ele precisa ser público.';if(!q.ok)throw`O GitHub respondeu com o erro ${q.status}. Tente de novo daqui a pouco.`;
+        // o GitHub Pages não publica o que começa com ponto, _ ou #
+        const l=((await q.json()).tree||[]).filter(x=>x.type==='blob'&&valida(x.path)&&!partes(x.path).some(p=>/^[._#]/.test(p))).map(x=>x.path);
+        arquivos=l;horaLista=Date.now();erroLista='';guardaLocal('starc.musicas',JSON.stringify({r,h:horaLista,l}));
+      }catch(e){erroLista=typeof e==='string'?e:'Não consegui falar com o GitHub. Confira a internet e tente de novo.'}
+      buscando=null;pintarLista();
+    })();
+    pintarLista();return buscando;
+  }
+
+  /* ----- estado ----- */
+  let est=null,setl=null,livre=false,meu=null,peds={},desvio=0,ouve=[],aberta=false,semRegras=false;
+  const agora=()=>Date.now()+desvio,soEla=e=>!!e.r&&!e.l,novoN=()=>Math.random().toString(36).slice(2,12);
+  const ponto=(e,d)=>{let s=typeof e.p==='number'?e.p:(agora()-e.h)/1000;if(soEla(e)&&d>0&&s>0)s%=d;return s};
+  const repete=()=>est?!!est.r:pegaLocal('starc.musica.repete')!=='0',faixasDe=s=>Object.values(s?.m||{}).filter(valida);
+  const recusou=e=>{const c=String(e?.code||e?.message||e);avisa(/permission.denied/i.test(c)?mesa?.mestre?'O Firebase recusou: falta colar o novo regras.json em Realtime Database, aba Rules, e clicar em Publish.':'O Firebase recusou. Peça para o mestre conferir as regras.':explicar(e),9000)};
+  const grava=p=>F.update(daMesa(),p).catch(recusou);
+  const vez=(f,o={})=>{const e={n:novoN(),f,h:Math.round(agora()+FOLGA),r:repete()};for(const k in o)if(o[k]!==undefined&&o[k]!==''&&o[k]!==false)e[k]=o[k];return e};
+  // no meio de uma setlist, a escolha de um jogador toca uma vez e a setlist continua depois
+  const noMeio=()=>est?.l?{l:est.l,i:est.i,x:true}:{},meuNome=()=>(membros[eu.uid]?.nome||'').slice(0,40);
+  const parar=()=>grava({musica:null});
+  function tocarLista(id,i=0){const m=faixasDe(setl?.[id]);if(m[i])grava({musica:vez(m[i],{l:id,i})})}
+  function andar(n,passo,mao){
+    if(!mesa?.mestre||!est||est.n!==n)return;if(est.l&&setl===null)return void setTimeout(()=>andar(n,passo,mao),1000);
+    const m=est.l?faixasDe(setl[est.l]):[];if(!m.length)return parar();
+    let i=Math.max(0,+est.i||0);if(!est.x&&m[i]!==est.f){const k=m.indexOf(est.f);i=k<0?i-1:k}// a setlist pode ter sido editada
+    let k=est.x&&passo<0?i:i+passo;if(k>=m.length){if(!est.r&&!mao)return parar();k=0}if(k<0)k=m.length-1;
+    grava({musica:vez(m[k],{l:est.l,i:k})});
+  }
+  function pausar(){if(!est)return;const d=durando();if(typeof est.p==='number'){const {p,...e}=est;grava({musica:{...e,h:Math.round(agora()+200-p*1000)}})}else grava({musica:{...est,p:Math.max(0,+ponto(est,d).toFixed(2))}})}
+  function irPara(s){if(!est)return;grava({musica:typeof est.p==='number'?{...est,p:+s.toFixed(2)}:{...est,h:Math.round(agora()-s*1000)}})}
+  function repetir(){
+    const r=!repete();guardaLocal('starc.musica.repete',r?'1':'0');if(!est)return pintar();
+    // depois de algumas voltas, o segundo 0 passa a ser o da volta atual
+    const s=ponto(est,durando());grava({musica:{...est,r,...(typeof est.p!=='number'&&{h:Math.round(agora()-s*1000)})}});
+  }
+  function escolher(f){
+    if(mesa.mestre)return grava({musica:vez(f)});
+    if(livre)return grava({musica:vez(f,{...noMeio(),j:meuNome()})});
+    grava({['pedidos/'+eu.uid]:{f,h:F.serverTimestamp(),j:meuNome()}});
+  }
+
+  /* ----- tocar: uma aba só por navegador, depois do primeiro clique na página ----- */
+  let vol=lerVol(),turno=null,dono=false,preso=false,faixa=null,saindo=null,medida=null,erros=0,cx=null,iniciado=false;
+  function lerVol(){const m=/^(-?)(\d{1,3})$/.exec(pegaLocal('starc.musica'));return m?{v:Math.min(100,+m[2]),mudo:!!m[1]}:{v:50,mudo:false}}
+  const forca=()=>vol.mudo?0:Math.pow(vol.v/100,1.6),fixo=(()=>{const a=new Audio();a.volume=.5;return a.volume!==.5})();// no iPhone o volume só muda pelo Web Audio
+  const caixas=[0,1].map(()=>{const a=new Audio();a.preload='auto';a.k=1;return a});
+  const nivel=a=>{const g=forca()*a.k;if(a.g)a.g.gain.value=g;else{a.volume=Math.min(1,g)}a.muted=vol.mudo};
+  function subir(a,ate,ms,fim){clearInterval(a.t);const de=a.k,t0=performance.now();a.t=setInterval(()=>{const x=Math.min(1,(performance.now()-t0)/ms);a.k=de+(ate-de)*x;nivel(a);if(x===1){clearInterval(a.t);fim?.()}},50)}
+  const calar=a=>{clearInterval(a.t);a.pause();a.removeAttribute('src');a.load()};
+  // Safari só deixa tocar depois um elemento que já tocou dentro de um clique
+  function iniciar(){
+    if(iniciado)return;iniciado=true;
+    if(fixo)try{cx=new(window.AudioContext||window.webkitAudioContext)();for(const a of caixas){a.g=cx.createGain();cx.createMediaElementSource(a).connect(a.g);a.g.connect(cx.destination)}}catch{}
+    const b=new Uint8Array(844),v=new DataView(b.buffer),t=(p,s)=>[...s].forEach((c,i)=>b[p+i]=c.charCodeAt(0));t(0,'RIFF');v.setUint32(4,836,true);t(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);t(36,'data');v.setUint32(40,800,true);b.fill(128,44);
+    const mudo='data:audio/wav;base64,'+btoa(String.fromCharCode(...b));for(const a of caixas)if(a!==faixa?.a){a.src=mudo;a.play().catch(()=>{})}
+  }
+  function gesto(e){
+    if(!mesa||!aberta)return;if(e.type)iniciar();cx?.resume().catch(()=>{});
+    if(!turno){
+      const meuT=turno={fim:()=>{}};
+      const entra=()=>{if(turno!==meuT)return;dono=true;tiraDica();sincronizar();pintar()};
+      if(!navigator.locks)entra();else navigator.locks.request('starc-musica '+mesa.c,()=>new Promise(ok=>{if(turno!==meuT)return ok();meuT.fim=ok;entra()})).catch(()=>{});
+    }
+    if(preso&&dono){preso=false;sincronizar()}
+  }
+  for(const e of ['pointerup','click','keydown'])addEventListener(e,gesto,{capture:true,passive:true});
+  function largar(){const f=faixa;if(!f)return;faixa=null;clearTimeout(f.t);saindo=f.a;if(f.a.paused||document.hidden)calar(f.a);else subir(f.a,0,900,()=>calar(f.a))}
+  function carregar(e){
+    const a=caixas.find(c=>c!==saindo)||caixas[0];clearInterval(a.t);a.k=1;a.src=endereco(e.f);nivel(a);return faixa={n:e.n,f:e.f,a,t:0,acertos:0,ligou:false};
+  }
+  function sincronizar(folga=.35){
+    if(!aberta||!dono||!est||!valida(est.f))return largar();
+    if(faixa?.n!==est.n){largar();carregar(est)}
+    const a=faixa.a;a.loop=soEla(est);clearTimeout(faixa.t);if(a.readyState<1)return;
+    const d=a.duration,t=ponto(est,d);
+    if(typeof est.p==='number'){a.pause();if(Math.abs(a.currentTime-t)>.3)a.currentTime=Math.min(t,d||t);return}
+    if(t<0){if(a.currentTime>0)a.currentTime=0;faixa.t=setTimeout(sincronizar,-t*1000);return}
+    if(d>0&&isFinite(d)&&!a.loop&&t>=d-.05)return acabou(est.n);
+    if(Math.abs(a.currentTime-t)>folga){a.currentTime=t;if(!faixa.ligou&&t>1.5){a.k=0;nivel(a);subir(a,1,500)}}
+    if(a.paused)a.play().then(()=>{if(faixa?.a===a)faixa.ligou=true;preso=false},x=>{if(x.name==='NotAllowedError'){preso=true;verDica()}});
+  }
+  function acabou(n){if(est?.n===n)andar(n,1);pintar()}
+  for(const a of caixas){
+    const minha=()=>faixa?.a===a&&a.src&&!a.src.startsWith('data:');
+    a.addEventListener('loadedmetadata',()=>{if(minha()){sincronizar();pintar()}});
+    a.addEventListener('playing',()=>{if(!minha())return;erros=0;if(faixa.acertos++<4)sincronizar()});// carregar pode ter atrasado
+    a.addEventListener('ended',()=>{if(minha())acabou(faixa.n)});
+    a.addEventListener('error',()=>{
+      if(!minha())return;const n=faixa.n,f=faixa.f,volta=()=>{if(est?.n===n&&faixa?.n===n){faixa=null;sincronizar()}};
+      if(a.error?.code===2&&!faixa.voltou){const x=faixa;setTimeout(()=>{if(faixa===x){volta();if(faixa)faixa.voltou=true}},3000);return}
+      avisa(`Não consegui tocar "${nomeDe(f)}". ${mesa.mestre?'Se você enviou agora, espere uns 2 minutos; se renomeou ou apagou, escolha de novo.':''}`,7000);
+      if(mesa.mestre&&est?.l&&++erros<=faixasDe(setl?.[est.l]).length)setTimeout(()=>andar(n,1),3000);
+    });
+  }
+  // a aba que não toca só mede a música: serve para mostrar o tempo e, no mestre, para a setlist não parar
+  function medir(){
+    if(!est||!valida(est.f)||(faixa&&faixa.f===est.f)||!(mesa?.mestre||dlg.open))return;if(medida?.f===est.f)return;
+    if(medida)calar(medida.a);const a=new Audio(),f=est.f;a.preload='metadata';medida={f,a};a.addEventListener('loadedmetadata',()=>pintar());a.src=endereco(f);
+  }
+  const durando=()=>{const a=est&&faixa?.f===est.f?faixa.a:est&&medida?.f===est.f?medida.a:null;return a&&isFinite(a.duration)?a.duration:0};
+  setInterval(()=>{
+    if(!aberta)return;if(faixa&&est&&typeof est.p!=='number'){faixa.acertos=0;sincronizar(1.1)}
+    const d=durando();if(!faixa&&mesa.mestre&&est&&typeof est.p!=='number'&&!soEla(est)&&d>0&&ponto(est,d)>d+3)andar(est.n,1);
+    verDica();
+  },5000);
+  function porVol(v,mudo,guarda){vol={v:v||vol.v||50,mudo};if(guarda)guardaLocal('starc.musica',(mudo?'-':'')+vol.v);caixas.forEach(nivel);pintarVol()}
+  addEventListener('storage',e=>{if(e.key==='starc.musica'){vol=lerVol();caixas.forEach(nivel);pintarVol()}});
+
+  /* ----- avisos e pedidos ----- */
+  const pop=el('div',{id:'mpop'}),dlg=el('dialog',{id:'musicas'});dlg.setAttribute('aria-labelledby','mutit');pop.setAttribute('role','status');document.body.append(dlg,pop);
+  // com uma janela aberta, só o que está dentro dela recebe clique
+  const lugar=()=>{const d=[...document.querySelectorAll('dialog[open]')].filter(x=>!/^(plateia|apice|especial)$/.test(x.id)).at(-1)||document.body;if(pop.parentNode!==d)d.append(pop)};
+  new MutationObserver(lugar).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+  function avisa(t,ms=6000){pop.querySelector('.recado')?.remove();const d=el('div',{className:'recado'},el('p',{textContent:t}));lugar();pop.append(d);setTimeout(()=>d.remove(),ms)}
+  let dica=null;const tiraDica=()=>{dica?.remove();dica=null};
+  async function verDica(){
+    if(!aberta||!est||typeof est.p==='number'||vol.mudo||(dono&&!preso))return tiraDica();if(dica)return;
+    const h=navigator.locks&&!preso?(await navigator.locks.query()).held:[];if(!aberta||(dono&&!preso)||dica||h.some(x=>x.name==='starc-musica '+mesa.c))return;// outra aba já está tocando
+    dica=el('div',{},el('p',{textContent:'Tem música tocando na mesa. Clique em qualquer lugar para ouvir.'}));lugar();pop.append(dica);
+  }
+  function pintarPedidos(){
+    const l=mesa?.mestre?Object.entries(peds).filter(([,p])=>p&&!p.r&&valida(p.f)&&agora()-p.h<1800000):[],tem=new Set(l.map(([u,p])=>u+p.h));
+    for(const c of pop.querySelectorAll('.pedido'))if(!tem.has(c.dataset.k))c.remove();
+    for(const [u,p] of l){
+      const k=u+p.h;if([...pop.querySelectorAll('.pedido')].some(c=>c.dataset.k===k))continue;
+      const quem=p.j||membros[u]?.nome||'Um jogador',c=el('div',{className:'pedido'},el('p',{},el('b',{textContent:quem}),' pediu ',el('b',{textContent:nomeDe(p.f)}),pastaDe(p.f)?` (${pastaDe(p.f)}).`:'.'),el('div',{className:'bt'},
+        bot('Permitir',()=>grava({musica:vez(p.f,{...noMeio(),j:quem.slice(0,40)}),[`pedidos/${u}/r`]:'sim'}),{className:'forte'}),bot('Negar',()=>grava({[`pedidos/${u}/r`]:'nao'}))));
+      c.dataset.k=k;lugar();pop.append(c);
+    }
+  }
+  function resposta(p){
+    meu=p;if(p?.r){if(agora()-p.h<1800000)avisa(p.r==='sim'?`O mestre aceitou "${nomeDe(p.f)}".`:`O mestre não trocou para "${nomeDe(p.f)}" desta vez.`);meu=null;F.remove(daMesa('pedidos',eu.uid)).catch(()=>{})}
+    marcar();pintar();
+  }
+
+  /* ----- a janela ----- */
+  let aba='m',edita=null,arrasta=false;const abertas=new Set();
+  const nome=el('p',{className:'nome'}),onde=el('p',{className:'onde'}),tAgora=el('span'),tTotal=el('span'),barra=el('input',{type:'range',min:0,max:1000,step:1,value:0}),tempo=el('div',{id:'mutempo'},tAgora,barra,tTotal);barra.setAttribute('aria-label','Ponto da música');
+  const bAntes=botI(I.antes,'Música anterior da setlist',()=>andar(est?.n,-1,true)),bToca=botI(I.toca,'Tocar',pausar),bDepois=botI(I.depois,'Próxima da setlist',()=>andar(est?.n,1,true)),bPara=botI(I.para,'Parar a música',parar),bRep=el('button',{type:'button',id:'murep',innerHTML:I.rep+'<span></span>',onclick:repetir});
+  const bots=el('div',{id:'mubots'},bAntes,bToca,bDepois,bPara,bRep),bVol=botI(I.alto,'Silenciar',()=>porVol(0,!vol.mudo,true)),iVol=el('input',{type:'range',min:0,max:100,step:5});iVol.setAttribute('aria-label','Seu volume da música');
+  iVol.oninput=()=>porVol(+iVol.value,!+iVol.value,false);iVol.onchange=()=>porVol(+iVol.value,!+iVol.value,true);
+  barra.oninput=()=>{arrasta=true;const s=barra.value/1000*durando();tAgora.textContent=minutos(s);barra.style.setProperty('--v',barra.value/10+'%')};barra.onchange=()=>{arrasta=false;const d=durando();if(d)irPara(Math.min(barra.value/1000*d,d-1))};
+  const cLivre=el('input',{type:'checkbox'}),lLivre=el('label',{id:'mulivre'},cLivre,el('span',{textContent:'Jogadores trocam a música sem pedir'}));cLivre.onchange=()=>grava({musicalivre:cLivre.checked||null});
+  const abaM=bot('Músicas',()=>irAba('m')),abaS=bot('Setlists',()=>irAba('s')),abas=el('div',{id:'muabas'},abaM,abaS);
+  const busca=el('input',{type:'search',placeholder:'Procurar',autocomplete:'off'}),bAtual=bot('Atualizar',()=>buscarLista(true),{title:'Ler de novo as pastas do GitHub'}),lBusca=el('div',{id:'mubusca'},busca,bAtual);busca.setAttribute('aria-label','Procurar música');busca.oninput=()=>pintarLista();
+  const msg=el('p',{id:'mumsg'}),cSets=el('div'),cEd=el('div'),cLista=el('div'),rol=el('div',{id:'murol'},lLivre,abas,cSets,cEd,lBusca,msg,cLista);msg.setAttribute('role','status');
+  dlg.append(el('header',{},el('h2',{id:'mutit',textContent:'Músicas'}),botI('×','Fechar',()=>dlg.close(),{id:'mufechar'})),el('section',{id:'mutoca'},nome,onde,tempo,bots,el('div',{id:'muvol'},el('span',{textContent:'Seu volume'}),bVol,iVol)),rol);
+  dlg.addEventListener('keydown',e=>{if(e.key!=='Escape')e.stopPropagation()});dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  function irAba(a){aba=a;edita=null;rol.scrollTop=0;pintarSets();pintarLista();pintar()}
+  function pintarVol(){const v=vol.mudo?0:vol.v;if(+iVol.value!==v)iVol.value=v;iVol.style.setProperty('--v',v+'%');bVol.classList.toggle('mudo',!v);bVol.title=v?'Silenciar a música':'Ligar a música';bVol.setAttribute('aria-label',bVol.title)}
+  function pintar(){
+    const b=$('bmus'),toca=!!est&&typeof est.p!=='number',d=durando(),fim=toca&&d>0&&!soEla(est)&&ponto(est,d)>d+4;
+    b.classList.toggle('on',toca&&!fim);b.title=est&&!fim?`Músicas: ${nomeDe(est.f)}${toca?'':' (pausada)'}`:'Músicas';b.setAttribute('aria-label',b.title);if(!dlg.open||!mesa)return;
+    const M=mesa.mestre,s=est?.l&&setl?.[est.l],m=faixasDe(s);
+    nome.textContent=est&&!fim?nomeDe(est.f):semRegras&&M?'Falta colar o novo regras.json no Firebase':'Nenhuma música tocando';
+    onde.textContent=est&&!fim?[pastaDe(est.f),est.j&&`escolha de ${est.j}`,s&&(est.x?`depois volta à setlist ${s.n}`:`setlist ${s.n}, ${(+est.i||0)+1} de ${m.length}`)].filter(Boolean).join(' · '):meu?`Pedido enviado: ${nomeDe(meu.f)}. Aguardando o mestre.`:'';
+    if(est&&!fim&&meu)onde.textContent+=`${onde.textContent?' · ':''}seu pedido: ${nomeDe(meu.f)}`;
+    tempo.hidden=!est||fim;bots.hidden=!M;barra.disabled=!M||!d;
+    if(!arrasta){const t=est?Math.max(0,Math.min(ponto(est,d),d||1e9)):0;tAgora.textContent=minutos(t);tTotal.textContent=d?minutos(d):'–:––';barra.value=d?t/d*1000:0;barra.style.setProperty('--v',(d?t/d*100:0)+'%')}
+    bAntes.hidden=bDepois.hidden=!s;bToca.disabled=bPara.disabled=!est;const rot=toca?'Pausar':'Continuar';if(bToca.title!==rot){bToca.title=rot;bToca.setAttribute('aria-label',rot);bToca.innerHTML=toca?I.pausa:I.toca}
+    const r=repete();bRep.setAttribute('aria-pressed',String(r));bRep.lastChild.textContent=est?.l?'Repetir a setlist':'Repetir a música';lLivre.hidden=abas.hidden=!M;cLivre.checked=livre;abaM.setAttribute('aria-pressed',String(aba==='m'));abaS.setAttribute('aria-pressed',String(aba==='s'));
+  }
+  const marcar=()=>cLista.querySelectorAll('.fx').forEach(b=>{const f=b.dataset.f,a=b.querySelector('small');b.setAttribute('aria-current',String(!edita&&est?.f===f));if(edita){const q=edita.m.filter(x=>x===f).length;a.textContent=q?q>1?`${q} vezes na setlist`:'na setlist':''}else a.textContent=mesa?.mestre?'':meu?.f===f?'pedida':livre?'Tocar':'Pedir'});
+  function pintarLista(){
+    const vendoSets=aba==='s'&&!edita;lBusca.hidden=cLista.hidden=vendoSets;bAtual.disabled=!!buscando;bAtual.textContent=buscando?'Lendo…':'Atualizar';if(vendoSets){msg.textContent='';return}
+    const q=liso(busca.value.trim()),l=(arquivos||[]).filter(f=>!q||liso(nomeDe(f)+' '+pastaDe(f)).includes(q)),g=new Map(),ord=new Intl.Collator('pt-BR',{numeric:true,sensitivity:'base'}).compare;
+    for(const f of l){const p=pastaDe(f);g.has(p)?g.get(p).push(f):g.set(p,[f])}
+    msg.replaceChildren(...(erroLista?[erroLista]:!arquivos?['Lendo as pastas do GitHub…']:!arquivos.length?mesa?.mestre?['Nenhuma música ainda. No ',el('a',{href:'https://github.com/'+repositorio(),target:'_blank',rel:'noopener',textContent:'repositório do site'}),`, envie uma pasta chamada ${PASTA}, com uma subpasta para cada tipo (Combate, Taverna, Épicos), e os MP3 dentro delas. Depois de uns 2 minutos, clique em Atualizar.`]:['O mestre ainda não colocou músicas.']:!l.length?['Nada com esse nome.']:edita?['Toque numa música para pôr na setlist.']:[]));
+    const unica=g.size===1;
+    cLista.replaceChildren(...[...g].sort((a,b)=>!a[0]-!b[0]||ord(a[0],b[0])).map(([p,fs])=>{
+      const d=el('details',{open:!!q||unica||abertas.has(p)},el('summary',{},el('span',{textContent:p||'Sem pasta'}),el('small',{textContent:quantas(fs.length)})),el('ul',{},...fs.sort((a,b)=>ord(nomeDe(a),nomeDe(b))).map(f=>{
+        const b=el('button',{type:'button',className:'fx',innerHTML:edita?I.mais:I.toca,onclick:()=>{if(edita){if(edita.m.length>=200)return avisa('Uma setlist vai até 200 músicas.');edita.m.push(f);pintarEd();marcar()}else escolher(f)}},el('span',{textContent:nomeDe(f)}),el('small'));b.dataset.f=f;return el('li',{},b)})));
+      d.addEventListener('toggle',()=>{if(!busca.value.trim())d.open?abertas.add(p):abertas.delete(p)});return d;
+    }));
+    marcar();
+  }
+  function pintarSets(){
+    cSets.hidden=aba!=='s'||!!edita;if(!cSets.hidden){
+      const l=Object.entries(setl||{}).sort((a,b)=>a[1].o-b[1].o);
+      cSets.replaceChildren(bot('Nova setlist',()=>editar('',{n:'',m:[]}),{className:'forte'}),el('ul',{},...l.map(([id,s])=>{const m=faixasDe(s);return el('li',{className:'sl'},el('span',{},s.n,el('small',{textContent:quantas(m.length)+(est?.l===id?' · tocando':'')})),bot('Tocar',()=>tocarLista(id),{disabled:!m.length}),bot('Editar',()=>editar(id,s)))})),...(l.length?[]:[el('p',{textContent:'Monte uma sequência de músicas, por exemplo para um combate, e toque com um clique.'})]));
+    }
+    pintarEd();
+  }
+  function editar(id,s){edita={id,n:s.n,o:s.o,m:faixasDe(s)};pintarSets();pintarLista();rol.scrollTop=0;cEd.querySelector('input').focus()}
+  function fimEd(){edita=null;busca.value='';pintarSets();pintarLista()}
+  function pintarEd(){
+    if(!edita){cEd.replaceChildren();return}
+    let ed=cEd.querySelector('#mued');
+    if(!ed){
+      const i=el('input',{type:'text',value:edita.n,maxLength:60,placeholder:'Combate na ponte',autocomplete:'off'});i.oninput=()=>{edita.n=i.value};
+      const apaga=bot('Apagar',()=>{if(apaga.dataset.c){grava({['setlists/'+edita.id]:null});return fimEd()}apaga.dataset.c=1;apaga.textContent='Apagar mesmo?';setTimeout(()=>{delete apaga.dataset.c;apaga.textContent='Apagar'},4000)},{hidden:!edita.id});
+      ed=el('div',{id:'mued'},el('label',{},'Nome da setlist',i),el('ol'),el('div',{className:'bt'},bot('Salvar',()=>{
+        const n=edita.n.trim();if(!n){i.focus();return avisa('Dê um nome à setlist.')}if(!edita.m.length)return avisa('Ponha pelo menos uma música na setlist.');
+        const id=edita.id||F.push(daMesa('setlists')).key;grava({['setlists/'+id]:{n:n.slice(0,60),o:edita.o??Date.now(),m:edita.m}});fimEd();
+      },{className:'forte'}),bot('Cancelar',fimEd),apaga));cEd.replaceChildren(ed);
+    }
+    const troca=(a,b,foco)=>{const m=edita.m;[m[a],m[b]]=[m[b],m[a]];pintarEd();ed.querySelectorAll('li')[b]?.querySelectorAll('button')[foco]?.focus()};
+    ed.querySelector('ol').replaceChildren(...(edita.m.length?edita.m.map((f,k)=>{const falta=arquivos&&!erroLista&&!arquivos.includes(f),n=nomeDe(f);return el('li',{},el('span',{className:falta?'falta':'',textContent:`${k+1}. ${n}${falta?' (não está mais no GitHub)':''}`}),...[['↑',`Subir ${n}`,()=>troca(k,k-1,0),!k],['↓',`Descer ${n}`,()=>troca(k,k+1,1),k===edita.m.length-1],['×',`Tirar ${n}`,()=>{edita.m.splice(k,1);pintarEd();marcar()},false]].map(([t,r,fn,off])=>{const b=bot(t,fn,{title:r,disabled:off});b.setAttribute('aria-label',r);return b}))}):[el('li',{className:'vz',textContent:'Nenhuma música ainda: escolha na lista abaixo.'})]));
+  }
+  $('bmus').onclick=()=>{if(!mesa)return;if(!dlg.open)dlg.showModal();if(est){const p=pastaDe(est.f);abertas.add(p)}buscarLista(false);pintarVol();pintarSets();pintarLista();pintar();medir()};
+  dlg.addEventListener('close',()=>{edita=null;arrasta=false;busca.value='';lugar()});
+  setInterval(()=>{if(dlg.open&&aberta)pintar()},500);
+
+  /* ----- abrir e fechar junto com a mesa ----- */
+  function abrir(){
+    fechar();aberta=true;semRegras=false;$('bmus').hidden=false;const o=(q,f,n=()=>{})=>ouve.push(F.onValue(q,s=>{if(aberta)f(s.val())},n));
+    o(caminho('.info/serverTimeOffset'),v=>{desvio=v||0});
+    o(daMesa('musica'),v=>{est=v&&typeof v.f==='string'&&typeof v.h==='number'?v:null;sincronizar();medir();verDica();marcar();if(!edita&&dlg.open)pintarSets();pintar()},()=>{semRegras=true;pintar()});
+    o(daMesa('musicalivre'),v=>{livre=v===true;marcar();pintar()});
+    if(mesa.mestre){setl=null;o(daMesa('setlists'),v=>{setl=v||{};if(!edita&&dlg.open)pintarSets();pintar()},()=>{setl={}});o(daMesa('pedidos'),v=>{peds=v||{};pintarPedidos()})}
+    else o(daMesa('pedidos',eu.uid),resposta);
+    if(navigator.userActivation?.hasBeenActive)gesto({});pintar();
+  }
+  function fechar(){
+    ouve.forEach(f=>f());ouve=[];aberta=false;est=null;setl=null;livre=false;meu=null;peds={};edita=null;aba='m';if(dlg.open)dlg.close();largar();if(medida)calar(medida.a);medida=null;turno?.fim();turno=null;dono=preso=false;tiraDica();pop.replaceChildren();$('bmus').hidden=true;$('bmus').classList.remove('on');
+  }
+  return{abrir,fechar};
+})();
 porta('Abrindo os mapas…');iniciar();
 
 }
