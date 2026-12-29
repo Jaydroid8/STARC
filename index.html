@@ -57,7 +57,13 @@ body{margin:0;background:var(--mesa);color:var(--tinta);font:17px/1.3 Mao,"Patri
 #mued .vz{padding:10px 0;font-size:17px;opacity:.8}#mued .bt{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px;margin-top:12px}#mued .bt :last-child{margin-left:auto}
 #mudrive label{display:block;margin:0 0 10px;font-size:17px}#mudrive label input{margin-top:3px}#mudrive .bt{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px;margin-top:12px}#mudrive [role=status]{margin:10px 0;font-size:17px;line-height:1.35}#mudrive [role=status]:empty{display:none}
 #mudrive details{margin-top:8px;border:0}#mudrive ol{list-style:decimal;padding:0 0 10px 24px;font-size:17px;line-height:1.35}#mudrive li{margin:0 0 7px;overflow-wrap:anywhere}#mumsg button{display:block;margin-top:10px}
-#muguarda{margin-top:22px;border:1.5px solid var(--fino)!important;border-radius:6px 10px 7px 11px;padding:0 12px}#muguarda[open]{padding-bottom:12px}#muguarda summary{font-size:18px}#muguarda p{margin:0 0 10px;font-size:16px;line-height:1.35}
+#muguarda{margin-top:22px;border:1.5px solid var(--fino)!important;border-radius:6px 10px 7px 11px;padding:0 12px}#muguarda[open]{padding-bottom:12px}#muguarda summary{font-size:18px}#muguarda .bt{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px}#muguarda #mulote{margin:10px 0 0}#mulote:empty{display:none}#muguarda p{margin:0 0 10px;font-size:16px;line-height:1.35}
+#muarq h3{margin:4px 0 0;font-size:21px;font-weight:400}#muarq .sit{margin:4px 0 10px;font-size:17px;line-height:1.35}#muarq .bt{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px;margin:0 0 10px}#muarq [hidden]{display:none}
+#muarq .cx{margin:0 0 12px;padding:12px 14px 4px;border:1.5px dashed var(--fio);border-radius:6px 10px 7px 11px}#muarq .cx p{margin:0 0 10px;font-size:17px;line-height:1.35;overflow-wrap:anywhere}#muarq .cx label{display:block;margin:0 0 10px;font-size:17px}#muarq .cx label input{margin-top:3px}#muarq form .bt :last-child{margin-left:auto}
+#muarq progress{appearance:none;display:block;width:100%;height:10px;margin:0 0 12px;border:0;border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--tinta) 28%,var(--papel))}#muarq progress::-webkit-progress-bar{background:transparent}#muarq progress::-webkit-progress-value{background:var(--tinta)}#muarq progress::-moz-progress-bar{background:var(--tinta)}
+#muarq ol{list-style:decimal;padding:0 0 4px 24px;font-size:17px;line-height:1.35}#muarq ol li{margin:0 0 8px;overflow-wrap:anywhere}#muarq textarea{box-sizing:border-box;width:100%;margin:0 0 12px;padding:8px 10px;font:13px/1.4 ui-monospace,Consolas,monospace;color:var(--tinta);background:transparent;border:1.5px solid var(--fio);border-radius:6px 9px 5px 8px;resize:vertical}
+#muarq #mudd{margin-top:22px;border:1.5px solid var(--fino);border-radius:6px 10px 7px 11px;padding:0 12px}
+#mude{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 12px;font-size:18px}#mude[hidden]{display:none}#mude [aria-pressed=true]{background:var(--tinta);color:var(--papel)}#mude small{flex:1 1 180px;font-size:16px;opacity:.8}
 /* pedidos dos jogadores e avisos curtos */
 #mpop{position:fixed;z-index:12;left:50%;top:calc(var(--hb,60px) + 10px);transform:translateX(-50%);display:grid;gap:8px;width:min(400px,calc(100vw - 24px));pointer-events:none;font:18px/1.3 Mao,cursive;text-align:start}
 #mpop>div{pointer-events:auto;padding:12px 15px;background:var(--papel);color:var(--tinta);border:2px solid var(--tinta);border-radius:6px 12px 8px 14px;box-shadow:0 5px 24px #0009;overflow-wrap:anywhere}#mpop p{margin:0}#mpop b{font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}#mpop .bt{display:flex;gap:8px;margin-top:10px}#mpop .bt button{flex:1}
@@ -2857,11 +2863,16 @@ async function comecar(quente){
   if(volta)mudou();
 }
 /* ---------- músicas da mesa: bloco igual no index.html e no mapa.html ----------
-   Os arquivos ficam numa pasta do Google Drive aberta por link; cada subpasta vira uma categoria. A lista vem da API do Drive
-   e fica guardada no navegador por 5 minutos. Na primeira vez a música toca enquanto baixa; depois o navegador guarda uma cópia, porque
-   pedir de novo ao Google a cada volta faz ele bloquear. Cada um pode escolher não guardar: aí só a da vez e a próxima ficam na memória. Sem Drive conectado, vale a pasta "musicas" do GitHub, ao lado do index.html.
-   O arquivo (f) é "drive/{id no Drive}/Combate/Nome.mp3" ou "musicas/Combate/Nome.mp3".
-   O Firebase só guarda o que está tocando; cada navegador acerta o ponto pelo relógio do servidor.
+   As músicas vêm de dois lugares, e a lista junta os dois:
+   Firebase: o mestre envia os arquivos pela aba Arquivos. Ficam no Firestore do mesmo projeto, em pedaços de 256 KB
+     musicas/{uid do mestre}/faixas/{id}             c (categoria), n (arquivo), t (bytes), k (pedaços), q (pedaços já enviados), m (tipo), h (hora)
+     musicas/{uid do mestre}/faixas/{id}/partes/{i}  b (o pedaço), t e m
+   Google Drive: uma pasta aberta por link; cada subpasta vira uma categoria.
+   O id de uma música do Firebase é "m" + o começo do SHA-256 do arquivo. O Drive informa o SHA-256 dos dele, então o mesmo arquivo
+   nos dois lugares é uma música só, com uma cópia só no aparelho. Cada um escolhe de onde baixar; se um falha, vale o outro.
+   Cada música é baixada uma vez: toca enquanto chega e o navegador guarda a cópia, a não ser que a pessoa desligue isso.
+   O arquivo (f) é "drive/{id}/Combate/Nome.mp3" nos dois casos.
+   No Realtime Database fica só o que está tocando; cada navegador acerta o ponto pelo relógio do servidor.
    mesas/{código}/drive         p (id da pasta) e k (chave de API); só o mestre grava
    mesas/{código}/musica        n (número da vez), f (arquivo), h (hora em que o segundo 0 tocou), p (segundo em que parou, se está pausada),
                                 r (repetir), l e i (setlist e posição nela), x (faixa avulsa no meio da setlist), j (quem escolheu), s (a próxima, para baixar antes)
@@ -2869,7 +2880,7 @@ async function comecar(quente){
    mesas/{código}/setlists/{id} n (nome), o (ordem), m (arquivos): só o mestre lê
    mesas/{código}/pedidos/{uid} f, h, j, e r ('sim' ou 'nao') com a resposta do mestre                                                   */
 const Musica=(()=>{
-  const PASTA='musicas',ACEITA=/\.(mp3|m4a|aac|ogg|oga|opus|wav|flac|webm)$/i,ESPERA_LISTA=300000,FOLGA=1200,FOLGA_NOVA=2500,COFRE='starc-musicas';
+  const ACEITA=/\.(mp3|m4a|aac|ogg|oga|opus|wav|flac|webm)$/i,ESPERA_LISTA=300000,FOLGA=1200,FOLGA_NOVA=2500,COFRE='starc-musicas';
   const liso=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),icone=(d,c='')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const I={toca:icone('<path d="M7 4.500v15l12-7.500z"/>','cheio'),pausa:icone('<path d="M8 5v14M16 5v14" stroke-width="3.400"/>'),para:icone('<path d="M6 6h12v12H6z"/>','cheio'),antes:icone('<path d="M18 5v14L8 12z" class="cheio"/><path d="M6 5v14"/>'),depois:icone('<path d="M6 5v14l10-7z" class="cheio"/><path d="M18 5v14"/>'),
     rep:icone('<path d="M4 11V9.500A3.500 3.500 0 0 1 7.500 6H19M16 3l3 3-3 3M20 13v1.500a3.500 3.500 0 0 1-3.500 3.500H5M8 21l-3-3 3-3"/>'),mais:icone('<path d="M12 5v14M5 12h14"/>'),
@@ -2877,38 +2888,92 @@ const Musica=(()=>{
   const bot=(t,f,p={})=>{const b=el('button',{type:'button',onclick:f,...p});b.append(t);return b},botI=(i,rot,f,p={})=>{const b=el('button',{type:'button',className:'q',innerHTML:i,title:rot,onclick:f,...p});b.setAttribute('aria-label',rot);return b};
   const minutos=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},quantas=n=>n===1?'1 música':n+' músicas';
 
-  /* ----- a lista, direto das pastas ----- */
-  const idDe=f=>/^drive\/([\w-]{10,100})\/./.exec(f)?.[1]||'',mesma=(a,b)=>a===b||!!idDe(a)&&idDe(a)===idDe(b);// no Drive, renomear ou mudar de pasta não troca o id
-  const partes=f=>String(f).split('/'),valida=f=>{if(idDe(f))return true;const p=partes(f);return p.length>1&&liso(p[0])===PASTA&&ACEITA.test(f)&&p.every(x=>x&&x!=='.'&&x!=='..')};
-  const nomeDe=f=>partes(f).pop().replace(ACEITA,'').replace(/_+/g,' ').trim(),pastaDe=f=>partes(f).slice(idDe(f)?2:1,-1).map(x=>x.replace(/_+/g,' ')).join(' / ');
-  const endereco=f=>new URL(partes(f).map(encodeURIComponent).join('/'),location.href.split('#')[0]).href;
-  // o endereço dono.github.io/repositório/ já diz qual é o repositório
-  function repositorio(){const m=/^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname),p=location.pathname.split('/')[1]||'';return m?`${m[1]}/${!p||/\.html?$/i.test(p)?m[1]+'.github.io':decodeURIComponent(p)}`:''}
-  let arquivos=null,erroLista='',buscando=null,horaLista=0,drive,nomeDrive='';// drive: undefined até o Firebase responder, null sem pasta conectada
-  const origem=()=>drive?'drive:'+drive.p:repositorio();
-  function guardada(){try{const g=JSON.parse(pegaLocal('starc.musicas'));if(g&&g.r===origem()&&Array.isArray(g.l)){arquivos=g.l.filter(valida);horaLista=+g.h||0;nomeDrive=g.n||''}}catch{}}
-  function guardar(l,n){arquivos=l;nomeDrive=n||'';horaLista=Date.now();erroLista='';guardaLocal('starc.musicas',JSON.stringify({r:origem(),h:horaLista,l,n}))}
-  function buscarLista(ja){
-    if(drive===undefined)return Promise.resolve();if(!arquivos)guardada();if(buscando)return buscando;if(!ja&&arquivos&&Date.now()-horaLista<ESPERA_LISTA)return Promise.resolve();
-    const d=drive,r=origem();if(!r){erroLista='Abra a página pelo endereço do site (github.io).';pintarLista();return Promise.resolve()}
-    const esta=buscando=(async()=>{
-      let l,n,erro='';try{if(d)({l,n}=await lerDrive(d));else l=await lerGithub(r,ja)}catch(e){erro=e?.fala||`Não consegui falar com o ${d?'Google Drive':'GitHub'}. Confira a internet e tente de novo.`}
-      if(buscando!==esta)return;buscando=null;erro?erroLista=erro:guardar(l,n);pintarLista();pintarDrive();
-    })();
-    pintarLista();return buscando;
+  /* ----- a lista: Firebase e Google Drive juntos ----- */
+  const apelido=new Map(),pares=new Map();// id no Drive -> id no Firebase, e o contrário, quando o arquivo é o mesmo
+  const idDe=f=>{const i=/^drive\/([\w-]{10,100})\/./.exec(f)?.[1]||'';return apelido.get(i)||i},mesma=(a,b)=>a===b||!!idDe(a)&&idDe(a)===idDe(b),valida=f=>!!idDe(f),doFirebase=id=>/^m[0-9a-f]{32}$/.test(id);// renomear ou mudar de pasta não troca o id
+  const partes=f=>String(f).split('/'),nomeDe=f=>partes(f).pop().replace(ACEITA,'').replace(/_+/g,' ').trim(),pastaDe=f=>partes(f).slice(idDe(f)?2:1,-1).map(x=>x.replace(/_+/g,' ')).join(' / ');
+  let arquivos=null,erroLista='',buscando=null,horaLista=0,drive,nomeDrive='',nDrive=0,indice=null;// drive: undefined até o Firebase responder, null sem pasta conectada
+  const origem=()=>mesa.dono+' '+(drive?.p||'');
+  function casar(a){apelido.clear();pares.clear();for(const[d,m]of a){apelido.set(d,m);if(!pares.has(m))pares.set(m,d)}}
+  function guardada(){casar([]);try{const g=JSON.parse(pegaLocal('starc.musicas'));if(g&&g.r===origem()&&Array.isArray(g.l)){casar(g.a||[]);arquivos=g.l.filter(valida);horaLista=+g.h||0;nomeDrive=g.n||'';nDrive=+g.q||0}}catch{}}
+  // a setlist pode ter sido montada com a música em outro lugar: vale o mesmo arquivo ou, sem ele, o mesmo nome
+  function achar(f){
+    if(indice?.de!==arquivos){indice={de:arquivos,id:new Map(),par:new Map(),nome:new Map()};for(const x of arquivos||[]){indice.id.set(idDe(x),x);indice.par.set(liso(pastaDe(x)+'/'+nomeDe(x)),x);indice.nome.set(liso(nomeDe(x)),x)}}
+    return indice.id.get(idDe(f))||indice.par.get(liso(pastaDe(f)+'/'+nomeDe(f)))||indice.nome.get(liso(nomeDe(f)))||f;
   }
-  async function lerGithub(r,ja){
-    const q=await prazo(fetch(`https://api.github.com/repos/${r}/git/trees/HEAD?recursive=1`,{cache:ja?'no-cache':'default'}),15000);
-    if(q.status===403||q.status===429)throw{fala:'O GitHub só deixa consultar a lista 60 vezes por hora em cada internet. Tente de novo daqui a pouco.'};
-    if(q.status===404)throw{fala:'O GitHub não achou o repositório do site. Ele precisa ser público.'};if(!q.ok)throw{fala:`O GitHub respondeu com o erro ${q.status}. Tente de novo daqui a pouco.`};
-    // o GitHub Pages não publica o que começa com ponto, _ ou #
-    return((await q.json()).tree||[]).filter(x=>x.type==='blob'&&valida(x.path)&&!partes(x.path).some(p=>/^[._#]/.test(p))).map(x=>x.path);
+  // dDrive: a pasta que acabou de ser lida ao conectar, para não ler duas vezes
+  function buscarLista(ja,dDrive){
+    if(drive===undefined||!mesa)return Promise.resolve();if(!arquivos)guardada();if(buscando)return buscando;if(!ja&&arquivos&&Date.now()-horaLista<ESPERA_LISTA)return Promise.resolve();
+    const d=drive,r=origem(),mestre=mesa.mestre;
+    const esta=buscando=(async()=>{
+      const[a,b]=await Promise.allSettled([lerAcervo(mesa.dono),d?dDrive||lerDrive(d):null]);if(buscando!==esta||!aberta)return;buscando=null;
+      const fala=e=>e?.fala||'Não consegui ler a lista. Confira a internet e tente de novo.',okF=a.status==='fulfilled',okD=!!d&&b.status==='fulfilled',antes=arquivos||[],novas=new Map();
+      if(mestre){acervo=okF?a.value:acervo;erroAcervo=okF?null:a.reason?.fala?a.reason:{fala:fala()}}
+      const erros=[];if(!okF&&!a.reason?.falta)erros.push(fala(a.reason));if(d&&!okD)erros.push(fala(b.reason));
+      // o que não deu para ler fica como estava
+      const F=okF?a.value.filter(inteira):[],l=okF?F.map(doAcervo):antes.filter(f=>doFirebase(idDe(f))),par=okD?[]:[...apelido];for(const x of F)novas.set(x.id,x.t);
+      if(okD){
+        const nome=new Map(F.map(x=>[x.t+' '+liso(x.n),x.id])),tenho=new Set(l.map(idDe)),velho=new Map(apelido);
+        for(const x of b.value.l){const m=x.s?'m'+x.s.slice(0,32):nome.get(x.t+' '+liso(partes(x.f).pop()))||velho.get(x.id);if(m&&tenho.has(m))par.push([x.id,m]);else{l.push(x.f);novas.set(x.id,x.t)}}
+        nomeDrive=b.value.n;nDrive=b.value.l.length;
+      }else if(d)l.push(...antes.filter(f=>!doFirebase(idDe(f))));else{nomeDrive='';nDrive=0}
+      casar(par.filter(([x])=>!baixas.has(x)));for(const[x,m]of apelido)if(prontas.has(x)){if(prontas.has(m))URL.revokeObjectURL(prontas.get(x));else prontas.set(m,prontas.get(x));prontas.delete(x)}
+      arquivos=l;erroLista=erros.join(' ');
+      if(!erros.length){horaLista=Date.now();guardaLocal('starc.musicas',JSON.stringify({r,h:horaLista,l,n:nomeDrive,q:nDrive,a:[...apelido]}))}
+      faxina(novas,{m:okF&&F.length>0,d:d?okD&&b.value.l.length>0:okF&&F.length>0}).catch(()=>{});
+      pintarLista();pintarArquivos();if(dlg.open)medirEspaco();if(!edita&&dlg.open)pintarSets();pintar();sincronizar();preparar();
+    })();
+    pintarLista();return esta;
+  }
+
+  /* ----- Firebase (Firestore pela API REST, com a entrada de quem está na mesa) ----- */
+  const PARTE=262144,TETO=1040000000,TIPOS={mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',ogg:'audio/ogg',oga:'audio/ogg',opus:'audio/ogg',wav:'audio/wav',flac:'audio/flac',webm:'audio/webm'};
+  const projeto=()=>{const o=db.app.options;return o.projectId||/^https?:\/\/([a-z0-9-]+?)(-default-rtdb)?\./.exec(o.databaseURL||'')?.[1]||''},pastaF=(uid,id='')=>`projects/${projeto()}/databases/(default)/documents/musicas/${uid}/faixas${id&&'/'+id}`;
+  const campos=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==='number'?{integerValue:String(v)}:{stringValue:v}])),plano=f=>Object.fromEntries(Object.entries(f||{}).map(([k,v])=>[k,'integerValue'in v?+v.integerValue:v.stringValue??v.bytesValue]));
+  // falta: 'banco' ou 'regras', quando a configuração não terminou; o resto é como em google()
+  async function banco(url,corpo,ms=15000){
+    for(let k=0;;k++){
+      const c=new AbortController(),t0=setTimeout(()=>c.abort(),ms);let r,t='';
+      try{
+        r=await fetch('https://firestore.googleapis.com/v1/'+url,{signal:c.signal,headers:{Authorization:'Bearer '+await eu.getIdToken(k>0),...(corpo&&{'Content-Type':'application/json'})},...(corpo&&{method:'POST',body:JSON.stringify(corpo)})});
+        if(r.ok)return await r.json();t=await r.text();
+      }catch{throw{fala:'O Firebase não respondeu. Confira a internet e tente de novo.',tenta:true}}finally{clearTimeout(t0)}
+      if(r.status===401&&!k)continue;const M=mesa?.mestre,avise='As músicas do Firebase ainda não estão liberadas. Avise o mestre.';
+      if(r.status===404||/SERVICE_DISABLED|has not been used in project/i.test(t))throw{fala:M?'Falta criar o Firestore no Firebase.':avise,falta:'banco'};
+      if(r.status===403)throw{fala:M?'O Firebase recusou: falta publicar as regras das músicas.':avise,falta:'regras'};
+      if(r.status===429||/RESOURCE_EXHAUSTED/.test(t))throw{fala:'O limite grátis do Firebase acabou por agora.',limite:true};
+      let m='';try{const j=JSON.parse(t);m=(j.error||j[0]?.error)?.message||''}catch{}
+      throw{fala:`O Firebase respondeu com o erro ${r.status}${m?': '+m.slice(0,140):''}.`,tenta:r.status>=500||r.status===409};
+    }
+  }
+  const documentos=()=>pastaF('x').replace(/\/musicas\/.*/,''),comitar=writes=>banco(documentos()+':commit',{writes},120000);
+  const inteira=x=>x.q>=x.k,doAcervo=x=>`drive/${x.id}/${x.c?x.c+'/':''}${x.n}`;
+  async function lerAcervo(uid){
+    const l=[];let pageToken='';do{
+      const j=await banco(pastaF(uid)+'?'+new URLSearchParams({pageSize:300,...(pageToken&&{pageToken})}));
+      for(const d of j.documents||[]){const x=plano(d.fields);if(x.n&&x.t>0&&x.k>0)l.push({c:'',q:0,...x,id:d.name.split('/').pop()})}pageToken=j.nextPageToken;
+    }while(pageToken);return l;
+  }
+  const impressao=async b=>'m'+[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('');
+  const de64=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u},para64=b=>new Promise((ok,x)=>{const l=new FileReader();l.onload=()=>ok(l.result.slice(l.result.indexOf(',')+1));l.onerror=()=>x(l.error);l.readAsDataURL(new Blob([b]))});
+  // o primeiro pedaço vem sozinho, para a música começar logo; depois, três por vez; após uma falha, um por vez
+  async function doBanco(id,b,chegou){
+    const cam=pastaF(mesa.dono,id)+'/partes/',voo=b.voo??=new Map();let i=Math.floor(b.n/PARTE),pula=b.n%PARTE;
+    for(;!b.total||b.n<b.total;i++){
+      while(est&&idDe(est.f)!==id&&baixas.has(idDe(est.f)))await new Promise(o=>setTimeout(o,250));// a da vez passa na frente
+      for(let k=i;k<i+(i?b.fila||3:1)&&(!b.total||k*PARTE<b.total);k++)if(!voo.has(k)){const p=banco(documentos()+':batchGet',{documents:[cam+k]},30000);voo.set(k,p);p.catch(()=>{if(voo.get(k)===p)voo.delete(k)})}
+      let r;try{r=await voo.get(i)}catch(e){b.fila=1;throw e}voo.delete(i);
+      const x=plano(r[0]?.found?.fields);if(!x.b||!x.t)throw{fala:'Essa música saiu do Firebase.',arquivo:true};
+      const u=de64(x.b);b.total=x.t;b.tipo=x.m||'';chegou(pula?u.subarray(pula):u);pula=0;
+    }
+    voo.clear();
   }
 
   /* ----- Google Drive ----- */
-  // fala: o que dizer na tela; tenta: vale repetir logo; arquivo: o problema é só desta música
-  async function google(d,cam,q){
-    const r=await prazo(fetch(`https://www.googleapis.com/drive/v3/files${cam}?`+new URLSearchParams({...q,key:d.k}),{referrerPolicy:'strict-origin-when-cross-origin'}),20000).catch(()=>{throw{fala:'Não consegui falar com o Google Drive. Confira a internet. Se ela estiver boa, espere uns minutos: o Google às vezes bloqueia por um tempo.',tenta:true}});
+  // fala: o que dizer na tela; tenta: vale repetir logo; arquivo: o problema é só desta música; mudo: sem resposta; limite: pedidos demais
+  async function google(d,cam,q,headers){
+    const c=new AbortController(),t0=setTimeout(()=>c.abort(),12000);
+    const r=await fetch(`https://www.googleapis.com/drive/v3/files${cam}?`+new URLSearchParams({...q,key:d.k}),{referrerPolicy:'strict-origin-when-cross-origin',signal:c.signal,headers}).catch(()=>{throw{fala:'O Google Drive não respondeu. Confira a internet e tente de novo.',tenta:true,mudo:true}}).finally(()=>clearTimeout(t0));
     if(r.ok)return r;let t='';try{t=await r.text()}catch{}
     if(/API key not valid|API_KEY_INVALID|API key expired/i.test(t))throw{fala:'O Google não reconheceu a chave. Copie de novo, inteira.'};
     if(/has not been used in project|SERVICE_DISABLED|accessNotConfigured/i.test(t))throw{fala:'Falta ativar a Google Drive API no projeto dessa chave. Se você acabou de ativar, espere uns minutos.'};
@@ -2917,89 +2982,149 @@ const Musica=(()=>{
     if(r.status===404)throw{fala:'O arquivo saiu do Drive ou não está aberto para qualquer pessoa com o link.',arquivo:true};
     if(/cannotDownload/i.test(t))throw{fala:'O dono desligou o download deste arquivo no Drive.',arquivo:true};
     if(/downloadQuotaExceeded/i.test(t))throw{fala:'O Google suspendeu por um tempo os downloads deste arquivo.',arquivo:true};
-    if(r.status===403||r.status===429)throw{fala:'O Google bloqueou os pedidos por um tempo. Tente de novo em alguns minutos.'};
+    if(r.status===403||r.status===429)throw{fala:'O Google está recusando os pedidos por agora. Tente de novo em alguns minutos.',limite:true};
     throw{fala:`O Google Drive respondeu com o erro ${r.status}. Tente de novo daqui a pouco.`,tenta:r.status>=500};
   }
   const semBarra=t=>String(t||'').replace(/[\/\s]+/g,' ').trim()||'Sem nome',ATALHO='application/vnd.google-apps.shortcut',DIR='application/vnd.google-apps.folder';
   async function lerDrive(d){
     let raiz;try{raiz=await(await google(d,'/'+d.p,{fields:'name,mimeType'})).json()}catch(e){throw e?.arquivo?{fala:'O Google não achou essa pasta. No Drive, em Compartilhar, o acesso geral precisa estar em "Qualquer pessoa com o link".'}:e}
     if(raiz.mimeType!==DIR)throw{fala:'Esse link não é de uma pasta do Drive.'};
-    const l=[],novas=new Map(),vistas=new Set([d.p]);let nivel=[{id:d.p,c:''}];
+    const l=new Map(),vistas=new Set([d.p]);let nivel=[{id:d.p,c:''}];
     const abrePasta=async({id,c},prox)=>{let pageToken='';do{
-      const j=await(await google(d,'',{q:`'${id}' in parents and trashed = false`,fields:'nextPageToken,files(id,name,mimeType,modifiedTime,shortcutDetails(targetId,targetMimeType))',pageSize:1000,...(pageToken&&{pageToken})})).json();
+      const j=await(await google(d,'',{q:`'${id}' in parents and trashed = false`,fields:'nextPageToken,files(id,name,mimeType,size,sha256Checksum,shortcutDetails(targetId,targetMimeType))',pageSize:1000,...(pageToken&&{pageToken})})).json();
       for(const x of j.files||[]){
         const at=x.mimeType===ATALHO,i=at?x.shortcutDetails?.targetId:x.id,t=at?x.shortcutDetails?.targetMimeType:x.mimeType,n=semBarra(x.name);if(!i)continue;
         if(t===DIR){if(!vistas.has(i)&&vistas.size<300){vistas.add(i);prox.push({id:i,c:c+n+'/'})}}
-        else if((/^audio\//.test(t)&&!/mpegurl|midi/.test(t))||ACEITA.test(n)){if(!novas.has(i))l.push(`drive/${i}/${c}${n}`.slice(0,300));novas.set(i,Date.parse(x.modifiedTime)||0)}
+        else if((/^audio\//.test(t)&&!/mpegurl|midi/.test(t))||ACEITA.test(n)){const y=l.get(i)||{id:i,f:`drive/${i}/${c}${n}`.slice(0,300),t:0,s:''};if(!at){y.t=+x.size||0;y.s=x.sha256Checksum||''}l.set(i,y)}
       }
       pageToken=j.nextPageToken;
     }while(pageToken)};
     for(let k=0;nivel.length&&k<8;k++){const prox=[];for(let i=0;i<nivel.length;i+=5)await Promise.all(nivel.slice(i,i+5).map(x=>abrePasta(x,prox)));nivel=prox}
-    faxina(novas).catch(()=>{});return{l,n:raiz.name};
+    return{l:[...l.values()],n:raiz.name};
   }
   // cada música fica guardada no navegador; prontas são as que já têm endereço nesta página
   const prontas=new Map(),baixas=new Map(),falhas=new Map(),tem=new Set(),noCofre=id=>new URL('musicas-do-drive/'+id,location.origin).href,cofre=async()=>{try{return await caches.open(COFRE)}catch{return null}};
-  const fonte=f=>{const id=idDe(f);return id?prontas.get(id)||'':endereco(f)};
-  // endereço para tocar enquanto baixa; só para o que ainda não tem cópia guardada; semDireto são as que não deram certo assim
-  const semDireto=new Set(),direta=f=>{const id=idDe(f);return id&&drive&&!semDireto.has(id)&&!tem.has(id)?`https://www.googleapis.com/drive/v3/files/${id}?`+new URLSearchParams({alt:'media',key:drive.k}):''};
+  const fonte=f=>prontas.get(idDe(f))||'';
+  // de onde baixar: a escolha da pessoa primeiro. Depois de uma recusa, a fonte descansa 1, 2, 4... até 10 minutos
+  const pausa={f:{ate:0,vezes:0},d:{ate:0,vezes:0}},prefere=()=>pegaLocal('starc.musica.de')==='drive'?'d':'f',noDrive=id=>drive?doFirebase(id)?pares.get(id)||'':id:'';
+  const fontesDe=(id,sem)=>(prefere()==='d'?['d','f']:['f','d']).filter(o=>!sem?.has(o)&&(o==='f'?doFirebase(id):!!noDrive(id))),fonteDe=(id,sem)=>fontesDe(id,sem).find(o=>pausa[o].ate<=Date.now())||'';
+  const trancar=o=>{const p=pausa[o];if(p.ate<Date.now())p.ate=Date.now()+Math.min(600000,60000*2**p.vezes++)};
+  function recusa(id,sem){const o=fontesDe(id,sem).filter(o=>pausa[o].ate>Date.now()).sort((a,b)=>pausa[a].ate-pausa[b].ate)[0];if(!o)return null;const ate=pausa[o].ate;return{fala:`${o==='d'?'O Google está recusando downloads agora.':'O limite grátis do Firebase acabou por agora.'} O site tenta de novo às ${new Date(ate).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}.`,pausa:true,ate}}
   cofre().then(async c=>{for(const q of await c?.keys()||[])tem.add(q.url.split('/').pop())}).catch(()=>{});
   const guarda=()=>pegaLocal('starc.musica.guarda')!=='0';
   async function apagarGuardadas(){
     try{await caches.delete(COFRE)}catch{}tem.clear();podar(0);// a que está tocando segue até o fim
   }
-  async function faxina(novas){
-    const c=await cofre();if(!c)return;// sai o que foi apagado do Drive ou trocado por outra versão
-    for(const q of await c.keys()){const id=q.url.split('/').pop(),r=novas.has(id)&&await c.match(q);if(!r||+r.headers.get('x-quando')<novas.get(id)){tem.delete(id);await c.delete(q)}}
+  // só sai o que foi apagado ou trocado por outra versão (outro tamanho); música nova, nome novo ou outra categoria não mexem nas cópias
+  async function faxina(novas,pode){
+    const c=await cofre(),muda=async(q,r,id,k)=>{if(!await c.match(noCofre(k)))await c.put(noCofre(k),r);await c.delete(q);tem.delete(id);tem.add(k)};
+    for(const q of await c?.keys()||[]){
+      const id=q.url.split('/').pop(),k=apelido.get(id),r=await c.match(q);if(!r)continue;
+      if(k){await muda(q,r,id,k);continue}// a cópia veio do Drive e a música agora está também no Firebase
+      const t=novas.get(id);if(t===0||!pode[doFirebase(id)?'m':'d'])continue;const b=await r.blob();if(b.size===t)continue;
+      if(!doFirebase(id)&&t===undefined){const h=await impressao(await b.arrayBuffer());if(novas.has(h)){await muda(q,new Response(b,{headers:{'content-type':b.type}}),id,h);continue}}
+      tem.delete(id);await c.delete(q);
+    }
+    if(dlg.open)medirEspaco();
   }
-  async function trazer(id,b){
-    const c=await cofre(),k=noCofre(id);let r=await c?.match(k).catch(()=>null);if(r){tem.add(id);return r.blob()}
-    if(!drive)throw{fala:'O Google Drive não está conectado nesta mesa.'};
-    const q=await google(drive,'/'+id,{alt:'media'}),total=+q.headers.get('content-length')||0,ps=[],lei=q.body.getReader();let n=0;
-    for(;;){const{done,value}=await prazo(lei.read(),30000).catch(()=>{lei.cancel().catch(()=>{});throw{fala:'A conexão caiu no meio do download.',tenta:true}});if(done)break;ps.push(value);n+=value.length;b.v=total?Math.min(99,Math.floor(n/total*100))+'%':(n/1048576).toFixed(1).replace('.',',')+' MB'}
-    if(total&&n<total)throw{fala:'A conexão caiu no meio do download.',tenta:true};
-    const ct=q.headers.get('content-type')||'',blob=new Blob(ps,{type:/^(audio|video)\//.test(ct)?ct:''});
-    if(c&&guarda())try{await c.put(k,new Response(blob,{headers:{'content-type':blob.type,'x-quando':String(Date.now())}}));r=await c.match(k);if(r){tem.add(id);if(dlg.open)medirEspaco();return r.blob()}}catch{}// sem espaço, toca da memória
+  // b: ps (pedaços), n (bytes), total, tipo e ouve (quem toca enquanto baixa). Se a conexão cai, continua de onde parou
+  async function doDrive(id,b,chegou){
+    const q=await google(drive,'/'+noDrive(id),{alt:'media'},b.n?{Range:`bytes=${b.n}-`}:undefined),lei=q.body.getReader();
+    if(b.n&&q.status!==206){b.ps.length=b.n=0;semViva.add(id)}if(!b.n)b.total=+q.headers.get('content-length')||0;b.tipo=q.headers.get('content-type')||'';
+    for(;;){const{done,value}=await prazo(lei.read(),12000).catch(()=>{lei.cancel().catch(()=>{});throw{fala:'A conexão caiu no meio do download.',tenta:true}});if(done)break;chegou(value)}
+  }
+  async function trazer(id,b,o){
+    b.de=o;await(o==='f'?doBanco:doDrive)(id,b,v=>{
+      const ja=b.n;b.ps.push(v);b.n+=v.length;b.v=b.total?Math.min(99,Math.floor(b.n/b.total*100))+'%':(b.n/1048576).toFixed(1).replace('.',',')+' MB';
+      for(const f of [...b.ouve])f();if(!ja&&est&&idDe(est.f)===id)sincronizar();
+    });
+    if(b.total&&b.n<b.total)throw{fala:'A conexão caiu no meio do download.',tenta:true};
+    b.fim=true;pausa[o].ate=pausa[o].vezes=0;for(const f of [...b.ouve])f();
+    return guardarCopia(id,new Blob(b.ps,{type:/^(audio|video)\//.test(b.tipo)?b.tipo:''}));
+  }
+  async function guardarCopia(id,blob){
+    const c=await cofre();if(c&&guarda())try{const k=noCofre(id);await c.put(k,new Response(blob,{headers:{'content-type':blob.type}}));const r=await c.match(k);if(r){tem.add(id);if(dlg.open)medirEspaco();return r.blob()}}catch{}// sem espaço, toca da memória
     return blob;
   }
+  const restos=new Map();
   function baixar(f){
-    const id=idDe(f);if(!id||prontas.has(id))return Promise.resolve();if(baixas.has(id))return baixas.get(id).p;const b={v:''};baixas.set(id,b);
-    const vai=async()=>{for(let k=0;;k++)try{return await trazer(id,b)}catch(e){if(k>=2||!e?.tenta)throw e;await new Promise(o=>setTimeout(o,1500*(k+1)))}};
+    const id=idDe(f);if(!id||prontas.has(id))return Promise.resolve();if(baixas.has(id))return baixas.get(id).p;
+    const b=restos.get(id)||{ps:[],n:0,total:0,tipo:'',ouve:new Set()};restos.delete(id);b.v='';b.t0=Date.now();baixas.set(id,b);
+    const vai=async()=>{
+      const r=await(await cofre())?.match(noCofre(id)).catch(()=>null);if(r){tem.add(id);return r.blob()}
+      const sem=new Set();let erro=null;
+      for(let k=0,ja=b.n;;k++){
+        const o=fonteDe(id,sem);if(!o)throw recusa(id,sem)||erro||{fala:'Essa música não está mais nas pastas.',arquivo:true};
+        try{return await trazer(id,b,o)}catch(e){
+          // no Google, sem resposta para a música mas com resposta para o resto é recusa, não é a internet
+          if(e?.limite||e?.mudo&&await google(drive,'/'+noDrive(id),{fields:'id'}).then(()=>true,()=>false)){trancar(o);k=-1;continue}
+          erro=e;if(b.n>ja){ja=b.n;k=0}if(!e?.tenta||k>=2){sem.add(o);k=-1;continue}await new Promise(o=>setTimeout(o,1500*(k+1)));
+        }
+      }
+    };
     // com a ficha e o mapa abertos, uma aba baixa e a outra aproveita
-    b.p=(navigator.locks?navigator.locks.request('starc-baixa '+id,vai):vai()).then(x=>{prontas.set(id,URL.createObjectURL(x));podar()}).finally(()=>baixas.delete(id));return b.p;
+    b.p=(navigator.locks?navigator.locks.request('starc-baixa '+id,vai):vai()).then(x=>{prontas.set(id,URL.createObjectURL(x));podar()},e=>{if(b.n)restos.set(id,b);throw e}).finally(()=>baixas.delete(id));return b.p;
+  }
+  // tocar enquanto baixa: os pedaços do mesmo download vão para o elemento de áudio (só MP3; o resto espera o arquivo inteiro)
+  const MS=window.ManagedMediaSource||window.MediaSource,semViva=new Set(),podeViva=(f,b)=>!!b?.n&&!!MS?.isTypeSupported?.('audio/mpeg')&&!semViva.has(idDe(f))&&(/^audio\/(mpeg|mp3)/.test(b.tipo)||/\.mp3$/i.test(f));
+  function abrirViva(b,a){
+    const M=new MS(),url=URL.createObjectURL(M),v={cheia:false,ate:()=>a.buffered.length?a.buffered.end(a.buffered.length-1):0,acabou:()=>M.readyState==='ended'};let sb=null,i=0;
+    const poe=()=>{
+      if(!sb||sb.updating||v.cheia)return;if(M.readyState==='closed')return void b.ouve.delete(poe);
+      if(i<b.ps.length)try{sb.appendBuffer(b.ps[i]);i++}catch{v.cheia=true}// não cabe mais: quando o download acabar, passa para a cópia
+      else if(b.fim&&M.readyState==='open')try{M.endOfStream()}catch{}
+      if(nova?.viva===v)sincronizar();
+    };
+    M.addEventListener('sourceopen',()=>{URL.revokeObjectURL(url);if(sb)return;try{sb=M.addSourceBuffer('audio/mpeg');sb.addEventListener('updateend',poe);poe()}catch{v.cheia=true}});
+    b.ouve.add(poe);a.disableRemotePlayback=true;a.src=url;return v;
   }
   function podar(max=guarda()?6:2){const uso=new Set([est?.f,est?.s,faixa?.f,nova?.f,medida?.f].map(f=>f&&idDe(f)));for(const[id,u]of prontas){if(prontas.size<=max)break;if(!uso.has(id)&&saindo?.src!==u){URL.revokeObjectURL(u);prontas.delete(id)}}}
   async function esquecer(id){const u=prontas.get(id);prontas.delete(id);tem.delete(id);if(u)URL.revokeObjectURL(u);await(await cofre())?.delete(noCofre(id))}
-  // já dá para tocar o resto sem depender da internet
-  const cheia=a=>{const t=a.currentTime,b=a.buffered;for(let i=0;i<b.length;i++)if(b.start(i)<=t+.5&&b.end(i)>=a.duration-1)return true;return a.readyState===4&&!a.paused&&t>60};
-  const adiantar=f=>{const id=f&&idDe(f);if(!id||prontas.has(id)||Date.now()-falhas.get(id)<60000)return false;if(baixas.has(id))return true;baixar(f).then(preparar,()=>falhas.set(id,Date.now()));return true};
-  // sem poder tocar direto, baixa a música da vez inteira; com ela garantida, adianta a próxima da setlist e guarda a cópia da atual
+  const adiada=id=>falhas.get(id)?.ate>Date.now(),falhou=(id,e)=>falhas.set(id,{ate:Math.max(Date.now()+20000,e?.ate||0),fala:e?.fala||'Confira a internet.'});
+  function adiantar(f){const id=f&&idDe(f);if(id&&!prontas.has(id)&&!baixas.has(id)&&!adiada(id))baixar(f).catch(e=>falhou(id,e))}
+  // baixa a música da vez e, com ela garantida, adianta a próxima da setlist
+  let visto={};
   function preparar(){
-    const e=est;if(!aberta||!e||!valida(e.f)||drive===undefined)return;const id=idDe(e.f);if(!dono&&!mesa?.mestre&&!tem.has(id))return;
+    const e=est;if(!aberta||!e||!valida(e.f)||drive===undefined||!arquivos&&(prefere()==='d'||!doFirebase(idDe(e.f)))&&buscando)return;const id=idDe(e.f);if(!dono&&!(mesa?.mestre&&guarda())&&!tem.has(id))return;
+    // música que não está na lista daqui: a lista ficou velha, e a cópia pode estar guardada com o id do Drive
+    if(arquivos&&!fonte(e.f)&&!tem.has(id)&&!arquivos.some(f=>idDe(f)===id)){if(visto.id!==id){visto={id,ate:Date.now()+1500};buscarLista(true);setTimeout(preparar,1550)}if(buscando&&Date.now()<visto.ate)return}
     if(fonte(e.f)){if(dono)adiantar(e.s);return}
-    if(direta(e.f)){if(faixa?.n===e.n&&cheia(faixa.a)&&!adiantar(e.s)&&(guarda()||soEla(e)))adiantar(e.f);return}// sem guardar, a cópia só serve para repetir
-    if(baixas.has(id)&&baixas.get(id).n===e.n||avisei===e.n&&Date.now()-falhas.get(id)<45000)return;
-    const p=baixar(e.f);baixas.get(id).n=e.n;
+    if(baixas.get(id)?.vez===e.n||avisei===e.n&&adiada(id))return;
+    const p=baixar(e.f);baixas.get(id).vez=e.n;
     p.then(()=>{falhas.delete(id);if(!aberta||est?.n!==e.n)return;sincronizar();medir();pintar();preparar()},x=>{
-      falhas.set(id,Date.now());if(!aberta||est?.n!==e.n)return;if(faixa?.n!==e.n)largar();pintar();
-      if(avisei!==e.n){avisei=e.n;avisa(`Não consegui baixar "${nomeDe(e.f)}". ${x?.fala||'Confira a internet.'}`,9000)}
+      falhou(id,x);if(!aberta||est?.n!==e.n)return;pintar();// a anterior continua tocando
+      if(avisei!==e.n){avisei=e.n;avisa(`Não consegui baixar "${nomeDe(e.f)}". ${falhas.get(id).fala}`,9000)}
       if(x?.arquivo)pular(e.n);
     });
+  }
+  // guarda todas de uma vez, com um respiro entre uma e outra; se o Google recusar, espera e continua
+  let lote=null;
+  async function baixarTodas(){
+    if(lote){lote.para=true;return pintarLote()}const L=lote={para:false,fala:''},l=[...arquivos||[]],tenho=()=>l.filter(f=>tem.has(idDe(f))).length,dorme=async ms=>{for(const t=Date.now()+ms;!L.para&&Date.now()<t;)await new Promise(o=>setTimeout(o,300))};
+    let ruins=0,seguidas=0;const diz=t=>{L.fala=t;pintarLote()};
+    for(let i=0;i<l.length&&!L.para;){
+      const f=l[i];if(tem.has(idDe(f))||fonte(f)&&faixa&&mesma(faixa.f,f)){i++;continue}diz(`Baixando ${nomeDe(f)}: ${tenho()} de ${l.length} guardadas.`);
+      try{await baixar(f);if(!tem.has(idDe(f))){await esquecer(idDe(f));if(++seguidas>2){diz('Não há espaço neste aparelho para guardar mais.');break}}else seguidas=0;i++}
+      catch(e){if(e?.pausa){diz(`${tenho()} de ${l.length} guardadas. ${e.fala}`);await dorme(e.ate-Date.now()+500);continue}ruins++;i++;if(!e?.arquivo&&++seguidas>2){diz('A internet parece ter caído. Tente de novo depois.');break}}
+      if(i<l.length)await dorme(fonteDe(idDe(l[i]))==='d'?5000:200);// o Google recusa quem baixa muitas seguidas
+    }
+    const n=tenho();lote=null;sLote.textContent=(L.para?`Parado: ${n} de ${l.length} guardadas.`:n===l.length?'Todas guardadas.':L.fala.startsWith('Baixando')||!L.fala?`${n} de ${l.length} guardadas.${ruins?' As outras não baixaram.':''}`:`${n} de ${l.length} guardadas. ${L.fala}`);pintarLote();
   }
 
   /* ----- estado ----- */
   let est=null,setl=null,livre=false,meu=null,peds={},desvio=0,ouve=[],aberta=false,semRegras=false,avisei='';
   const agora=()=>Date.now()+desvio,soEla=e=>!!e.r&&!e.l,novoN=()=>Math.random().toString(36).slice(2,12);
   const ponto=(e,d)=>{let s=typeof e.p==='number'?e.p:(agora()-e.h)/1000;if(soEla(e)&&d>0&&s>0)s%=d;return s};
-  const repete=()=>est?!!est.r:pegaLocal('starc.musica.repete')!=='0',faixasDe=s=>Object.values(s?.m||{}).filter(valida);
+  const repete=()=>est?!!est.r:pegaLocal('starc.musica.repete')!=='0',faixasDe=s=>Object.values(s?.m||{}).map(achar).filter(valida);
   const recusou=e=>{const c=String(e?.code||e?.message||e);avisa(/permission.denied/i.test(c)?mesa?.mestre?'O Firebase recusou: falta colar o novo regras.json em Realtime Database, aba Rules, e clicar em Publish.':'O Firebase recusou. Peça para o mestre conferir as regras.':explicar(e),9000)};
   const grava=p=>F.update(daMesa(),p).catch(recusou);
-  // música sem cópia guardada começa um pouco depois, para dar tempo de o Google responder a todos
-  const vez=(f,o={})=>{const e={n:novoN(),f,h:Math.round(agora()+(fonte(f)||tem.has(idDe(f))?FOLGA:FOLGA_NOVA)),r:repete()};for(const k in o)if(o[k]!==undefined&&o[k]!==''&&o[k]!==false)e[k]=o[k];return e};
+  // música sem cópia guardada começa um pouco depois, para dar tempo de ela chegar a todos
+  const vez=(x,o={})=>{const f=achar(x),e={n:novoN(),f,h:Math.round(agora()+(fonte(f)||tem.has(idDe(f))?FOLGA:FOLGA_NOVA)),r:repete()};for(const k in o)if(o[k]!==undefined&&o[k]!==''&&o[k]!==false)e[k]=o[k];return e};
   // no meio de uma setlist, a escolha de um jogador toca uma vez e a setlist continua depois
   const noMeio=()=>est?.l?{l:est.l,i:est.i,x:true,s:est.s}:{},meuNome=()=>(membros[eu.uid]?.nome||'').slice(0,40);
   const parar=()=>grava({musica:null});
-  // só no Drive a próxima vai junto, para todos baixarem antes de ela começar
-  const daLista=(m,l,i)=>{const s=m[(i+1)%m.length];return vez(m[i],{l,i,s:m.length>1&&idDe(s)?s:''})};
+  // a próxima vai junto, para todos baixarem antes de ela começar
+  const daLista=(m,l,i)=>{const s=m[(i+1)%m.length];return vez(m[i],{l,i,s:m.length>1?s:''})};
   function tocarLista(id,i=0){const m=faixasDe(setl?.[id]);if(m[i])grava({musica:daLista(m,id,i)})}
   function andar(n,passo,mao){
     if(!mesa?.mestre||!est||est.n!==n)return;if(est.l&&setl===null)return void setTimeout(()=>andar(n,passo,mao),1000);
@@ -3022,10 +3147,10 @@ const Musica=(()=>{
   }
 
   /* ----- tocar: uma aba só por navegador, depois do primeiro clique na página ----- */
-  let vol=lerVol(),turno=null,dono=false,preso=false,faixa=null,nova=null,saindo=null,quedas={},olhada='',medida=null,erros=0,cx=null,iniciado=false;
+  let vol=lerVol(),turno=null,dono=false,preso=false,faixa=null,nova=null,saindo=null,olhada='',medida=null,erros=0,cx=null,iniciado=false;
   function lerVol(){const m=/^(-?)(\d{1,3})$/.exec(pegaLocal('starc.musica'));return m?{v:Math.min(100,+m[2]),mudo:!!m[1]}:{v:50,mudo:false}}
   const forca=()=>vol.mudo?0:Math.pow(vol.v/100,1.6),fixo=(()=>{const a=new Audio();a.volume=.5;return a.volume!==.5})();// no iPhone o volume só muda pelo Web Audio
-  const caixas=[0,1].map(()=>{const a=new Audio();a.preload='auto';a.k=1;if(fixo)a.crossOrigin='anonymous';return a});// o Web Audio emudece o que vem de outro site sem isso
+  const caixas=[0,1].map(()=>{const a=new Audio();a.preload='auto';a.k=1;return a});
   const nivel=a=>{const g=forca()*a.k;if(a.g)a.g.gain.value=g;else{a.volume=Math.min(1,g)}a.muted=vol.mudo};
   function subir(a,ate,ms,fim){clearInterval(a.t);const de=a.k,t0=performance.now();a.t=setInterval(()=>{const x=Math.min(1,(performance.now()-t0)/ms);a.k=de+(ate-de)*x;nivel(a);if(x===1){clearInterval(a.t);fim?.()}},50)}
   const calar=a=>{clearInterval(a.t);a.pause();a.removeAttribute('src');a.load()};
@@ -3048,27 +3173,25 @@ const Musica=(()=>{
   for(const e of ['pointerup','click','keydown'])addEventListener(e,gesto,{capture:true,passive:true});
   function soltarNova(){if(!nova)return;clearTimeout(nova.t);calar(nova.a);nova=null}
   function largar(){soltarNova();const f=faixa;if(!f)return;faixa=null;clearTimeout(f.t);saindo=f.a;if(f.a.paused||document.hidden)calar(f.a);else subir(f.a,0,900,()=>calar(f.a))}
-  function carregar(e){
-    const a=caixas.find(c=>c!==saindo)||caixas[0];clearInterval(a.t);a.k=1;a.src=fonte(e.f);nivel(a);return faixa={n:e.n,f:e.f,a,t:0,acertos:0,ligou:false};
-  }
-  // do Drive: a nova carrega na outra caixa enquanto a anterior toca; false enquanto não dá para trocar
+  // a nova carrega na outra caixa enquanto a anterior toca; false enquanto não dá para trocar
   function trocar(parada,falta){
     const n=est.n,id=idDe(est.f);if(!fonte(est.f)&&olhada!==n){// outra aba pode ter guardado ou apagado a cópia
       cofre().then(c=>c?.match(noCofre(id))).catch(()=>{}).then(r=>{r?tem.add(id):tem.delete(id);olhada=n;sincronizar()});return false;
     }
-    const pronta=fonte(est.f),u=pronta||direta(est.f);if(!u){if(parada)largar();else soltarNova();preparar();return false}
-    if(nova?.n!==est.n){soltarNova();const a=caixas.find(c=>c!==faixa?.a);calar(a);a.k=1;a.src=u;nivel(a);nova={n:est.n,f:est.f,a,t:0,direta:!pronta}}
+    const pronta=fonte(est.f),b=baixas.get(id),t=Math.max(0,-falta),serve=()=>nova.viva.ate()>t+2||nova.viva.acabou()&&nova.viva.ate()>t;
+    if(!pronta&&(parada||!podeViva(est.f,b))){if(parada)largar();else if(nova?.n!==n)soltarNova();preparar();return false}
+    if(nova?.n!==n||pronta&&nova.viva&&!serve()){
+      soltarNova();const a=caixas.find(c=>c!==faixa?.a);calar(a);a.k=1;nova={n,f:est.f,a,t:0,h:Date.now(),viva:null};if(pronta)a.src=pronta;else nova.viva=abrirViva(b,a);nivel(a);
+    }
     clearTimeout(nova.t);
-    if(faixa&&!parada){if(falta>1){nova.t=setTimeout(sincronizar,(falta-.9)*1000);return false}if(nova.a.readyState<3)return false}
-    const x=nova;nova=null;largar();faixa={n:x.n,f:x.f,a:x.a,t:0,acertos:0,ligou:false,direta:x.direta};return true;
+    if(!parada){if(faixa&&falta>1){nova.t=setTimeout(sincronizar,(falta-.9)*1000);return false}if(nova.viva?!serve():faixa&&nova.a.readyState<3)return false}
+    const x=nova;nova=null;largar();faixa={n:x.n,f:x.f,a:x.a,t:0,acertos:0,ligou:false,viva:x.viva};return true;
   }
   function sincronizar(folga=.35){
     if(!aberta||!dono||!est||!valida(est.f))return largar();
-    if(faixa?.n!==est.n){
-      if(idDe(est.f)){if(!trocar(typeof est.p==='number',-ponto(est,0)))return}
-      else{largar();carregar(est)}
-    }
-    const a=faixa.a;a.loop=soEla(est)&&!faixa.direta;clearTimeout(faixa.t);if(a.readyState<1)return;
+    if(faixa?.n!==est.n&&!trocar(typeof est.p==='number',-ponto(est,0)))return;
+    if(faixa.viva?.cheia&&fonte(faixa.f)){faixa.viva=null;faixa.a.src=fonte(faixa.f);return}
+    const a=faixa.a;a.loop=soEla(est)&&!faixa.viva;clearTimeout(faixa.t);if(a.readyState<1)return;
     const d=a.duration,t=ponto(est,d);
     if(typeof est.p==='number'){a.pause();if(Math.abs(a.currentTime-t)>.3)a.currentTime=Math.min(t,d||t);return}
     if(t<0){if(a.currentTime>0)a.currentTime=0;faixa.t=setTimeout(sincronizar,-t*1000);return}
@@ -3078,39 +3201,32 @@ const Musica=(()=>{
   }
   function acabou(n){if(est?.n===n)andar(n,1);pintar()}
   for(const a of caixas){
-    const minha=()=>faixa?.a===a&&a.src&&!a.src.startsWith('data:'),nega=x=>{semDireto.add(idDe(x.f));calar(a);x===nova?nova=null:faixa=null;sincronizar()};
-    a.addEventListener('loadedmetadata',()=>{const x=faixa?.a===a?faixa:nova?.a===a?nova:null;if(x?.direta&&!isFinite(a.duration))return nega(x);if(minha()){sincronizar();pintar()}});
+    const minha=()=>faixa?.a===a&&a.src&&!a.src.startsWith('data:');
+    a.addEventListener('loadedmetadata',()=>{if(minha()){sincronizar();pintar()}});
     a.addEventListener('canplay',()=>{if(nova?.a===a)sincronizar()});
     a.addEventListener('playing',()=>{if(!minha())return;erros=0;if(faixa.acertos++<4)sincronizar()});// carregar pode ter atrasado
     a.addEventListener('ended',()=>{
       if(!minha())return;if(!est||est.n!==faixa.n||!soEla(est))return acabou(faixa.n);
-      if(faixa.direta&&fonte(faixa.f)){faixa.direta=false;a.src=fonte(faixa.f)}else sincronizar();// na segunda volta, usa a cópia guardada
+      if(faixa.viva&&fonte(faixa.f)){faixa.viva=null;a.src=fonte(faixa.f)}else sincronizar();// na segunda volta, usa a cópia guardada
     });
-    a.addEventListener('progress',()=>{if(minha()&&faixa.direta)preparar()});
     a.addEventListener('error',()=>{
       const x=faixa?.a===a?faixa:nova?.a===a?nova:null;if(!x||!a.src||a.src.startsWith('data:'))return;
-      if(x.direta){
-        // queda de internet: reabre no ponto certo; qualquer outra recusa: baixa inteira
-        if(quedas.n!==x.n)quedas={n:x.n,q:0};if(a.error?.code!==2||++quedas.q>3)return nega(x);
-        return void setTimeout(()=>{if(x!==faixa&&x!==nova)return;calar(a);x===nova?nova=null:faixa=null;sincronizar()},1500*quedas.q);
-      }
+      if(x.viva){semViva.add(idDe(x.f));calar(a);x===nova?nova=null:faixa=null;return sincronizar()}// espera o arquivo inteiro
       if(x===nova){nova=null;largar();faixa=x}
-      const n=faixa.n,f=faixa.f,volta=()=>{if(est?.n===n&&faixa?.n===n){faixa=null;sincronizar()}};
-      if(a.error?.code===2&&!faixa.voltou){const x=faixa;setTimeout(()=>{if(faixa===x){volta();if(faixa)faixa.voltou=true}},3000);return}
-      if(idDe(f)){esquecer(idDe(f));falhas.set(idDe(f),Date.now());avisa(`O navegador não conseguiu abrir "${nomeDe(f)}". Tente converter para MP3.`,7000)}
-      else avisa(`Não consegui tocar "${nomeDe(f)}". ${mesa.mestre?'Se você enviou agora, espere uns 2 minutos; se renomeou ou apagou, escolha de novo.':''}`,7000);
+      const n=faixa.n,f=faixa.f;esquecer(idDe(f));falhou(idDe(f));avisa(`O navegador não conseguiu abrir "${nomeDe(f)}". Tente converter para MP3.`,7000);
       pular(n);
     });
   }
   function pular(n){if(mesa?.mestre&&est?.l&&++erros<=faixasDe(setl?.[est.l]).length)setTimeout(()=>andar(n,1),3000)}
   // a aba que não toca só mede a música: serve para mostrar o tempo e, no mestre, para a setlist não parar
   function medir(){
-    if(!est||!valida(est.f)||(faixa&&faixa.f===est.f)||!(mesa?.mestre||dlg.open))return;const u=fonte(est.f)||!dono&&direta(est.f);if(medida?.f===est.f||!u)return;
+    if(!est||!valida(est.f)||(faixa&&faixa.f===est.f)||!(mesa?.mestre||dlg.open))return;const u=fonte(est.f);if(medida?.f===est.f||!u)return;
     if(medida)calar(medida.a);const a=new Audio(),f=est.f;a.preload='metadata';medida={f,a};a.addEventListener('loadedmetadata',()=>pintar());a.src=u;
   }
   const durando=()=>{const a=est&&faixa?.f===est.f?faixa.a:est&&medida?.f===est.f?medida.a:null;return a&&isFinite(a.duration)?a.duration:0};
   setInterval(()=>{
-    if(!aberta)return;if(faixa&&est&&typeof est.p!=='number'){faixa.acertos=0;sincronizar(1.1)}preparar();
+    if(!aberta)return;if(nova&&!nova.viva&&nova.a.readyState<3&&Date.now()-nova.h>10000)soltarNova();// travou ao abrir: tenta outra vez
+    if(est&&dono&&typeof est.p!=='number'){if(faixa)faixa.acertos=0;sincronizar(1.1)}preparar();
     const d=durando();if(!faixa&&mesa.mestre&&est&&typeof est.p!=='number'&&!soEla(est)&&d>0&&ponto(est,d)>d+3)andar(est.n,1);
     verDica();
   },5000);
@@ -3152,18 +3268,23 @@ const Musica=(()=>{
   iVol.oninput=()=>porVol(+iVol.value,!+iVol.value,false);iVol.onchange=()=>porVol(+iVol.value,!+iVol.value,true);
   barra.oninput=()=>{arrasta=true;const s=barra.value/1000*durando();tAgora.textContent=minutos(s);barra.style.setProperty('--v',barra.value/10+'%')};barra.onchange=()=>{arrasta=false;const d=durando();if(d)irPara(Math.min(barra.value/1000*d,d-1))};
   const cLivre=el('input',{type:'checkbox'}),lLivre=el('label',{id:'mulivre',className:'mucx'},cLivre,el('span',{textContent:'Jogadores trocam a música sem pedir'}));cLivre.onchange=()=>grava({musicalivre:cLivre.checked||null});
-  const abaM=bot('Músicas',()=>irAba('m')),abaS=bot('Setlists',()=>irAba('s')),abaD=bot('Google Drive',()=>irAba('d')),abas=el('div',{id:'muabas'},abaM,abaS,abaD);
+  const abaM=bot('Músicas',()=>irAba('m')),abaS=bot('Setlists',()=>irAba('s')),abaD=bot('Arquivos',()=>irAba('d')),abas=el('div',{id:'muabas'},abaM,abaS,abaD);
   const busca=el('input',{type:'search',placeholder:'Procurar',autocomplete:'off'}),bAtual=bot('Atualizar',()=>buscarLista(true),{title:'Ler de novo as pastas'}),lBusca=el('div',{id:'mubusca'},busca,bAtual);busca.setAttribute('aria-label','Procurar música');busca.oninput=()=>pintarLista();
-  const msg=el('p',{id:'mumsg'}),cSets=el('div'),cEd=el('div'),cDrive=el('div'),cLista=el('div'),cGuarda=el('input',{type:'checkbox'}),tGuarda=el('small'),bApaga=bot('Apagar as guardadas',async()=>{bApaga.disabled=true;await apagarGuardadas();medirEspaco()}),dGuarda=el('details',{id:'muguarda',hidden:true},el('summary',{},el('span',{textContent:'Espaço neste aparelho'}),tGuarda),el('label',{className:'mucx'},cGuarda,el('span',{textContent:'Guardar aqui as músicas que tocarem'})),el('p',{textContent:'Guardada, a música não precisa ser baixada de novo. Desligue se o aparelho tiver pouco espaço: ela continua tocando, mas gasta internet toda vez.'}),bApaga),rol=el('div',{id:'murol'},lLivre,abas,cSets,cEd,cDrive,lBusca,msg,cLista,dGuarda);cGuarda.onchange=()=>{guardaLocal('starc.musica.guarda',cGuarda.checked?'1':'0');podar();medirEspaco()};msg.setAttribute('role','status');
+  const msg=el('p',{id:'mumsg'}),cSets=el('div'),cEd=el('div'),cDrive=el('div'),cArq=el('div',{id:'muarq'}),cLista=el('div',{id:'mulista'}),cGuarda=el('input',{type:'checkbox'}),tGuarda=el('small'),bApaga=bot('Apagar as guardadas',async()=>{bApaga.disabled=true;await apagarGuardadas();medirEspaco()}),bTudo=bot('Baixar todas agora',()=>baixarTodas()),sLote=el('p',{id:'mulote'}),bDeF=bot('Firebase',()=>baixarDe('f')),bDeD=bot('Google Drive',()=>baixarDe('d')),cDe=el('div',{id:'mude',hidden:true},el('span',{textContent:'Baixar do'}),bDeF,bDeD,el('small',{textContent:'Se um falhar, o site tenta o outro.'})),dGuarda=el('details',{id:'muguarda',hidden:true},el('summary',{},el('span',{textContent:'Espaço neste aparelho'}),tGuarda),el('label',{className:'mucx'},cGuarda,el('span',{textContent:'Guardar aqui as músicas que tocarem'})),el('p',{textContent:'Guardada, a música não precisa ser baixada de novo. Desligue se o aparelho tiver pouco espaço: ela continua tocando, mas gasta internet toda vez. Se puder, baixe todas antes da sessão: aí cada uma começa na hora.'}),cDe,el('div',{className:'bt'},bTudo,bApaga),sLote),rol=el('div',{id:'murol'},lLivre,abas,cSets,cEd,cArq,lBusca,msg,cLista,dGuarda);cGuarda.onchange=()=>{guardaLocal('starc.musica.guarda',cGuarda.checked?'1':'0');podar();medirEspaco()};msg.setAttribute('role','status');
   dlg.append(el('header',{},el('h2',{id:'mutit',textContent:'Músicas'}),botI('×','Fechar',()=>dlg.close(),{id:'mufechar'})),el('section',{id:'mutoca'},nome,onde,tempo,bots,el('div',{id:'muvol'},el('span',{textContent:'Seu volume'}),bVol,iVol)),rol);
   dlg.addEventListener('keydown',e=>{if(e.key!=='Escape')e.stopPropagation()});dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  sLote.setAttribute('role','status');
+  function pintarLote(){bTudo.textContent=lote?lote.para?'Parando…':'Parar de baixar':'Baixar todas agora';bTudo.disabled=!!lote?.para||!lote&&!(guarda()&&(arquivos||[]).some(f=>!tem.has(idDe(f))));if(lote)sLote.textContent=lote.fala}
+  // só aparece quando há músicas nos dois lugares
+  function pintarDe(){const o=prefere();cDe.hidden=!pares.size;bDeF.setAttribute('aria-pressed',String(o==='f'));bDeD.setAttribute('aria-pressed',String(o==='d'))}
+  function baixarDe(o){guardaLocal('starc.musica.de',o==='d'?'drive':'firebase');pintarDe();preparar()}
   let medindo=0;
   async function medirEspaco(){
     const vez=++medindo;cGuarda.checked=guarda();let n=0,t=0;
-    const c=tem.size||drive?await cofre():null;for(const q of await c?.keys()||[]){const r=await c.match(q);if(r){n++;t+=(await r.blob()).size}}
-    if(vez!==medindo)return;tGuarda.textContent=n?`${quantas(n)}, ${t<1e6?'menos de 1':Math.round(t/1e6)} MB`:'nada guardado';bApaga.disabled=!n;dGuarda.dataset.ha=drive||n?1:'';dGuarda.hidden=!dGuarda.dataset.ha||aba!=='m'||!!edita;
+    const c=await cofre();for(const q of await c?.keys()||[]){const r=await c.match(q);if(r){n++;t+=(await r.blob()).size}}
+    if(vez!==medindo)return;tGuarda.textContent=n?`${quantas(n)}, ${t<1e6?'menos de 1':Math.round(t/1e6)} MB`:'nada guardado';bApaga.disabled=!n;dGuarda.dataset.ha=arquivos?.length||n?1:'';pintarDe();dGuarda.hidden=!dGuarda.dataset.ha||aba!=='m'||!!edita;pintarLote();
   }
-  function irAba(a){aba=a;edita=null;rol.scrollTop=0;cDrive.replaceChildren();pintarSets();pintarLista();pintarDrive();pintar()}
+  function irAba(a){aba=a;edita=null;rol.scrollTop=0;mexendo='';cDrive.replaceChildren();pintarSets();pintarLista();pintarArquivos();if(a==='d'&&!acervo)buscarLista(true);pintar()}
   function pintarVol(){const v=vol.mudo?0:vol.v;if(+iVol.value!==v)iVol.value=v;iVol.style.setProperty('--v',v+'%');bVol.classList.toggle('mudo',!v);bVol.title=v?'Silenciar a música':'Ligar a música';bVol.setAttribute('aria-label',bVol.title)}
   function pintar(){
     const b=$('bmus'),toca=!!est&&typeof est.p!=='number',d=durando(),fim=toca&&d>0&&!soEla(est)&&ponto(est,d)>d+4;
@@ -3171,7 +3292,7 @@ const Musica=(()=>{
     const M=mesa.mestre,s=est?.l&&setl?.[est.l],m=faixasDe(s);
     nome.textContent=est&&!fim?nomeDe(est.f):semRegras&&M?'Falta colar o novo regras.json no Firebase':'Nenhuma música tocando';
     onde.textContent=est&&!fim?[pastaDe(est.f),est.j&&`escolha de ${est.j}`,s&&(est.x?`depois volta à setlist ${s.n}`:`setlist ${s.n}, ${(+est.i||0)+1} de ${m.length}`)].filter(Boolean).join(' · '):meu?`Pedido enviado: ${nomeDe(meu.f)}. Aguardando o mestre.`:'';
-    const bx=est&&dono&&toca&&!fim&&faixa?.n!==est.n&&idDe(est.f)?baixas.has(idDe(est.f))?'Baixando '+baixas.get(idDe(est.f)).v:nova?'Carregando':'':'';if(bx)onde.textContent=`${bx}${onde.textContent?' · ':''}${onde.textContent}`;
+    const ix=est&&dono&&toca&&!fim&&faixa?.n!==est.n?idDe(est.f):'',bq=baixas.get(ix),bx=!ix?'':bq?bq.n?'Baixando '+bq.v:Date.now()-bq.t0>3000?`Esperando o ${bq.de==='d'?'Google':'Firebase'} responder`:'Carregando':falhas.has(ix)?'Ainda não tocou aqui. '+falhas.get(ix).fala:'Carregando';if(bx)onde.textContent=`${bx}${onde.textContent?' · ':''}${onde.textContent}`;
     if(est&&!fim&&meu)onde.textContent+=`${onde.textContent?' · ':''}seu pedido: ${nomeDe(meu.f)}`;
     tempo.hidden=!est||fim;bots.hidden=!M;barra.disabled=!M||!d;
     if(!arrasta){const t=est?Math.max(0,Math.min(ponto(est,d),d||1e9)):0;tAgora.textContent=minutos(t);tTotal.textContent=d?minutos(d):'–:––';barra.value=d?t/d*1000:0;barra.style.setProperty('--v',(d?t/d*100:0)+'%')}
@@ -3180,10 +3301,10 @@ const Musica=(()=>{
   }
   const marcar=()=>cLista.querySelectorAll('.fx').forEach(b=>{const f=b.dataset.f,a=b.querySelector('small');b.setAttribute('aria-current',String(!edita&&!!est&&mesma(est.f,f)));if(edita){const q=edita.m.filter(x=>mesma(x,f)).length;a.textContent=q?q>1?`${q} vezes na setlist`:'na setlist':''}else a.textContent=mesa?.mestre?'':meu&&mesma(meu.f,f)?'pedida':livre?'Tocar':'Pedir'});
   function pintarLista(){
-    const vendoSets=aba!=='m'&&!edita;lBusca.hidden=cLista.hidden=vendoSets;dGuarda.hidden=!dGuarda.dataset.ha||aba!=='m'||!!edita;bAtual.disabled=!!buscando;bAtual.textContent=buscando?'Lendo…':'Atualizar';if(vendoSets){msg.textContent='';return}
+    const vendoSets=aba!=='m'&&!edita;lBusca.hidden=cLista.hidden=vendoSets;dGuarda.hidden=!dGuarda.dataset.ha||aba!=='m'||!!edita;pintarLote();bAtual.disabled=!!buscando;bAtual.textContent=buscando?'Lendo…':'Atualizar';if(vendoSets){msg.textContent='';return}
     const q=liso(busca.value.trim()),l=(arquivos||[]).filter(f=>!q||liso(nomeDe(f)+' '+pastaDe(f)).includes(q)),g=new Map(),ord=new Intl.Collator('pt-BR',{numeric:true,sensitivity:'base'}).compare;
     for(const f of l){const p=pastaDe(f);g.has(p)?g.get(p).push(f):g.set(p,[f])}
-    msg.replaceChildren(...(erroLista?[erroLista]:!arquivos?['Lendo as pastas…']:!arquivos.length?!mesa?.mestre?['O mestre ainda não colocou músicas.']:drive?['A pasta do Drive está vazia. Coloque nela uma subpasta para cada tipo (Combate, Taverna, Épicos), com as músicas dentro, e clique em Atualizar.']:['Nenhuma música ainda. ',bot('Conectar o Google Drive',()=>irAba('d'),{className:'forte'})]:!l.length?['Nada com esse nome.']:edita?['Toque numa música para pôr na setlist.']:[]));
+    msg.replaceChildren(...(erroLista?[erroLista]:!arquivos?['Lendo as pastas…']:!arquivos.length?!mesa?.mestre?['O mestre ainda não colocou músicas.']:['Nenhuma música ainda. ',bot('Enviar músicas',()=>irAba('d'),{className:'forte'})]:!l.length?['Nada com esse nome.']:edita?['Toque numa música para pôr na setlist.']:[]));
     const unica=g.size===1;
     cLista.replaceChildren(...[...g].sort((a,b)=>!a[0]-!b[0]||ord(a[0],b[0])).map(([p,fs])=>{
       const d=el('details',{open:!!q||unica||abertas.has(p)},el('summary',{},el('span',{textContent:p||'Sem pasta'}),el('small',{textContent:quantas(fs.length)})),el('ul',{},...fs.sort((a,b)=>ord(nomeDe(a),nomeDe(b))).map(f=>{
@@ -3199,7 +3320,7 @@ const Musica=(()=>{
     }
     pintarEd();
   }
-  function editar(id,s){edita={id,n:s.n,o:s.o,m:faixasDe(s).map(f=>arquivos?.find(x=>mesma(x,f))||f)};pintarSets();pintarLista();rol.scrollTop=0;cEd.querySelector('input').focus()}
+  function editar(id,s){edita={id,n:s.n,o:s.o,m:Object.values(s.m||{}).map(achar)};pintarSets();pintarLista();rol.scrollTop=0;cEd.querySelector('input').focus()}
   function fimEd(){edita=null;busca.value='';pintarSets();pintarLista()}
   function pintarEd(){
     if(!edita){cEd.replaceChildren();return}
@@ -3213,13 +3334,12 @@ const Musica=(()=>{
       },{className:'forte'}),bot('Cancelar',fimEd),apaga));cEd.replaceChildren(ed);
     }
     const troca=(a,b,foco)=>{const m=edita.m;[m[a],m[b]]=[m[b],m[a]];pintarEd();ed.querySelectorAll('li')[b]?.querySelectorAll('button')[foco]?.focus()};
-    ed.querySelector('ol').replaceChildren(...(edita.m.length?edita.m.map((f,k)=>{const falta=arquivos&&!erroLista&&!arquivos.some(x=>mesma(x,f)),n=nomeDe(f);return el('li',{},el('span',{className:falta?'falta':'',textContent:`${k+1}. ${n}${falta?' (não está mais na pasta)':''}`}),...[['↑',`Subir ${n}`,()=>troca(k,k-1,0),!k],['↓',`Descer ${n}`,()=>troca(k,k+1,1),k===edita.m.length-1],['×',`Tirar ${n}`,()=>{edita.m.splice(k,1);pintarEd();marcar()},false]].map(([t,r,fn,off])=>{const b=bot(t,fn,{title:r,disabled:off});b.setAttribute('aria-label',r);return b}))}):[el('li',{className:'vz',textContent:'Nenhuma música ainda: escolha na lista abaixo.'})]));
+    ed.querySelector('ol').replaceChildren(...(edita.m.length?edita.m.map((f,k)=>{const falta=arquivos&&!erroLista&&!arquivos.some(x=>mesma(x,f)),n=nomeDe(f);return el('li',{},el('span',{className:falta?'falta':'',textContent:`${k+1}. ${n}${falta?' (não está mais aqui)':''}`}),...[['↑',`Subir ${n}`,()=>troca(k,k-1,0),!k],['↓',`Descer ${n}`,()=>troca(k,k+1,1),k===edita.m.length-1],['×',`Tirar ${n}`,()=>{edita.m.splice(k,1);pintarEd();marcar()},false]].map(([t,r,fn,off])=>{const b=bot(t,fn,{title:r,disabled:off});b.setAttribute('aria-label',r);return b}))}):[el('li',{className:'vz',textContent:'Nenhuma música ainda: escolha na lista abaixo.'})]));
   }
   // aceita o link da pasta ou só o id
   const pastaDoLink=t=>(/folders\/([\w-]{10,100})/.exec(t)||/[?&]id=([\w-]{10,100})/.exec(t)||/^([\w-]{10,100})$/.exec(t))?.[1]||'';
   function pintarDrive(){
-    cDrive.hidden=aba!=='d'||!!edita;if(cDrive.hidden)return;
-    const sit=drive?erroLista||(arquivos?`Conectado${nomeDrive?` à pasta ${nomeDrive}`:''}: ${quantas(arquivos.length)}.`:'Lendo as pastas…'):'';
+    const sit=drive?buscando&&!nomeDrive?'Lendo as pastas…':erroLista||`Conectado${nomeDrive?` à pasta ${nomeDrive}`:''}: ${quantas(nDrive)}.`:'';tDrive.textContent=drive?'conectado':'não conectado';
     let d=cDrive.querySelector('#mudrive');if(d){if(!d.dataset.ocupado)d.querySelector('[role=status]').textContent=sit;return}
     let g=drive;if(!g)try{g=JSON.parse(pegaLocal('starc.drive'))}catch{}
     const campo=(r,v,ph)=>{const i=el('input',{type:'text',value:v||'',placeholder:ph,autocomplete:'off',spellcheck:false});return[el('label',{},r,i),i]},site=(t,href)=>el('a',{href,target:'_blank',rel:'noopener',textContent:t});
@@ -3230,7 +3350,7 @@ const Musica=(()=>{
       const c=mesa.c;d.dataset.ocupado=1;conecta.disabled=true;diz('Conferindo com o Google…');
       try{
         const v=await lerDrive({p,k});if(!mesa||mesa.c!==c)return;await F.update(daMesa(),{drive:{p,k}});
-        drive={p,k};buscando=null;guardar(v.l,v.n);guardaLocal('starc.drive',JSON.stringify(drive));cDrive.replaceChildren();pintarDrive();pintarLista();preparar();
+        drive={p,k};buscando=null;guardaLocal('starc.drive',JSON.stringify(drive));await buscarLista(true,v);cDrive.replaceChildren();pintarDrive();
       }catch(e){if(e?.fala)diz(e.fala);else{diz('');recusou(e)}}finally{delete d.dataset.ocupado;conecta.disabled=false}
     },{className:'forte'}),solta=bot('Desconectar',()=>{if(solta.dataset.c)return grava({drive:null});solta.dataset.c=1;solta.textContent='Desconectar mesmo?';setTimeout(()=>{delete solta.dataset.c;solta.textContent='Desconectar'},4000)},{hidden:!drive});
     d=el('div',{id:'mudrive'},lP,lK,el('div',{className:'bt'},conecta,solta),st,el('details',{open:!drive},el('summary',{},el('span',{textContent:'Como conseguir o link e a chave'})),el('ol',{},
@@ -3241,7 +3361,110 @@ const Musica=(()=>{
       el('li',{},'Cole o link e a chave aqui em cima. Depois disso, é só colocar músicas na pasta.'))));
     cDrive.replaceChildren(d);
   }
-  $('bmus').onclick=()=>{if(!mesa)return;if(!dlg.open)dlg.showModal();if(est){const p=pastaDe(est.f);abertas.add(p)}buscarLista(false);pintarVol();pintarSets();pintarLista();cDrive.replaceChildren();pintarDrive();pintar();medir();medirEspaco()};
+
+  /* ----- aba Arquivos: enviar, arrumar e apagar as do Firebase; ligar o Drive (só o mestre) ----- */
+  let acervo=null,erroAcervo=null,escolha=null,envio=null,mexendo='',avisoEnvio='';const abertasA=new Set();
+  const megas=n=>n<1e6?'menos de 1 MB':Math.round(n/1e6).toLocaleString('pt-BR')+' MB',usado=()=>(acervo||[]).reduce((s,x)=>s+Math.min(x.t,x.q*PARTE),0),limpaCat=t=>String(t||'').split('/').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).join('/').slice(0,100);
+  const semFim=n=>{const e=ACEITA.exec(n)?.[0]||'';return[n.slice(0,n.length-e.length),e]},cabe=n=>{const[a,e]=semFim(semBarra(n));return a.slice(0,110)+e};
+  const sBanco=el('p',{className:'sit'}),cGuia=el('div'),iPasta=el('input',{type:'file',multiple:true,hidden:true,webkitdirectory:true}),iArqs=el('input',{type:'file',multiple:true,hidden:true,accept:'audio/*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.wav,.flac,.webm'}),cBots=el('div',{className:'bt'},bot('Enviar uma pasta',()=>iPasta.click(),{className:'forte',hidden:!('webkitdirectory'in iPasta)}),bot('Enviar arquivos',()=>iArqs.click())),cEsc=el('div'),cEnv=el('div'),cAc=el('div'),lCats=el('datalist',{id:'mucats'}),tDrive=el('small'),dDrive=el('details',{id:'mudd'},el('summary',{},el('span',{textContent:'Google Drive'}),tDrive),cDrive);
+  sBanco.setAttribute('role','status');cArq.append(el('h3',{textContent:'No Firebase'}),sBanco,cGuia,cBots,iPasta,iArqs,cEsc,cEnv,cAc,lCats,dDrive);
+  for(const i of [iPasta,iArqs])i.onchange=()=>{const l=[...i.files];i.value='';if(l.length)escolheu(l)};
+  addEventListener('beforeunload',e=>{if(envio)e.preventDefault()});
+  function pintarArquivos(){
+    cArq.hidden=aba!=='d'||!!edita;if(cArq.hidden)return cAc.replaceChildren();pintarDrive();const f=erroAcervo?.falta;
+    sBanco.textContent=f?f==='banco'?'Ainda não está ligado. São dois passos, uma vez só:':'Falta publicar as regras:':erroAcervo?erroAcervo.fala:!acervo?'Lendo as músicas…':acervo.length?`${quantas(acervo.filter(inteira).length)}, ${megas(usado())} de 1 GB grátis.`:'Pronto para receber músicas. Cabe 1 GB, de graça.';
+    if(!f)cGuia.replaceChildren();else if(cGuia.dataset.f!==f||!cGuia.firstChild){cGuia.dataset.f=f;cGuia.replaceChildren(guia(f))}
+    cBots.hidden=!!f||!acervo||!!escolha||!!envio;pintarEscolha();pintarEnvio();pintarAcervo();
+  }
+  const regrasF=()=>`rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // músicas da mesa: só o mestre envia; quem entrou com a conta Google ouve
+    match /musicas/${eu.uid}/{resto=**} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == '${eu.uid}';
+    }
+  }
+}
+`;
+  function guia(f){
+    const site=(t,c)=>el('a',{href:`https://console.firebase.google.com/project/${projeto()}/firestore${c}`,target:'_blank',rel:'noopener',textContent:t}),ver=el('textarea',{readOnly:true,rows:6,value:regrasF(),spellcheck:false});ver.setAttribute('aria-label','Regras das músicas');
+    const copia=bot('Copiar as regras',async()=>{try{await navigator.clipboard.writeText(ver.value);copia.textContent='Copiadas'}catch{ver.focus();ver.select();copia.textContent='Copie do quadro abaixo'}setTimeout(()=>copia.textContent='Copiar as regras',4000)});
+    const passo1=el('li',{},'No Firebase, abra o ',site('Firestore',''),' e clique em Create database (Criar banco de dados). Se ele perguntar, escolha a edição Standard, o local southamerica-east1 (São Paulo) e o modo de produção.'),confere=bot('Já fiz, conferir',async()=>{confere.disabled=true;confere.textContent='Conferindo…';buscando=null;await buscarLista(true);confere.disabled=false;confere.textContent='Já fiz, conferir';pop.querySelector('.recado')?.remove();if(erroAcervo?.falta)avisa(`${erroAcervo.fala} Se você acabou de fazer, espere um minuto e confira de novo.`,8000)},{className:'forte'});
+    return el('div',{className:'guia'},el('ol',{},...(f==='banco'?[passo1]:[]),el('li',{},'No Firestore, abra a aba ',site('Rules (Regras)','/rules'),', apague tudo o que estiver lá, cole as regras daqui e clique em Publish (Publicar).')),el('div',{className:'bt'},copia,confere),ver);
+  }
+  // numa pasta com subpastas, cada subpasta é uma categoria; sem elas, o nome da própria pasta
+  function escolheu(fs){
+    const l=[];let fora=0;const som=x=>x.size>0&&(ACEITA.test(x.name)||/^audio\/(?!.*(mpegurl|midi))/.test(x.type)),cam=x=>(x.webkitRelativePath||x.name).split('/'),tira=fs.some(x=>som(x)&&cam(x).length>2)?1:0;
+    for(const x of fs){if(x.name.startsWith('.'))continue;if(!som(x)){fora++;continue}const p=cam(x);l.push({x,n:cabe(x.name),c:limpaCat(p.slice(tira,-1).join('/')),solto:p.length===1,t:x.size,m:/^(audio|video)\//.test(x.type)?x.type:TIPOS[x.name.split('.').pop().toLowerCase()]||'audio/mpeg'})}
+    avisoEnvio='';escolha={l,fora};pintarArquivos();
+  }
+  function pintarEscolha(){
+    if(!escolha){cEsc.feita=null;return cEsc.replaceChildren()}if(cEsc.feita===escolha)return;cEsc.feita=escolha;const{l,fora}=escolha,esta=escolha;
+    const ja=l.filter(f=>(acervo||[]).some(a=>inteira(a)&&a.t===f.t&&liso(a.n)===liso(f.n))),novas=l.filter(f=>!ja.includes(f)),peso=novas.reduce((s,f)=>s+f.t,0),cats=new Set(novas.map(f=>f.c).filter(Boolean)),falta=usado()+peso-TETO,cat=el('input',{type:'text',maxLength:100,placeholder:'Combate',autocomplete:'off'});cat.setAttribute('list','mucats');
+    const t=[!l.length?'Nenhuma música nessa escolha.':!novas.length?'Todas essas já estão no Firebase.':`${quantas(novas.length)}${cats.size?` em ${cats.size===1?'1 categoria':cats.size+' categorias'}`:''}, ${megas(peso)}.${ja.length?` Outras ${ja.length} já estão lá e ficam como estão.`:''}`];
+    if(fora)t.push(fora===1?'Um arquivo que não é música fica de fora.':`${fora} arquivos que não são música ficam de fora.`);if(falta>0)t.push(`Não cabe: passa do 1 GB grátis em ${megas(falta)}. Apague algumas ou envie menos.`);else if(novas.some(f=>f.t>25e6))t.push('Há arquivos grandes: em MP3 eles ocupariam bem menos.');
+    const pede=novas.some(f=>f.solto);cEsc.replaceChildren(el('div',{className:'cx'},el('p',{textContent:t.join(' ')}),...(pede?[el('label',{},'Categoria',cat)]:[]),el('div',{className:'bt'},...(novas.length&&falta<=0?[bot('Enviar',()=>{const c=limpaCat(cat.value);for(const f of novas)if(f.solto)f.c=c;escolha=null;enviar(novas,ja.length)},{className:'forte'})]:[]),bot(novas.length&&falta<=0?'Cancelar':'Fechar',()=>{if(escolha===esta)escolha=null;pintarArquivos()}))));
+  }
+  const barraEnv=el('progress',{max:1000}),tEnv=el('p'),bEnv=bot('Parar',()=>{if(envio){envio.para=true;pintarEnvio()}}),cxEnv=el('div',{className:'cx'},tEnv,barraEnv,el('div',{className:'bt'},bEnv));barraEnv.setAttribute('aria-label','Andamento do envio');
+  function pintarEnvio(){
+    if(!envio){cEnv.replaceChildren(...(avisoEnvio?[el('p',{className:'sit',textContent:avisoEnvio})]:[]));return}
+    const E=envio,s=(Date.now()-E.t0)/1000,resta=E.mandou>2e6&&s>5?(E.total-E.n)/(E.mandou/s):0;if(!cxEnv.isConnected)cEnv.replaceChildren(cxEnv);
+    tEnv.textContent=E.para?'Parando…':`Enviando ${Math.min(E.i+1,E.l.length)} de ${E.l.length}: ${nomeDe(E.l[Math.min(E.i,E.l.length-1)].n)}. ${E.fala||(resta?resta<60?'Falta menos de 1 minuto.':`Faltam uns ${Math.ceil(resta/60)} minutos.`:'')} Deixe esta página aberta.`;barraEnv.value=E.n/E.total*1000;bEnv.disabled=E.para;
+  }
+  // o que foi enviado fica anotado a cada bloco: se parar no meio, escolher o mesmo arquivo continua de onde estava
+  async function enviarUma(f,E){
+    const uid=eu.uid,buf=await f.x.arrayBuffer(),id=await impressao(buf),base=E.n,a=acervo.find(x=>x.id===id),k=Math.ceil(f.t/PARTE);if(a&&inteira(a)){E.ja++;E.n+=f.t;return}
+    const doc=pastaF(uid,id),x={c:f.c,n:f.n,t:f.t,k,m:f.m,h:a?.h||Date.now(),q:a?.k===k?a.q:0};
+    try{while(x.q<k){
+      if(E.para||!aberta)throw{parou:true};E.n=base+x.q*PARTE;pintarEnvio();const ate=Math.min(k,x.q+8),w=[];
+      for(let i=x.q;i<ate;i++)w.push({update:{name:`${doc}/partes/${i}`,fields:{b:{bytesValue:await para64(buf.slice(i*PARTE,(i+1)*PARTE))},...campos({t:f.t,m:f.m})}}});
+      w.push({update:{name:doc,fields:campos({...x,q:ate})}});await comitar(w);E.mandou+=Math.min(f.t,ate*PARTE)-x.q*PARTE;E.fala='';E.andou=true;x.q=ate;if(!aberta)throw{parou:true};
+      const p=(acervo||=[]).findIndex(y=>y.id===id);p<0?acervo.push({...x,id}):acervo[p]={...x,id};
+    }}catch(e){E.n=base;throw e}
+    E.n=base+f.t;E.feitas++;await guardarCopia(id,new Blob([buf],{type:f.m})).catch(()=>{});// quem enviou não precisa baixar
+  }
+  async function enviar(l,ja){
+    const E=envio={l,i:0,feitas:0,ja,n:0,mandou:0,total:l.reduce((s,f)=>s+f.t,0)||1,t0:Date.now(),para:false,fala:'',andou:false},ruins=[];let fim='';pintarArquivos();
+    for(;E.i<l.length&&!fim;E.i++)for(let k=0;;k++)try{E.andou=false;pintarEnvio();await enviarUma(l[E.i],E);break}catch(e){
+      if(E.andou)k=0;if(e?.parou){fim='Parado.';break}if(!e?.tenta&&!e?.limite&&!e?.falta&&!e?.fala){ruins.push(nomeDe(l[E.i].n));break}// o arquivo sumiu do aparelho ou não abre
+      if(!e.tenta||k>=12){fim=e.fala;break}
+      E.fala='Sem resposta, tentando de novo.';pintarEnvio();for(const t=Date.now()+Math.min(30000,1500*2**k);!E.para&&aberta&&Date.now()<t;)await new Promise(o=>setTimeout(o,300));
+    }
+    envio=null;if(!aberta)return;
+    avisoEnvio=fim?`${fim} ${quantas(E.feitas)} de ${l.length} no Firebase. Para continuar, escolha a mesma pasta ou os mesmos arquivos: o que já foi não é enviado de novo.`:`${E.feitas===1?'1 música enviada':E.feitas+' músicas enviadas'}${E.ja?`, ${E.ja} já ${E.ja===1?'estava':'estavam'} lá`:''}.${ruins.length?` Não consegui abrir: ${ruins.join(', ')}.`:''}`;
+    if(!dlg.open||aba!=='d')avisa(avisoEnvio,8000);buscando=null;pintarArquivos();await buscarLista(true);
+  }
+  function pintarAcervo(){
+    const l=erroAcervo?.falta?[]:(acervo||[]).filter(inteira),meias=envio?[]:(acervo||[]).filter(x=>!inteira(x)),g=new Map(),ord=new Intl.Collator('pt-BR',{numeric:true,sensitivity:'base'}).compare;if(mexendo&&cAc.querySelector('form'))return;
+    for(const x of l)g.has(x.c)?g.get(x.c).push(x):g.set(x.c,[x]);lCats.replaceChildren(...[...g.keys()].filter(Boolean).sort(ord).map(c=>el('option',{value:c})));
+    const abre=k=>()=>{mexendo=k;pintarAcervo();cAc.querySelector('form input')?.focus()};
+    cAc.replaceChildren(...(meias.length?[el('div',{className:'cx'},el('p',{textContent:`${meias.length===1?'1 envio ficou':meias.length+' envios ficaram'} pela metade: ${meias.map(x=>nomeDe(x.n)).join(', ')}. Escolha os mesmos arquivos para continuar.`}),el('div',{className:'bt'},apagaBot('Apagar os pedaços',meias)))]:[]),
+      ...[...g].sort((a,b)=>!a[0]-!b[0]||ord(a[0],b[0])).map(([c,xs])=>{
+        const d=el('details',{open:abertasA.has(c)},el('summary',{},el('span',{textContent:c.replace(/_+/g,' ').replace(/\//g,' / ')||'Sem categoria'}),el('small',{textContent:quantas(xs.length)})),mexendo==='c:'+c?mexer(xs):el('div',{className:'bt'},bot('Mudar a categoria',abre('c:'+c))),el('ul',{},...xs.sort((a,b)=>ord(a.n,b.n)).map(x=>mexendo===x.id?el('li',{},mexer([x],x)):el('li',{className:'sl'},el('span',{},nomeDe(x.n),el('small',{textContent:megas(x.t)})),bot('Editar',abre(x.id),{disabled:!!envio})))));
+        d.addEventListener('toggle',()=>{d.open?abertasA.add(c):abertasA.delete(c)});return d;
+      }));
+  }
+  function apagaBot(t,xs,fim){
+    const b=bot(t,async()=>{
+      if(!b.dataset.c){b.dataset.c=1;b.textContent=xs.length>1?`Apagar ${xs.length} mesmo?`:'Apagar mesmo?';setTimeout(()=>{if(b.disabled)return;delete b.dataset.c;b.textContent=t},4000);return}
+      b.disabled=true;b.textContent='Apagando…';try{for(const x of xs)await apagarUma(x)}catch(e){avisa(e?.fala||'Não consegui apagar.',8000)}fim?.();mexendo='';cAc.replaceChildren();buscando=null;await buscarLista(true);
+    },{disabled:!!envio});return b;
+  }
+  async function apagarUma(x){
+    const doc=pastaF(eu.uid,x.id),w=[...Array(x.k)].map((_,i)=>({delete:`${doc}/partes/${i}`}));if(w.length>400)await comitar([{update:{name:doc,fields:campos({q:0})},updateMask:{fieldPaths:['q']}}]);// se parar no meio, não aparece como inteira
+    while(w.length>400)await comitar(w.splice(0,400));await comitar([...w,{delete:doc}]);
+  }
+  function mexer(xs,um){
+    const n=um&&el('input',{type:'text',value:nomeDe(um.n),maxLength:110,autocomplete:'off'}),c=el('input',{type:'text',value:xs[0].c,maxLength:100,placeholder:'Combate',autocomplete:'off'}),sai=()=>{mexendo='';cAc.replaceChildren();pintarAcervo()};c.setAttribute('list','mucats');
+    const f=el('form',{className:'cx'},...(n?[el('label',{},'Nome',n)]:[]),el('label',{},'Categoria',c),el('div',{className:'bt'},el('button',{type:'submit',className:'forte',textContent:'Salvar',disabled:!!envio}),bot('Cancelar',sai),apagaBot(um?'Apagar':`Apagar as ${xs.length}`,xs)));
+    f.onsubmit=async e=>{
+      e.preventDefault();const cat=limpaCat(c.value),nome=n?semBarra(n.value):'';if(n&&!n.value.trim()){n.focus();return avisa('Dê um nome à música.')}const b=f.querySelector('.forte');b.disabled=true;
+      try{await comitar(xs.map(x=>({update:{name:pastaF(eu.uid,x.id),fields:campos({c:cat,n:n&&nome!==nomeDe(x.n)?nome.slice(0,110)+semFim(x.n)[1]:x.n})},updateMask:{fieldPaths:['c','n']},currentDocument:{exists:true}})));abertasA.add(cat);sai();buscando=null;await buscarLista(true)}catch(x){b.disabled=false;avisa(x?.fala||'Não consegui salvar.',8000)}
+    };
+    f.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();sai()}});return f;
+  }
+  $('bmus').onclick=()=>{if(!mesa)return;if(!dlg.open)dlg.showModal();if(est){const p=pastaDe(est.f);abertas.add(p)}buscarLista(false);pintarVol();pintarSets();pintarLista();cDrive.replaceChildren();if(aba==='d'&&!acervo)buscarLista(true);pintarArquivos();pintar();medir();medirEspaco()};
   dlg.addEventListener('close',()=>{edita=null;arrasta=false;busca.value='';lugar()});
   setInterval(()=>{if(dlg.open&&aberta)pintar()},500);
 
@@ -3249,18 +3472,18 @@ const Musica=(()=>{
   function abrir(){
     fechar();aberta=true;semRegras=false;$('bmus').hidden=false;const o=(q,f,n=()=>{})=>ouve.push(F.onValue(q,s=>{if(aberta)f(s.val())},n));
     o(caminho('.info/serverTimeOffset'),v=>{desvio=v||0});
-    o(daMesa('musica'),v=>{est=v&&typeof v.f==='string'&&typeof v.h==='number'?v:null;sincronizar();preparar();medir();verDica();marcar();if(!edita&&dlg.open)pintarSets();pintar()},()=>{semRegras=true;pintar()});
+    o(daMesa('musica'),v=>{est=v&&valida(v.f)&&typeof v.h==='number'?v:null;sincronizar();preparar();medir();verDica();marcar();if(!edita&&dlg.open)pintarSets();pintar()},()=>{semRegras=true;pintar()});
     o(daMesa('drive'),v=>{
       const d=v&&v.p&&v.k?{p:v.p,k:v.k}:null;if(drive!==undefined&&d?.p===drive?.p&&d?.k===drive?.k)return;
-      drive=d;arquivos=null;erroLista='';buscando=null;falhas.clear();guardada();if(dlg.open){cDrive.replaceChildren();pintarDrive();buscarLista(false);pintarLista();medirEspaco()}semDireto.clear();sincronizar();preparar();medir();
-    },()=>{drive=null;if(dlg.open)buscarLista(false);sincronizar();preparar()});
+      drive=d;arquivos=null;erroLista='';buscando=null;falhas.clear();guardada();buscarLista(false);if(dlg.open){cDrive.replaceChildren();pintarArquivos();pintarLista();medirEspaco()}sincronizar();preparar();medir();
+    },()=>{drive=null;buscarLista(false);sincronizar();preparar()});
     o(daMesa('musicalivre'),v=>{livre=v===true;marcar();pintar()});
     if(mesa.mestre){setl=null;o(daMesa('setlists'),v=>{setl=v||{};if(!edita&&dlg.open)pintarSets();pintar()},()=>{setl={}});o(daMesa('pedidos'),v=>{peds=v||{};pintarPedidos()})}
     else o(daMesa('pedidos',eu.uid),resposta);
     if(navigator.userActivation?.hasBeenActive)gesto({});pintar();
   }
   function fechar(){
-    ouve.forEach(f=>f());ouve=[];aberta=false;est=null;setl=null;livre=false;meu=null;peds={};edita=null;aba='m';drive=undefined;arquivos=null;erroLista='';buscando=null;if(dlg.open)dlg.close();largar();if(medida)calar(medida.a);medida=null;turno?.fim();turno=null;dono=preso=false;tiraDica();pop.replaceChildren();$('bmus').hidden=true;$('bmus').classList.remove('on');
+    ouve.forEach(f=>f());ouve=[];aberta=false;est=null;setl=null;livre=false;meu=null;peds={};edita=null;aba='m';drive=undefined;if(lote)lote.para=true;sLote.textContent='';arquivos=null;erroLista='';buscando=null;casar([]);acervo=erroAcervo=escolha=null;mexendo=avisoEnvio='';if(envio)envio.para=true;if(dlg.open)dlg.close();largar();if(medida)calar(medida.a);medida=null;turno?.fim();turno=null;dono=preso=false;tiraDica();pop.replaceChildren();$('bmus').hidden=true;$('bmus').classList.remove('on');
   }
   return{abrir,fechar};
 })();
