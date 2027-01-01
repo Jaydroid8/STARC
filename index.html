@@ -74,10 +74,10 @@ body{margin:0;background:var(--mesa);color:var(--tinta);font:17px/1.3 Mao,"Patri
 </head>
 <body>
 <style>
-#barra{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 16px;background:var(--mesa);color:var(--barra)}
+#barra{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 52px 8px 16px;background:var(--mesa);color:var(--barra)}
 #barra h1{margin:0 1.6px 0 0;line-height:0}#barra h1 svg{height:30px;width:auto;fill:var(--barra);stroke:var(--barra)}
 #barra button,#barra select,#barra a{font:inherit;min-height:44px;padding:4px 14px;color:var(--barra);background:transparent;border:1.5px solid #f3efe866;border-radius:5px 9px 6px 10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-#barra select{width:min(260px,60vw)}#barra option{color:#000;background:#fff}
+#barra select{flex:1 1 130px;max-width:260px}#barra option{color:#000;background:#fff}
 #barra button:hover,#barra select:hover,#barra a:hover{border-color:var(--barra);background:#f3efe81c}
 #barra :focus-visible{outline:2px solid #ff8d7a;outline-offset:2px}
 #barra a{border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding:4px 6px}
@@ -85,9 +85,13 @@ body{margin:0;background:var(--mesa);color:var(--tinta);font:17px/1.3 Mao,"Patri
 #livre svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
 .trio{display:inline-flex;gap:5px}#barra .ico{padding:4px 9px;gap:7px}#barra .ic{width:25px;height:25px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #barra #apagar{color:#ff6f62}#barra #apagar:hover{border-color:#ff6f62}#barra #apagar.certeza{background:#b3202a;border-color:#b3202a;color:#fff}#apagar span:empty{display:none}
-#estado{margin-inline-start:auto;font-size:16px;opacity:.85}
-/* enquanto salva fica vazio, mas guarda o lugar do aviso, para a barra não mudar de altura */
-#estado:empty::before{content:attr(data-v);visibility:hidden}
+/* salvando: o círculo se fecha; salvo: tique; problema: alerta. Fica no canto e nunca quebra a linha da barra */
+#estado{position:absolute;right:14px;top:17px;width:26px;height:26px;opacity:.85}#estado svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#estado :is(circle,path){opacity:0}#estado circle{transform:rotate(-90deg);transform-origin:12px 12px;stroke-dasharray:100;stroke-dashoffset:30}#estado .ok{stroke-dasharray:100;stroke-dashoffset:100}
+#estado[data-e=salvando] circle{opacity:1;animation:fecha 1s ease-in-out infinite}@keyframes fecha{from{stroke-dashoffset:96}80%,to{stroke-dashoffset:0}}
+#estado[data-e=salvo] .ok{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .28s ease-out}#estado[data-e=alerta]{color:#ffb35c;opacity:1;cursor:pointer}#estado[data-e=alerta] .al{opacity:1}
+#mensagem{position:fixed;z-index:9;left:50%;top:calc(var(--hb,60px) + 10px);transform:translateX(-50%);width:max-content;max-width:min(440px,92vw);padding:9px 15px;background:var(--tinta);color:var(--papel);border-radius:6px 11px 7px 12px;line-height:1.3;box-shadow:0 3px 14px #0007;cursor:pointer}#mensagem[hidden]{display:none}
+@media(max-width:700px){#barra h1,#fichas,#estado{order:-1}#estado{position:static;flex:none}#mensagem{top:10px}}@media print{#mensagem{display:none}}
 </style>
 <style>
 #barra #blivro{display:inline-flex;padding:4px 9px;background:#2c5fa8;border-color:#2c5fa8;color:#fff}#barra #blivro:hover{background:#3a73c4;border-color:#3a73c4}#blivro svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
@@ -288,8 +292,9 @@ body{margin:0;background:var(--mesa);color:var(--tinta);font:17px/1.3 Mao,"Patri
 <button id="tema" class="ico" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8.500" r="3"/><path d="M8.500 1.800v1.400M8.500 13.800v1.400M1.800 8.500h1.400M13.800 8.500h1.400M3.800 3.800l1 1M13.200 3.800l-1 1M3.800 13.200l1-1"/><path d="M21.600 17.800a5.700 5.700 0 1 1-6.400-7.600 4.700 4.700 0 0 0 6.400 7.600z"/></svg></button>
 <button id="bmus" class="ico" type="button" title="Músicas" aria-label="Músicas" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.200 17.500V5.800l10-2.300v11.700"/><circle cx="6.600" cy="17.500" r="2.600"/><circle cx="16.600" cy="15.200" r="2.600"/></svg></button>
 <button id="bmesa" class="rolagens" type="button" hidden>Rolagens<b id="novas"></b></button>
-<span id="estado" role="status"></span>
+<span id="estado" role="img" data-e=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500" pathLength="100"/><path class="ok" pathLength="100" d="M5 12.800 10 17.500 19.500 6.500"/><path class="al" d="M12 4 21 19.500H3zM12 10v4.200M12 17v.1"/></svg></span>
 </header>
+<div id="mensagem" role="status" hidden></div>
 <input id="arqimg" type="file" accept="image/*" hidden><input id="arqficha" type="file" accept=".json,application/json" hidden>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="dado" viewBox="-3 -3 106 107"><path d="M49.8 4.2Q73.5 23.3 96.4 41.9Q94.3 49.8 94.0 60.3Q71.6 77.5 49.0 97.0Q26.9 78.3 6.4 60.9Q3.8 51.1 3.7 41.4Q26.6 23.7 49.8 4.2Z"/><path fill="none" d="M49.8 4.2Q61.8 33.0 73.7 61.0Q62.2 66.7 50.6 71.5Q38.5 65.9 26.5 61.5Q39.5 34.1 49.8 4.2M73.7 61.0Q84.7 61.2 94.0 60.3M50.6 71.5Q49.3 83.6 49.0 97.0M26.5 61.5Q15.9 60.1 6.4 60.9"/></symbol>
@@ -1135,7 +1140,10 @@ dialog .mod button{width:44px;padding:0;font-size:24px;line-height:1}
 const $=i=>document.getElementById(i),tudo=$('tudo'),estado=$('estado'),C=window.claude;
 const campos=[...document.querySelectorAll('[data-c]')],porId=Object.fromEntries(campos.map(e=>[e.id,e]));
 let fichas={},id='',d={},sujo=false,gravando=null,relogio=0,modo='local',guarda=null,baixar=null;
-const diz=t=>estado.textContent=t;
+// o ícone diz como está a ficha; os avisos flutuam embaixo da barra e somem sozinhos (ms=0 fica até alguém tirar)
+const selo=(e,t='')=>{estado.dataset.e=e;estado.title=t;t?estado.setAttribute('aria-label',t):estado.removeAttribute('aria-label')};
+let tMsg=0;const diz=(t,ms=Math.max(4000,70*t.length))=>{$('mensagem').textContent=t;$('mensagem').hidden=!t;clearTimeout(tMsg);if(t&&ms)tMsg=setTimeout(()=>{$('mensagem').hidden=true},ms)};
+estado.onclick=()=>{if(estado.dataset.e==='alerta')diz(estado.title)};$('mensagem').onclick=()=>diz('');
 const novoId=()=>'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------- caber no espaço: a letra encolhe quando o texto cresce ---------- */
@@ -1422,11 +1430,21 @@ const CH='starc.fichas';
 const lerLocal=()=>{try{return JSON.parse(localStorage.getItem(CH))||{}}catch{return{}}};
 const local={async por(k,f){const t=lerLocal();t[k]=f;localStorage.setItem(CH,JSON.stringify(t))},async tirar(k){const t=lerLocal();delete t[k];localStorage.setItem(CH,JSON.stringify(t))}};
 guarda=local;
-const salvo=()=>mesa?(conectado?'Salvo':'Sem conexão: guardado aqui até voltar'):'Salvo neste navegador';
+const FORA='Sem conexão: guardado aqui até voltar';let semRede=false,tRede=0,falhaSalvar='';const naFila=new Map();// semRede: a queda durou mais que um instante; naFila: o que o servidor ainda não confirmou
+const falhouSalvar=(t,ms)=>{if(falhaSalvar!==t){falhaSalvar=t;diz(t,ms)}selo('alerta',t)},naoSalvou=()=>falhouSalvar('Não foi possível salvar. Use “Salvar cópia” para não perder a ficha.',0);
+function dizSalvo(){
+  if(falhaSalvar){falhaSalvar='';diz('')}
+  vendo?selo(''):mesa&&semRede?selo('alerta',FORA):mesa&&(!conectado||naFila.size)?selo('salvando','Salvando'):selo('salvo',mesa?'Salvo':'Salvo neste navegador');
+}
+function mudouRede(v){
+  conectado=v;clearTimeout(tRede);
+  if(!v)return tRede=setTimeout(()=>{semRede=true;if(mesa&&!vendo){selo('alerta',FORA);diz(FORA)}},2500);
+  semRede=false;if(mesa&&!vendo&&!falhaSalvar)sujo||gravando?selo('salvando','Salvando'):dizSalvo();
+}
 function mudou(){
   if(vendo)return;
   barras();
-  fichas[id]={t:Date.now(),d};sujo=true;estado.dataset.v=salvo();diz('');
+  fichas[id]={t:Date.now(),d};sujo=true;mesa&&semRede?selo('alerta',FORA):selo('salvando','Salvando');
   clearTimeout(relogio);relogio=setTimeout(gravar,700);
 }
 async function gravar(){
@@ -1435,10 +1453,10 @@ async function gravar(){
   gravando=(async()=>{
     while(sujo){
       sujo=false;const k=id,f=JSON.parse(JSON.stringify(fichas[k]||{t:0,d:{}}));
-      try{await guarda.por(k,f);diz(salvo())}
+      try{await guarda.por(k,f);if(!sujo)dizSalvo()}
       catch(e){
-        if(guarda!==local){try{await local.por(k,f);diz('Sem conexão com a conta: salvo só neste navegador');continue}catch{}}
-        diz('Não foi possível salvar. Use “Salvar cópia” para não perder a ficha.');
+        if(guarda!==local){try{await local.por(k,f);falhouSalvar('Sem conexão com a conta: salvo só neste navegador');continue}catch{}}
+        naoSalvou();
       }
     }
   })();
@@ -1446,7 +1464,7 @@ async function gravar(){
 }
 async function trocar(k){
   await gravar();
-  if(vendo){vendo=null;travar(false)}
+  if(vendo){vendo=null;travar(false);dizSalvo()}
   if(!fichas[k])fichas[k]={t:Date.now(),d:{}};
   id=k;d=fichas[k].d;mostrar();vigiarVida();
   try{localStorage.setItem('starc.ultima',k)}catch{}
@@ -2168,7 +2186,7 @@ async function iniciarMesa(){
   try{
     F=await import('./firebase.js');
     const app=F.initializeApp(c);auth=F.getAuth(app);db=F.getDatabase(app);
-    F.onValue(caminho('.info/connected'),s=>{conectado=!!s.val();if(mesa&&!vendo)diz(conectado?salvo():'Sem conexão: guardado aqui até voltar')});
+    F.onValue(caminho('.info/connected'),s=>mudouRede(!!s.val()));
     F.onAuthStateChanged(auth,u=>{entrou(u).catch(e=>tela(u?'mesas':'login','',explicar(e)))},e=>tela('login','',explicar(e)));
   }catch(e){tela('sem','',explicar(e))}
 }
@@ -2234,7 +2252,7 @@ async function abrirMesa(c){
   $('rsegl').querySelector('span').textContent=mesa.mestre?'Rolar em segredo (só você vê)':'Rolar em segredo (só você e o mestre veem)';
   novas=0;contar();gente();desenhar();ouvir();Musica.abrir();
   const u=pegaLocal('starc.ultima'),recente=Object.entries(fichas).sort((a,b)=>b[1].t-a[1].t)[0]?.[0];
-  await trocar(fichas[u]?u:recente||novoId());tudo.inert=false;tela('');diz(conectado?salvo():'Sem conexão: guardado aqui até voltar');
+  await trocar(fichas[u]?u:recente||novoId());tudo.inert=false;tela('');dizSalvo();
   for(const k of atrasadas)await guarda.por(k,fichas[k]);
   return true;
 }
@@ -2242,7 +2260,7 @@ async function fecharMesa(){
   if(!mesa)return;
   Musica.fechar();await gravar();if(dMostra.open)dMostra.close();for(const c of cenas.values())clearTimeout(c.t);cenas.clear();arrumaPlateia();ouvindo.forEach(f=>f());ouvindo=[];ouvidos={};zerarArqs();soltaVida();$('bmapa').hidden=$('blivro').hidden=true;
   if(vendo){vendo=null;travar(false)}
-  mesa=null;todas={};fontes={};carregadas={};membros={};fichas={};gravado={};vistos.clear();sujo=false;id='';d={};
+  mesa=null;todas={};fontes={};carregadas={};membros={};fichas={};gravado={};vistos.clear();naFila.clear();sujo=false;id='';d={};
   document.body.classList.remove('com-mesa');$('mesa').classList.remove('aberta');tudo.inert=true;history.replaceState(null,'',BASE);
 }
 $('mtrocar').onclick=async()=>{opcoes(false);if(arqPreso())return;$('mesa').classList.remove('aberta');await fecharMesa();guardaLocal('starc.mesa.'+eu.uid,null);$('codigo').value='';escolherMesa().catch(e=>{$('ent-msg').textContent=explicar(e)})};
@@ -2256,12 +2274,12 @@ const noBanco={
     reservar(k,f);
     const antes=gravado[k]||{},p={},r=`mesas/${mesa.c}/fichas/${eu.uid}/${k}`,chave=chaveReserva();
     for(const c of new Set([...Object.keys(antes),...Object.keys(f.d)]))if(JSON.stringify(antes[c])!==JSON.stringify(f.d[c]))p[`${r}/d/${c}`]=f.d[c]??null;
-    p[r+'/t']=f.t;if(k===id&&!vendo)falarComo();gravado[k]=JSON.parse(JSON.stringify(f.d));
-    const q=F.update(F.ref(db),p).then(()=>{if(mesa&&chaveReserva()===chave&&reserva()[k]?.t===f.t)reservar(k,null)},e=>{gravado[k]=antes;throw e});
-    if(!conectado){q.catch(()=>{});return Promise.resolve()}
-    return prazo(q,5000).catch(e=>{if(e.message!=='prazo')throw e});
+    p[r+'/t']=f.t;if(k===id&&!vendo)falarComo();gravado[k]=JSON.parse(JSON.stringify(f.d));naFila.set(k,f.t);let tarde=false;const chegou=()=>{if(naFila.get(k)===f.t)naFila.delete(k)};
+    const q=F.update(F.ref(db),p).then(()=>{if(mesa&&chaveReserva()===chave&&reserva()[k]?.t===f.t)reservar(k,null);chegou();if(mesa&&tarde&&!sujo&&!gravando)dizSalvo()},e=>{gravado[k]=antes;chegou();if(mesa&&tarde)naoSalvou();throw e});
+    if(!conectado){tarde=true;q.catch(()=>{});return Promise.resolve()}
+    return prazo(q,5000).catch(e=>{if(e.message!=='prazo')throw e;tarde=true});
   },
-  async tirar(k){reservar(k,null);delete gravado[k];await prazo(F.remove(daMesa('fichas',eu.uid,k)),5000).catch(e=>{if(e.message!=='prazo')throw e})}
+  async tirar(k){reservar(k,null);naFila.delete(k);delete gravado[k];await prazo(F.remove(daMesa('fichas',eu.uid,k)),5000).catch(e=>{if(e.message!=='prazo')throw e})}
 };
 
 /* V.F. e V.M. também mudam no mapa (pelo dono ou pelo mestre): a ficha aberta acompanha */
@@ -2285,7 +2303,7 @@ function vista(troca){
   const f=todas[vendo.u]?.[vendo.k];
   if(!f){const k=Object.keys(fichas)[0]||novoId();return trocar(k)}
   const x=limpar(f.d||{}),s=JSON.stringify(x);if(!troca&&s===vendo.s)return;
-  vendo.s=s;d=x;mostrar();$('faixa').textContent=`Ficha de ${membros[vendo.u]?.nome||'jogador'}, ao vivo e só para leitura. Rolar por aqui usa os valores dela.`;diz('Só leitura');
+  vendo.s=s;d=x;mostrar();$('faixa').textContent=`Ficha de ${membros[vendo.u]?.nome||'jogador'}, ao vivo e só para leitura. Rolar por aqui usa os valores dela.`;selo('');
 }
 
 /* ouvir a mesa */
@@ -2882,7 +2900,7 @@ async function comecar(quente){
   tudo.inert=true;
   const h=quente&&quente.id?quente:null,meus=lerLocal();
   if(C?.use){
-    diz('Abrindo suas fichas…');
+    selo('salvando','Abrindo suas fichas…');
     C.use('downloads').then(x=>{baixar=x;$('copia').hidden=!x},()=>{$('copia').hidden=true});
     try{
       const r=await prazo(daConta(),9000);
@@ -2905,7 +2923,7 @@ async function comecar(quente){
   const vazia=!Object.keys(fichas).length;
   await trocar(h?h.id:fichas[u]?u:recente||novoId());
   tudo.inert=false;
-  diz(vazia?(modo==='conta'?'Salva sozinha na sua conta':'Salva sozinha neste navegador'):salvo());
+  selo('salvo',vazia?(modo==='conta'?'Salva sozinha na sua conta':'Salva sozinha neste navegador'):mesa?'Salvo':'Salvo neste navegador');
   if(volta)mudou();
 }
 /* ---------- músicas da mesa: bloco igual no index.html, no mapa.html e no livro.html ----------
