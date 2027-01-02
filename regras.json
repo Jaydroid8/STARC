@@ -228,6 +228,10 @@
                 ".validate": false
               }
             },
+            "pos": {
+              ".write": "auth != null && root.child('mesas').child($c).child('membros').child(auth.uid).exists() && data.parent().child('k').val() === 'm'",
+              ".validate": "newData.isNumber() && newData.parent().child('k').val() === 'm'"
+            },
             "$outro": {
               ".validate": false
             }
@@ -277,6 +281,10 @@
                 "$outro": {
                   ".validate": false
                 }
+              },
+              "pos": {
+                ".write": "auth != null && root.child('mesas').child($c).child('info').child('mestre').val() === auth.uid && data.parent().child('k').val() === 'm'",
+                ".validate": "newData.isNumber() && newData.parent().child('k').val() === 'm'"
               },
               "$outro": {
                 ".validate": false
@@ -643,6 +651,15 @@
             },
             "$outro": {
               ".validate": false
+            }
+          }
+        },
+        "presentes": {
+          ".read": "auth != null && root.child('mesas').child($c).child('membros').child(auth.uid).exists()",
+          "$u": {
+            "$p": {
+              ".write": "auth != null && auth.uid === $u && root.child('mesas').child($c).child('membros').child(auth.uid).exists()",
+              ".validate": "newData.isNumber() && newData.val() === now"
             }
           }
         },

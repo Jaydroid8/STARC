@@ -61,7 +61,7 @@ body{margin:0;background:var(--mesa);color:var(--tinta);font:17px/1.3 Mao,"Patri
 #mesa.aberta{transform:none;visibility:visible}
 #mesa .topo{position:relative;padding:14px 16px 10px;border-bottom:2px solid var(--tinta)}
 #mesa .tit{flex-wrap:nowrap}#mesa h2{margin:0;font-size:24px;font-weight:400;line-height:1.1;overflow-wrap:anywhere}
-#mesa .topo p{margin:4px 0 10px;font-size:16px;line-height:1.25;opacity:.8}
+#mesa .topo p{margin:4px 0 10px;font-size:16px;line-height:1.25;opacity:.8}#mesa .topo #mquem{opacity:1;color:color-mix(in srgb,var(--tinta) 80%,var(--papel))}#mquem .on{color:light-dark(#14803c,#6fe08c)}
 #mesa .tit h2{flex:1}#mesa .tit{gap:6px}
 #mfechar,#mcfg{flex:none;width:44px;padding:0!important}#mesa #mcfg{display:grid;place-items:center;border-color:transparent}#mesa #mcfg:hover,#mesa #mcfg[aria-expanded=true]{border-color:color-mix(in srgb,var(--tinta) 45%,transparent)}
 #mcfg svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}@media(prefers-reduced-motion:no-preference){#mcfg svg{transition:transform .25s}#mcfg[aria-expanded=true] svg{transform:rotate(45deg)}}
@@ -218,7 +218,7 @@ body:has(#mesa.aberta) #area{padding-right:min(350px,46vw)}#aviso{bottom:70px}
 #musicas .sl{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:8px 0;border-bottom:1.5px solid var(--fino)}#musicas .sl>span{flex:1 1 170px;font-size:21px;line-height:1.15;overflow-wrap:anywhere}#musicas .sl small{display:block;font-size:16px;opacity:.75}
 #mued{margin:0 0 14px;padding:12px 14px 14px;border:1.5px dashed var(--fio);border-radius:6px 10px 7px 11px}#mued label{display:block;font-size:17px}#mued label input{margin-top:3px}
 #mued li{display:flex;align-items:center;gap:5px;padding:4px 0;border-bottom:1.5px solid var(--fino)}#mued li span{flex:1;padding-right:4px;line-height:1.15;overflow-wrap:anywhere}#mued li .falta{color:var(--foco)}#mued li button{flex:none;width:40px;min-height:40px;padding:0}
-#mued .vz{padding:10px 0;font-size:17px;opacity:.8}#mued .bt{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px;margin-top:12px}#mued .bt :last-child{margin-left:auto}
+#mued .dura{margin:10px 0 0;opacity:.85}#mued .vz{padding:10px 0;font-size:17px;opacity:.8}#mued .bt{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px;margin-top:12px}#mued .bt :last-child{margin-left:auto}
 #mudrive label{display:block;margin:0 0 10px;font-size:17px}#mudrive label input{margin-top:3px}#mudrive .bt{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px;margin-top:12px}#mudrive [role=status]{margin:10px 0;font-size:17px;line-height:1.35}#mudrive [role=status]:empty{display:none}
 #mudrive details{margin-top:8px;border:0}#mudrive ol{list-style:decimal;padding:0 0 10px 24px;font-size:17px;line-height:1.35}#mudrive li{margin:0 0 7px;overflow-wrap:anywhere}#mumsg button{display:block;margin-top:10px}
 #muguarda{margin-top:22px;border:1.5px solid var(--fino)!important;border-radius:6px 10px 7px 11px;padding:0 12px}#muguarda[open]{padding-bottom:12px}#muguarda summary{font-size:18px}#muguarda .bt{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px}#muguarda #mulote{margin:10px 0 0}#mulote:empty{display:none}#muguarda p{margin:0 0 10px;font-size:16px;line-height:1.35}
@@ -995,9 +995,22 @@ $('mfala').onsubmit=e=>{
 };
 const contar=()=>{$('novas').textContent=novas||''};
 const autor=r=>(r.n||'')&&r.v?`${r.n}, rolado por ${r.j||'mestre'}`:r.n&&r.j&&r.n!==r.j?`${r.n} (${r.j})`:r.n||r.j||'Alguém';
+/* quem está online: cada página aberta deixa uma marca com a hora em mesas/{código}/presentes/{uid}/{chave}, e o próprio servidor apaga a marca quando a conexão dela cai */
+let presentes={},marca=null,tPres=0;
+// o firebase.js do site não traz o onDisconnect, mas a conexão do banco sabe fazer o mesmo pedido
+const aoCair=cam=>F.onDisconnect?F.onDisconnect(F.ref(db,cam)).remove():new Promise((ok,x)=>db._repo.server_.onDisconnectPut('/'+cam,null,(r,m)=>r==='ok'?ok():x(new Error(m||r))));
+// roda ao abrir a mesa e a cada mudança da conexão; sem as regras novas no Firebase, só não há nomes em verde
+async function presenca(){
+  clearTimeout(tPres);tPres=setTimeout(()=>{if(mesa)gente()},conectado?0:2000);if(!conectado||!mesa)return;
+  const m=marca??={cam:`mesas/${mesa.c}/presentes/${eu.uid}/${F.push(daMesa('presentes',eu.uid)).key}`};
+  try{await aoCair(m.cam);if(marca===m)await F.set(F.ref(db,m.cam),F.serverTimestamp())}catch{}
+}
+function ouvirPresenca(){ouvindo.push(F.onValue(daMesa('presentes'),s=>{presentes=s.val()||{};gente()},()=>{}));presenca()}
+function largarPresenca(){const m=marca;marca=null;presentes={};if(m)F.remove(F.ref(db,m.cam)).catch(()=>{})}
 function gente(){
-  const m=membros[mesa.dono]?.nome,j=Object.entries(membros).filter(([u])=>u!==mesa.dono).map(([,x])=>x.nome).sort((a,b)=>a.localeCompare(b,'pt-BR'));
-  $('mquem').replaceChildren(`${m?'Mestre: '+m+'. ':''}${j.length?`Jogadores: ${lista(j)}.`:'Ainda sem jogadores: mande o convite.'} `,el('span',{textContent:`Código: ${bonito(mesa.c)}.`,style:'white-space:nowrap'}));
+  const nome=([u,x])=>el('span',{textContent:x.nome,...(conectado&&Object.values(presentes[u]||{}).some(h=>h>Date.now()-864e5)&&{className:'on',title:'Online agora'})});
+  const m=membros[mesa.dono],j=Object.entries(membros).filter(([u])=>u!==mesa.dono).sort((a,b)=>a[1].nome.localeCompare(b[1].nome,'pt-BR')).map(nome);
+  $('mquem').replaceChildren(...(m?['Mestre: ',nome([mesa.dono,m]),'. ']:[]),...(j.length?['Jogadores: ',...j.flatMap((x,i)=>i?[i===j.length-1?' e ':', ',x]:[x]),'. ']:['Ainda sem jogadores: mande o convite. ']),el('span',{textContent:`Código: ${bonito(mesa.c)}.`,style:'white-space:nowrap'}));
 }
 function desenhar(){
   const l=Object.entries(fontes).flatMap(([f,v])=>Object.entries(v).filter(([,r])=>!augeDe(r)).map(([k,r])=>({k,r,s:f!=='pub'}))).sort((a,b)=>b.r.h-a.r.h).slice(0,200),hoje=new Date().toDateString();
@@ -1312,7 +1325,7 @@ async function iniciar(){
   const c=await lerConfig();if(!c.apiKey||!c.databaseURL)return porta('','Este site ainda não foi ligado ao Firebase.');
   try{
     F=await import('./firebase.js');const app=F.initializeApp(c);auth=F.getAuth(app);db=F.getDatabase(app);
-    F.onValue(caminho('.info/connected'),s=>{conectado=!!s.val();clearTimeout(iniciar.t);iniciar.t=setTimeout(()=>{$('est').textContent=conectado||!mesa?'':'Sem conexão'},conectado?0:1500)});
+    F.onValue(caminho('.info/connected'),s=>{conectado=!!s.val();presenca();clearTimeout(iniciar.t);iniciar.t=setTimeout(()=>{$('est').textContent=conectado||!mesa?'':'Sem conexão'},conectado?0:1500)});
     F.onAuthStateChanged(auth,u=>{entrou(u).catch(e=>porta('',explicar(e),!u))},e=>porta('',explicar(e),true));
   }catch(e){porta('',explicar(e))}
 }
@@ -1326,7 +1339,7 @@ async function entrou(u){
   mesa={c,nome:i.nome,mestre:i.mestre===u.uid,dono:i.mestre};membros={[u.uid]:m};history.replaceState(null,'','#'+c);
   window.name='starc-livro-'+c;$('bficha').href=(pegaLocal('starc.ficha')||FICHA)+'#'+c;$('bficha').target='starc-ficha-'+c;$('bmapa').href='mapa.html#'+c;$('bmapa').target='starc-mapa-'+c;// volta para a aba da ficha, se ela estiver aberta
   $('mnome').textContent=mesa.nome;$('entrada').hidden=true;$('topo').hidden=false;$('area').hidden=false;$('mlimpar').hidden=!mesa.mestre;pintarComo();
-  falaComo();gente();desenhar();ouvir();Livro.abrir();Musica.abrir();document.title='Livro · '+mesa.nome;
+  falaComo();gente();desenhar();ouvir();ouvirPresenca();Livro.abrir();Musica.abrir();document.title='Livro · '+mesa.nome;
 }
 // quem comenta por aqui fala como o personagem aberto na ficha
 const falaComo=()=>{d={personagem:pegaLocal('starc.nome.'+mesa.c)}};
@@ -1816,7 +1829,7 @@ const Musica=(()=>{
     return guardarCopia(id,new Blob(b.ps,{type:/^(audio|video)\//.test(b.tipo)?b.tipo:''}));
   }
   async function guardarCopia(id,blob){
-    const c=await cofre();if(c&&guarda())try{const k=noCofre(id);await c.put(k,new Response(blob,{headers:{'content-type':blob.type}}));const r=await c.match(k);if(r){tem.add(id);if(dlg.open)medirEspaco();return r.blob()}}catch{}// sem espaço, toca da memória
+    const c=await cofre();if(c&&guarda())try{const k=noCofre(id);await c.put(k,new Response(blob,{headers:{'content-type':blob.type}}));const r=await c.match(k);if(r){tem.add(id);if(semT.delete(id)&&dlg.open)pintarTempos();if(dlg.open)medirEspaco();return r.blob()}}catch{}// sem espaço, toca da memória
     return blob;
   }
   const restos=new Map();
@@ -1888,6 +1901,44 @@ const Musica=(()=>{
   let est=null,setl=null,livre=false,meu=null,peds={},desvio=0,ouve=[],aberta=false,semRegras=false,avisei='';
   const agora=()=>Date.now()+desvio,soEla=e=>!!e.r&&!e.l,novoN=()=>Math.random().toString(36).slice(2,12);
   const ponto=(e,d)=>{let s=typeof e.p==='number'?e.p:(agora()-e.h)/1000;if(soEla(e)&&d>0&&s>0)s%=d;return s};
+  /* ----- quanto dura cada setlist: o tempo de cada música é medido na cópia deste navegador ou, sem ela, no começo do MP3, e fica anotado ----- */
+  const tempos=new Map(),filaT=new Map(),semT=new Map(),medindoT=new Set();try{for(const[k,v]of JSON.parse(pegaLocal('starc.musica.tempos')))tempos.set(k,v)}catch{}
+  const extenso=s=>{const m=Math.round(s/60);return s<59.5?Math.round(s)+' s':m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0')+' min':'')};
+  function dura(m){
+    let s=0,falta=0;for(const f of m){const id=idDe(f),t=tempos.get(id);if(t)s+=t;else{falta++;if(!filaT.has(id)&&!(semT.get(id)>Date.now())){filaT.set(id,f);medirFila()}}}
+    return m.some(f=>filaT.has(idDe(f)))?'medindo o tempo…':s?(falta?'mais de ':'')+extenso(s):'';
+  }
+  async function medirFila(){// até três músicas ao mesmo tempo
+    for(let e;medindoT.size<3&&(e=[...filaT].find(([id])=>!medindoT.has(id)));){
+      const[id,f]=e;medindoT.add(id);const s=await medirTempo(id,f).catch(()=>0);medindoT.delete(id);filaT.delete(id);
+      if(s>0){tempos.set(id,Math.round(s*10)/10);guardaLocal('starc.musica.tempos',JSON.stringify([...tempos]))}else semT.set(id,Date.now()+300000);pintarTempos();
+    }
+  }
+  async function medirTempo(id,f){
+    const b=await(await(await cofre())?.match(noCofre(id)).catch(()=>null))?.blob(),u=b?URL.createObjectURL(b):prontas.get(id);
+    if(u){const s=await new Promise(ok=>{const a=new Audio(),t=setTimeout(()=>ok(0),8000);a.preload='metadata';a.onloadedmetadata=()=>{clearTimeout(t);ok(isFinite(a.duration)?a.duration:0)};a.onerror=()=>{clearTimeout(t);ok(0)};a.src=u});if(b)URL.revokeObjectURL(u);if(s)return s}
+    return/\.mp3$/i.test(f)?tempoMp3(id):0;
+  }
+  // lê só o cabeçalho: o número de quadros, quando o arquivo diz, ou o tamanho dividido pela taxa
+  async function tempoMp3(id){
+    const o=fonteDe(id),cam='/'+noDrive(id);let t=0;if(!o)return 0;
+    const ler=o==='d'?async(de,n)=>{const r=await google(drive,cam,{alt:'media'},{Range:`bytes=${de}-${de+n-1}`}),u=new Uint8Array(await r.arrayBuffer());return r.status===206?u:u.subarray(de,de+n)}
+      :async(de,n)=>{const i=Math.floor(de/PARTE),l=[];for(let k=i;k*PARTE<de+n&&(!t||k*PARTE<t);k++){const x=plano((await banco(documentos()+':batchGet',{documents:[pastaF(mesa.dono,id)+'/partes/'+k]}))[0]?.found?.fields);if(!x.b)throw 0;t=x.t;l.push(de64(x.b))}return new Uint8Array(await new Blob(l).slice(de-i*PARTE,de-i*PARTE+n).arrayBuffer())};
+    let u=await ler(0,16384),ini=0;if(u[0]===73&&u[1]===68&&u[2]===51){ini=10+(u[6]<<21|u[7]<<14|u[8]<<7|u[9])+(u[5]&16?10:0);u=ini+4096<u.length?u.subarray(ini):await ler(ini,16384)}
+    for(let j=0;j+200<u.length;j++){
+      const q=quadro(u,j);if(!q||j+q.n+4<u.length&&!quadro(u,j+q.n))continue;
+      const v=new DataView(u.buffer,u.byteOffset+j),txt=k=>String.fromCharCode(...u.subarray(j+k,j+k+4)),x=4+q.lado,n=/Xing|Info/.test(txt(x))?v.getUint32(x+4)&1?v.getUint32(x+8):0:txt(36)==='VBRI'?v.getUint32(50):0;
+      if(n)return n*q.am/q.hz;if(!t)t=+(await(await google(drive,cam,{fields:'size'})).json()).size||0;return Math.max(0,t-ini-j)/q.bps;
+    }
+    return 0;
+  }
+  function quadro(u,j){
+    const a=u[j+1],v=a>>3&3,b=u[j+2]>>4,h=u[j+2]>>2&3;if(u[j]!==255||(a&224)!==224||v===1||(a>>1&3)!==1||!b||b===15||h===3)return null;
+    const um=v===3,mono=u[j+3]>>6===3,hz=[44100,48000,32000][h]>>(um?0:v===2?1:2),bps=(um?[32,40,48,56,64,80,96,112,128,160,192,224,256,320]:[8,16,24,32,40,48,56,64,80,96,112,128,144,160])[b-1]*125,am=um?1152:576;
+    return{hz,bps,am,lado:um?mono?17:32:mono?9:17,n:Math.floor(am*bps/hz)+(u[j+2]>>1&1)};
+  }
+  const resumo=(id,m)=>[quantas(m.length),dura(m),est?.l===id&&'tocando'].filter(Boolean).join(' · ');
+  function pintarTempos(){for(const x of cSets.querySelectorAll('small[data-s]'))if(setl?.[x.dataset.s])x.textContent=resumo(x.dataset.s,faixasDe(setl[x.dataset.s]));const t=cEd.querySelector('.dura');if(t)t.textContent=edita?.m.length?resumo('',edita.m):''}
   const repete=()=>est?!!est.r:pegaLocal('starc.musica.repete')!=='0',faixasDe=s=>Object.values(s?.m||{}).map(achar).filter(valida);
   const recusou=e=>{const c=String(e?.code||e?.message||e);avisa(/permission.denied/i.test(c)?mesa?.mestre?'O Firebase recusou: falta colar o novo regras.json em Realtime Database, aba Rules, e clicar em Publish.':'O Firebase recusou. Peça para o mestre conferir as regras.':explicar(e),9000)};
   const grava=p=>F.update(daMesa(),p).catch(recusou);
@@ -2089,7 +2140,7 @@ const Musica=(()=>{
   function pintarSets(){
     cSets.hidden=aba!=='s'||!!edita;if(!cSets.hidden){
       const l=Object.entries(setl||{}).sort((a,b)=>a[1].o-b[1].o);
-      cSets.replaceChildren(bot('Nova setlist',()=>editar('',{n:'',m:[]}),{className:'forte'}),el('ul',{},...l.map(([id,s])=>{const m=faixasDe(s);return el('li',{className:'sl'},el('span',{},s.n,el('small',{textContent:quantas(m.length)+(est?.l===id?' · tocando':'')})),bot('Tocar',()=>tocarLista(id),{disabled:!m.length}),bot('Editar',()=>editar(id,s)))})),...(l.length?[]:[el('p',{textContent:'Monte uma sequência de músicas, por exemplo para um combate, e toque com um clique.'})]));
+      cSets.replaceChildren(bot('Nova setlist',()=>editar('',{n:'',m:[]}),{className:'forte'}),el('ul',{},...l.map(([id,s])=>{const m=faixasDe(s);const r=el('small',{textContent:resumo(id,m),title:'Quanto dura, sem contar a repetição'});r.dataset.s=id;return el('li',{className:'sl'},el('span',{},s.n,r),bot('Tocar',()=>tocarLista(id),{disabled:!m.length}),bot('Editar',()=>editar(id,s)))})),...(l.length?[]:[el('p',{textContent:'Monte uma sequência de músicas, por exemplo para um combate, e toque com um clique.'})]));
     }
     pintarEd();
   }
@@ -2101,11 +2152,12 @@ const Musica=(()=>{
     if(!ed){
       const i=el('input',{type:'text',value:edita.n,maxLength:60,placeholder:'Combate na ponte',autocomplete:'off'});i.oninput=()=>{edita.n=i.value};
       const apaga=bot('Apagar',()=>{if(apaga.dataset.c){grava({['setlists/'+edita.id]:null});return fimEd()}apaga.dataset.c=1;apaga.textContent='Apagar mesmo?';setTimeout(()=>{delete apaga.dataset.c;apaga.textContent='Apagar'},4000)},{hidden:!edita.id});
-      ed=el('div',{id:'mued'},el('label',{},'Nome da setlist',i),el('ol'),el('div',{className:'bt'},bot('Salvar',()=>{
+      ed=el('div',{id:'mued'},el('label',{},'Nome da setlist',i),el('ol'),el('p',{className:'dura'}),el('div',{className:'bt'},bot('Salvar',()=>{
         const n=edita.n.trim();if(!n){i.focus();return avisa('Dê um nome à setlist.')}if(!edita.m.length)return avisa('Ponha pelo menos uma música na setlist.');
         const id=edita.id||F.push(daMesa('setlists')).key;grava({['setlists/'+id]:{n:n.slice(0,60),o:edita.o??Date.now(),m:edita.m}});fimEd();
       },{className:'forte'}),bot('Cancelar',fimEd),apaga));cEd.replaceChildren(ed);
     }
+    pintarTempos();
     const troca=(a,b,foco)=>{const m=edita.m;[m[a],m[b]]=[m[b],m[a]];pintarEd();ed.querySelectorAll('li')[b]?.querySelectorAll('button')[foco]?.focus()};
     ed.querySelector('ol').replaceChildren(...(edita.m.length?edita.m.map((f,k)=>{const falta=arquivos&&!erroLista&&!arquivos.some(x=>mesma(x,f)),n=nomeDe(f);return el('li',{},el('span',{className:falta?'falta':'',textContent:`${k+1}. ${n}${falta?' (não está mais aqui)':''}`}),...[['↑',`Subir ${n}`,()=>troca(k,k-1,0),!k],['↓',`Descer ${n}`,()=>troca(k,k+1,1),k===edita.m.length-1],['×',`Tirar ${n}`,()=>{edita.m.splice(k,1);pintarEd();marcar()},false]].map(([t,r,fn,off])=>{const b=bot(t,fn,{title:r,disabled:off});b.setAttribute('aria-label',r);return b}))}):[el('li',{className:'vz',textContent:'Nenhuma música ainda: escolha na lista abaixo.'})]));
   }
